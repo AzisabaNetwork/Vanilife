@@ -11,6 +11,7 @@ import kr.toxicity.model.api.nms.HitBoxListener
 import kr.toxicity.model.api.tracker.DummyTracker
 import kr.toxicity.model.api.util.function.BonePredicate
 import net.azisaba.vanilife.island.cache.IslandCacheMap
+import net.azisaba.vanilife.island.event.IslandWrackCollectEvent
 import net.azisaba.vanilife.island.getIslandAt
 import net.azisaba.vanilife.world.IslandPosition
 import net.azisaba.vanilife.world.IslandsWorld
@@ -101,6 +102,7 @@ class WrackEntity internal constructor(
         plugin.launch(plugin.regionDispatcher(dropLocation)) {
             val island = world.getIslandAt(islandPosition) ?: return@launch
             wrackType.drop(path.random, player, island, this@WrackEntity)
+            IslandWrackCollectEvent(player, island, wrackType).callEvent()
         }
 
         tracker.close()
