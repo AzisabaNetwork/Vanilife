@@ -1,20 +1,18 @@
 package net.azisaba.vanilife.packhost
 
 import io.papermc.paper.event.connection.configuration.AsyncPlayerConnectionConfigureEvent
-import net.kyori.adventure.resource.ResourcePackInfo
-import net.kyori.adventure.resource.ResourcePackRequest
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 
-class PlayerListener(private val packInfo: ResourcePackInfo) : Listener {
+internal class PlayerListener(private val service: ResourcePackService) : Listener {
     @EventHandler
     fun onAsyncPlayerConnectionConfigured(event: AsyncPlayerConnectionConfigureEvent) {
-        event.connection.audience.sendResourcePacks(
-            ResourcePackRequest.resourcePackRequest()
-                .packs(packInfo)
-                .replace(false)
-                .required(true)
-                .build()
-        )
+        // This event runs off the main threads and may block, so wait until the HUD resources are merged
+        service.awaitReady(READY_TIMEOUT_SECONDS)
+        event.connection.audience.sendResourcePacks(service.request())
+    }
+
+    private companion object {
+        const val READY_TIMEOUT_SECONDS: Long = 30L
     }
 }

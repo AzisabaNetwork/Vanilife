@@ -11,6 +11,8 @@ dependencies {
     compileOnly(project(":plugins:plugin-portal"))
     compileOnly(project(":plugins:plugin-runtime"))
     compileOnly(project(":plugins:plugin-tool-swap"))
+    compileOnly(libs.betterhud.bukkit.api)
+    compileOnly(libs.betterhud.standard.api)
     compileOnly(libs.packed.core)
     compileOnly(libs.packed.resource)
     compileOnly(libs.packed.server)

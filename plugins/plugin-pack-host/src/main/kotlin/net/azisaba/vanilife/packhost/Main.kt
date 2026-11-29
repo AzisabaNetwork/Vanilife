@@ -35,18 +35,24 @@ import net.azisaba.vanilife.npc.NpcTranslations
 import net.azisaba.vanilife.portal.PortalTranslations
 import net.azisaba.vanilife.reloadableConfig
 import net.azisaba.vanilife.toolswap.ToolSwapTranslations
-import net.kyori.adventure.resource.ResourcePackInfo
 import net.kyori.adventure.text.Component
 import org.bukkit.plugin.java.JavaPlugin
 import java.net.URI
 import java.util.*
 
 internal class Main : JavaPlugin() {
+    private companion object {
+        // Our pack targets a single format; BetterHud overlays for this format are flattened onto the pack root
+        const val PACK_FORMAT: Int = 75
+    }
+
     override fun onEnable() {
+        val betterHudResources = BetterHudResources(PACK_FORMAT, logger)
+
         val packed = Packed {
             metadata {
-                minFormat(75)
-                maxFormat(75)
+                minFormat(PACK_FORMAT)
+                maxFormat(PACK_FORMAT)
                 describe(Component.text("(c) Azisaba Network"))
             }
 
@@ -315,6 +321,9 @@ internal class Main : JavaPlugin() {
                 "bettermodel_modern",
                 "bettermodel_modern"
             )
+
+            // Added last so BetterHud's boss bar shaders and textures take precedence
+            otherSource(betterHudResources)
         }
 
         val config = reloadableConfig(Configuration(), Configuration.serializer()).value()
@@ -326,15 +335,15 @@ internal class Main : JavaPlugin() {
             logger.warning("publicUrl (${config.publicUrl}) is not reachable from clients; set it in config.yml")
         }
 
-        // The pack is rebuilt on every start, so key the URL by its hash to keep CDN caches from serving a stale zip
-        val sha1 = configured.computeSha1Hash()
-        val separator = if (publicUri.rawQuery == null) "?" else "&"
-        val packInfo = ResourcePackInfo.resourcePackInfo(
-            UUID.randomUUID(),
-            URI.create("${config.publicUrl}${separator}sha1=$sha1"),
-            sha1
-        )
+        val service = ResourcePackService(server, logger, packed, configured.zipPath, config.publicUrl)
 
-        server.pluginManager.registerEvents(PlayerListener(packInfo), this)
+        if (server.pluginManager.getPlugin("BetterHud") != null) {
+            // BetterHud generates its resources after the server has loaded; wait for them before sending the pack
+            server.pluginManager.registerEvents(BetterHudListener(betterHudResources, service, logger), this)
+        } else {
+            service.markReady()
+        }
+
+        server.pluginManager.registerEvents(PlayerListener(service), this)
     }
 }

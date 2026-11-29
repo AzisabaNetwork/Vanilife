@@ -29,3 +29,6 @@ dependencies:
       load: BEFORE
     AzisabaNetwork.Vanilife.ToolSwap:
       load: BEFORE
+    BetterHud:
+      load: BEFORE
+      required: false
