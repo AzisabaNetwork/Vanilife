@@ -30,4 +30,12 @@ jobs:
           ./gradlew applyAllPatches --stacktrace
 
       - name: Build
-        run: ./gradlew build --stacktrace
+        run: ./gradlew build :plugins:collectPluginJars --stacktrace
+
+      # Per-commit plugin JARs (Vanilife-<Name>-<mcVersion>-local.jar), downloadable from the workflow run page
+      - name: Upload plugin JARs
+        uses: actions/upload-artifact@v4
+        with:
+          name: vanilife-plugins-${{ github.sha }}
+          path: build/plugins/*.jar
+          if-no-files-found: error
