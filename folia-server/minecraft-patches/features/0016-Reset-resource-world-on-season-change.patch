@@ -1,0 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: albardoo02 <akshs@outlook.jp>
+Date: Sun, 29 Nov 2026 14:57:04 +0000
+Subject: [PATCH] Reset resource world on season change
+
+
+diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
+index f1b703eb2dfdbd0a192a2e68ff479f9799e7f075..8f38dcf12a4ddf5c224ca80bb4ea41e674e60b7a 100644
+--- a/net/minecraft/server/MinecraftServer.java
++++ b/net/minecraft/server/MinecraftServer.java
+@@ -634,6 +634,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+             && SharedConstants.DEBUG_JFR_PROFILING_ENABLE_LEVEL_LOADING
+             && JvmProfiler.INSTANCE.start(Environment.from(this));
+         ProfiledDuration profiledDuration = JvmProfiler.INSTANCE.onWorldLoadedStarted();
++        net.azisaba.vanilife.server.world.ResourceWorldReset.resetIfSeasonChanged(this.storageSource); // Vanilife - regenerate the resource world when the season changed
+         // Paper start - rework world loading process
+         io.papermc.paper.world.PaperWorldLoader loader = io.papermc.paper.world.PaperWorldLoader.create(this, levelId);
+         loader.loadInitialWorlds();

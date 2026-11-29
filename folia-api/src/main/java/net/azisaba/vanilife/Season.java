@@ -5,6 +5,7 @@ import java.time.Month;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.translation.Translatable;
 import org.jspecify.annotations.Nullable;
@@ -37,6 +38,62 @@ public enum Season implements Translatable {
 
     public List<Month> months() {
         return this.months;
+    }
+
+    /**
+     * Identifies the resource world generation of this season in the given year, e.g. {@code vanilife:2026/spring}.
+     *
+     * @param year the year in which this season starts
+     * @return the resource world key for that season
+     */
+    public Key resourceWorldKey(final int year) {
+        return Key.key(Vanilife.NAMESPACE, year + "/" + this.name().toLowerCase(Locale.ROOT));
+    }
+
+    /**
+     * Returns the resource world key for the current season. Winter is attributed to the year it starts in,
+     * so January 2027 belongs to {@code vanilife:2026/winter}.
+     *
+     * @return the resource world key for the current date
+     */
+    public static Key currentResourceWorldKey() {
+        final LocalDate today = LocalDate.now();
+        final Season season = now();
+        final boolean winterCarryover = season == WINTER && today.getMonth() != Month.DECEMBER;
+        return season.resourceWorldKey(winterCarryover ? today.getYear() - 1 : today.getYear());
+    }
+
+    /**
+     * Returns the path of {@link #currentResourceWorldKey()}, e.g. {@code 2026/spring}.
+     *
+     * @return the current resource world generation id
+     */
+    public static String currentResourceWorldPath() {
+        return currentResourceWorldKey().value();
+    }
+
+    /**
+     * Checks whether a key has the {@code vanilife:<year>/<season>} form produced by {@link #resourceWorldKey(int)}.
+     *
+     * @param key the key to check
+     * @return true if the key identifies a seasonal resource world generation
+     */
+    public static boolean isResourceWorldKey(final Key key) {
+        if (!Vanilife.NAMESPACE.equals(key.namespace())) {
+            return false;
+        }
+        final String value = key.value();
+        final int slash = value.indexOf('/');
+        if (slash <= 0 || slash == value.length() - 1) {
+            return false;
+        }
+        try {
+            Integer.parseInt(value.substring(0, slash));
+        } catch (final NumberFormatException e) {
+            return false;
+        }
+        final String seasonPart = value.substring(slash + 1);
+        return Arrays.stream(Season.values()).anyMatch(s -> s.name().toLowerCase(Locale.ROOT).equals(seasonPart));
     }
 
     public Season next() {
