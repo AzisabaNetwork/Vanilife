@@ -49,11 +49,11 @@ index d48cddad85bf4163269aaf795e4e2d16151ea740..370680209a7fb3fd43c6b466870a7314
       * @return a new {@link SkinParts} instance
       */
 diff --git a/src/main/java/io/papermc/paper/plugin/bootstrap/PluginBootstrap.java b/src/main/java/io/papermc/paper/plugin/bootstrap/PluginBootstrap.java
-index b409620d9724e064fd12b1a5456574e3e3aad025..36f1834b0077e5facdc5b3c06819635d2ed26743 100644
+index ecf81b50fe89aa996efa18c9a1dd7acbcdb1f70c..9408d1b444c874743e7d7fcbbc9a94bbf2eb0e81 100644
 --- a/src/main/java/io/papermc/paper/plugin/bootstrap/PluginBootstrap.java
 +++ b/src/main/java/io/papermc/paper/plugin/bootstrap/PluginBootstrap.java
-@@ -6,9 +6,9 @@ import org.jetbrains.annotations.ApiStatus;
- import org.jspecify.annotations.NullMarked;
+@@ -5,9 +5,9 @@ import org.bukkit.plugin.java.JavaPlugin;
+ import org.jetbrains.annotations.ApiStatus;
  
  /**
 - * A plugin bootstrap is meant for loading certain parts of the plugin before the server is loaded.
@@ -65,13 +65,13 @@ index b409620d9724e064fd12b1a5456574e3e3aad025..36f1834b0077e5facdc5b3c06819635d
   * <p>
   * Your bootstrap class will be on the same classloader as your JavaPlugin.
 diff --git a/src/main/java/io/papermc/paper/registry/RegistryKey.java b/src/main/java/io/papermc/paper/registry/RegistryKey.java
-index 832a93327397311156ba764bdba161f875dcdb9d..e8d83d9bcad58bd18235d8c81e3e70b8f6b32684 100644
+index eb782ed86ea237a5b458ca072b4acada706b7d85..3a77d4499fcc9d7b493bf5b54324ace30faea8b1 100644
 --- a/src/main/java/io/papermc/paper/registry/RegistryKey.java
 +++ b/src/main/java/io/papermc/paper/registry/RegistryKey.java
-@@ -5,6 +5,11 @@ import io.papermc.paper.datacomponent.DataComponentType;
- import io.papermc.paper.dialog.Dialog;
- import io.papermc.paper.entity.poi.PoiType;
+@@ -7,6 +7,11 @@ import io.papermc.paper.entity.poi.PoiType;
  import io.papermc.paper.registry.tag.TagKey;
+ import io.papermc.paper.world.Timeline;
+ import io.papermc.paper.world.WorldClock;
 +import net.azisaba.vanilife.Vanilife;
 +import net.azisaba.vanilife.annotations.Modified;
 +import net.azisaba.vanilife.annotations.Op;
@@ -80,7 +80,7 @@ index 832a93327397311156ba764bdba161f875dcdb9d..e8d83d9bcad58bd18235d8c81e3e70b8
  import net.kyori.adventure.key.Key;
  import net.kyori.adventure.key.KeyPattern;
  import net.kyori.adventure.key.Keyed;
-@@ -279,6 +284,10 @@ public sealed interface RegistryKey<T> extends Keyed permits RegistryKeyImpl {
+@@ -292,6 +297,10 @@ public sealed interface RegistryKey<T> extends Keyed permits RegistryKeyImpl {
      RegistryKey<PotionType> POTION = create("potion");
      RegistryKey<MemoryKey<?>> MEMORY_MODULE_TYPE = create("memory_module_type");
  
@@ -132,13 +132,13 @@ index dd9af46618513880f1988e1b955b19a18f8e7480..c4e5fb72c49086c0dadde8f0f59754fd
   * @param <T> registry entry type
   * @param <B> registry entry builder type
 diff --git a/src/main/java/io/papermc/paper/registry/event/RegistryEvents.java b/src/main/java/io/papermc/paper/registry/event/RegistryEvents.java
-index ed59510b3f5d2280a0b0327e8b117f994fa35684..6b7152635baa3bee14b2dbb8e4d8d5db330fb5cc 100644
+index 70f7a278502404b9b0628c7e0c3b3b2fb369521e..504d84c4dd3d88a929eb1f8503ef038a3e7b820c 100644
 --- a/src/main/java/io/papermc/paper/registry/event/RegistryEvents.java
 +++ b/src/main/java/io/papermc/paper/registry/event/RegistryEvents.java
-@@ -22,6 +22,10 @@ import io.papermc.paper.registry.data.TrimPatternRegistryEntry;
- import io.papermc.paper.registry.data.WolfVariantRegistryEntry;
- import io.papermc.paper.registry.data.ZombieNautilusVariantRegistryEntry;
+@@ -26,6 +26,10 @@ import io.papermc.paper.registry.data.ZombieNautilusVariantRegistryEntry;
  import io.papermc.paper.registry.data.dialog.DialogRegistryEntry;
+ import io.papermc.paper.world.Timeline;
+ import io.papermc.paper.world.WorldClock;
 +import net.azisaba.vanilife.annotations.Modified;
 +import net.azisaba.vanilife.annotations.Op;
 +import net.azisaba.vanilife.item.ServerItem;
@@ -146,41 +146,15 @@ index ed59510b3f5d2280a0b0327e8b117f994fa35684..6b7152635baa3bee14b2dbb8e4d8d5db
  import org.bukkit.Art;
  import org.bukkit.GameEvent;
  import org.bukkit.JukeboxSong;
-@@ -69,6 +73,8 @@ public final class RegistryEvents {
-     public static final RegistryEventProvider<SulfurCube.Archetype, SulfurCubeArchetypeRegistryEntry.Builder> SULFUR_CUBE_ARCHETYPE = create(RegistryKey.SULFUR_CUBE_ARCHETYPE);
-     public static final RegistryEventProvider<Dialog, DialogRegistryEntry.Builder> DIALOG = create(RegistryKey.DIALOG);
+@@ -75,6 +79,8 @@ public final class RegistryEvents {
+     public static final RegistryEventProvider<WorldClock, WorldClockRegistryEntry.Builder> WORLD_CLOCK = create(RegistryKey.WORLD_CLOCK);
+     public static final RegistryEventProvider<Timeline, TimelineRegistryEntry.Builder> TIMELINE = create(RegistryKey.TIMELINE);
      // End generate - RegistryEvents
 +    @Modified(Op.ADD_FIELD)
 +    public static final RegistryEventProvider<ServerItem, ServerItemRegistryEntry.Builder> SERVER_ITEM = create(RegistryKey.SERVER_ITEM);
  
      private RegistryEvents() {
      }
-diff --git a/src/main/java/org/bukkit/Bukkit.java b/src/main/java/org/bukkit/Bukkit.java
-index d493ee60c76ba926ccb2aa4cddb16d4da13aa426..e8104fec9acc0eb6f8b029d5b57a4a68f38634a0 100644
---- a/src/main/java/org/bukkit/Bukkit.java
-+++ b/src/main/java/org/bukkit/Bukkit.java
-@@ -15,9 +15,6 @@ import java.util.UUID;
- import java.util.function.Consumer;
- import java.util.logging.Logger;
- import io.papermc.paper.configuration.ServerConfiguration;
--import net.azisaba.vanilife.annotations.Modified;
--import net.azisaba.vanilife.annotations.Op;
--import net.azisaba.vanilife.islands.IslandDefaults;
- import net.kyori.adventure.text.Component;
- import org.bukkit.Warning.WarningState;
- import org.bukkit.advancement.Advancement;
-@@ -907,11 +904,6 @@ public final class Bukkit {
-         return server.getWorld(worldKey);
-     }
- 
--    @Modified(Op.ADD_METHOD)
--    public static World getIslandsWorld() {
--        return server.getWorld(IslandDefaults.WORLD_KEY);
--    }
--
-     /**
-      * Create a new virtual {@link WorldBorder}.
-      *
 diff --git a/src/main/java/org/bukkit/HeightMap.java b/src/main/java/org/bukkit/HeightMap.java
 index f334296d103415b8435a3e046e665d11a723a92d..1e68b590479fa7f737cdf15461c613741090d6e9 100644
 --- a/src/main/java/org/bukkit/HeightMap.java

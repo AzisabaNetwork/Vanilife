@@ -17,7 +17,7 @@ index f961326218d56f1455df8d3b7b6079e2126fb8ed..f10f5f7ecac00ee1df5d714fccf560e0
  import net.minecraft.network.chat.Component;
  import net.minecraft.network.codec.ByteBufCodecs;
 diff --git a/net/minecraft/resources/RegistryDataLoader.java b/net/minecraft/resources/RegistryDataLoader.java
-index 1eaceec3d89fada314668d58177cc1d57c0e6d9a..ecfac586c76e856634068066120e3002923de0b0 100644
+index 9ae9578bc337fbba841089ab8c4e4be8c864ad02..1dda9f6acfae845f6b665939caf8ad1ed97f4910 100644
 --- a/net/minecraft/resources/RegistryDataLoader.java
 +++ b/net/minecraft/resources/RegistryDataLoader.java
 @@ -18,6 +18,14 @@ import java.util.concurrent.ConcurrentHashMap;
@@ -35,7 +35,7 @@ index 1eaceec3d89fada314668d58177cc1d57c0e6d9a..ecfac586c76e856634068066120e3002
  import net.minecraft.CrashReport;
  import net.minecraft.CrashReportCategory;
  import net.minecraft.ReportedException;
-@@ -240,6 +248,25 @@ public class RegistryDataLoader {
+@@ -241,6 +249,25 @@ public class RegistryDataLoader {
                          .map(r -> loaderFactory.create((RegistryDataLoader.RegistryData<?>)r, loadingErrors))
                          .collect(Collectors.toUnmodifiableList());
                      RegistryOps.RegistryInfoLookup contextAndNewRegistries = createContext(contextRegistries, loadTasks);
@@ -116,7 +116,7 @@ index 959f791d5007b39ddf2dfa3603e48d52b9e41594..b05cb8837f2112d1f60e98fbbd7e6a81
      ) {
          this.end = end;
 diff --git a/net/minecraft/world/level/chunk/ChunkGenerator.java b/net/minecraft/world/level/chunk/ChunkGenerator.java
-index a27c82876e6e343f1ffc795520f50dcc2d381a94..f7b93e721e8072775ae9922e595bff7190a5d476 100644
+index 51de0e755660678892a1243ae31b9eb874b80716..e342a557d1d3be3fc98d14e04a86aa159bcf259a 100644
 --- a/net/minecraft/world/level/chunk/ChunkGenerator.java
 +++ b/net/minecraft/world/level/chunk/ChunkGenerator.java
 @@ -9,19 +9,9 @@ import it.unimi.dsi.fastutil.ints.IntSet;
@@ -217,7 +217,7 @@ index a27c82876e6e343f1ffc795520f50dcc2d381a94..f7b93e721e8072775ae9922e595bff71
  
              try {
                  Registry<PlacedFeature> featureRegistry = level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);
-@@ -505,11 +497,19 @@ public abstract class ChunkGenerator {
+@@ -596,11 +588,19 @@ public abstract class ChunkGenerator {
          this.applyBiomeDecoration(level, chunk, structureManager, true);
      }
  

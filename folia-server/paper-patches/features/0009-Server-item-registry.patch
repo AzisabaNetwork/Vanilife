@@ -5,10 +5,10 @@ Subject: [PATCH] Server item registry
 
 
 diff --git a/src/main/java/io/papermc/paper/registry/PaperRegistries.java b/src/main/java/io/papermc/paper/registry/PaperRegistries.java
-index cb0c47449474695bfe03c30afafc3476cb8f5b2d..02c818780242f2ed4ac60eae47cf33c5a8b3f466 100644
+index 99755383605b7bd625b50c8cb5d8ff145160bcc4..c7e83582d390a73844f7a3ff0b4b50a8f6e819a5 100644
 --- a/src/main/java/io/papermc/paper/registry/PaperRegistries.java
 +++ b/src/main/java/io/papermc/paper/registry/PaperRegistries.java
-@@ -38,6 +38,9 @@ import java.util.IdentityHashMap;
+@@ -44,6 +44,9 @@ import java.util.IdentityHashMap;
  import java.util.List;
  import java.util.Map;
  import java.util.Objects;
@@ -18,7 +18,7 @@ index cb0c47449474695bfe03c30afafc3476cb8f5b2d..02c818780242f2ed4ac60eae47cf33c5
  import net.minecraft.core.Registry;
  import net.minecraft.core.registries.Registries;
  import net.minecraft.resources.ResourceKey;
-@@ -164,8 +167,11 @@ public final class PaperRegistries {
+@@ -172,8 +175,11 @@ public final class PaperRegistries {
              start(Registries.ENTITY_TYPE, RegistryKey.ENTITY_TYPE).apiOnly(PaperSimpleRegistry::entityType),
              start(Registries.PARTICLE_TYPE, RegistryKey.PARTICLE_TYPE).apiOnly(PaperSimpleRegistry::particleType),
              start(Registries.POTION, RegistryKey.POTION).apiOnly(PaperSimpleRegistry::potion),
@@ -176,7 +176,7 @@ index c388f53c58eab0ec15e60135d1e7d9f5e0615001..3c60048754e1e5d450e8b1755f8ca124
       * @param bukkit the bukkit representation
       * @return the minecraft representation of the bukkit value
 diff --git a/src/main/java/org/bukkit/craftbukkit/inventory/CraftContainer.java b/src/main/java/org/bukkit/craftbukkit/inventory/CraftContainer.java
-index 2f41a92465b9da28e026297cc3528898bb1c8412..7e8e97bd5d1cc6c8920e11b7b24c20576ea9046a 100644
+index f97640116f7ddb6a968b8c599469f9d67fe7c84b..cc678f2c3d5275051df01381364ea3a080e707e8 100644
 --- a/src/main/java/org/bukkit/craftbukkit/inventory/CraftContainer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/inventory/CraftContainer.java
 @@ -1,5 +1,7 @@
@@ -187,7 +187,7 @@ index 2f41a92465b9da28e026297cc3528898bb1c8412..7e8e97bd5d1cc6c8920e11b7b24c2057
  import net.minecraft.world.Container;
  import net.minecraft.world.entity.player.Player;
  import net.minecraft.world.inventory.AbstractContainerMenu;
-@@ -46,8 +48,11 @@ public class CraftContainer extends AbstractContainerMenu {
+@@ -47,8 +49,11 @@ public class CraftContainer extends AbstractContainerMenu {
          this.setupSlots(top, bottom, player);
      }
  
@@ -200,7 +200,7 @@ index 2f41a92465b9da28e026297cc3528898bb1c8412..7e8e97bd5d1cc6c8920e11b7b24c2057
  
              private final String originalTitle = inventory instanceof CraftInventoryCustom ? ((CraftInventoryCustom) inventory).getTitle() : inventory.getType().getDefaultTitle(); // Paper
              private String title = this.originalTitle;
-@@ -100,7 +105,26 @@ public class CraftContainer extends AbstractContainerMenu {
+@@ -101,7 +106,26 @@ public class CraftContainer extends AbstractContainerMenu {
                  return CraftMenuType.minecraftToBukkit(getNotchInventoryType(inventory));
              }
  
@@ -261,7 +261,7 @@ index cc3e8cc1d78e7875f1d0d3e6acf4d59bb833eeb9..b6a57d708e3ba48a24c7ae31332943d3
          return rawSlot < this.viewing.getSize();
      }
 diff --git a/src/main/java/org/bukkit/craftbukkit/inventory/CraftItemStack.java b/src/main/java/org/bukkit/craftbukkit/inventory/CraftItemStack.java
-index d70fd987267deb9e19ef13b38221e89f0a9a8f88..4cca4752bdc010af65aacdb11d13935463098a20 100644
+index 41a1b8f90dda3b6fb1e11e18c9ec97d0ab2af1c6..6a066f29b3dfc46a8db72c122e4d0264e5ee7715 100644
 --- a/src/main/java/org/bukkit/craftbukkit/inventory/CraftItemStack.java
 +++ b/src/main/java/org/bukkit/craftbukkit/inventory/CraftItemStack.java
 @@ -7,6 +7,9 @@ import io.papermc.paper.datacomponent.PaperDataComponentType;
@@ -272,9 +272,9 @@ index d70fd987267deb9e19ef13b38221e89f0a9a8f88..4cca4752bdc010af65aacdb11d139354
 +import io.papermc.paper.registry.RegistryKey;
 +import io.papermc.paper.registry.TypedKey;
  import io.papermc.paper.util.MCUtil;
+ import io.papermc.paper.util.converter.CodecConverter;
  import java.lang.invoke.MethodHandles;
- import java.lang.invoke.VarHandle;
-@@ -16,9 +19,14 @@ import java.util.HashSet;
+@@ -17,9 +20,14 @@ import java.util.HashSet;
  import java.util.LinkedHashMap;
  import java.util.List;
  import java.util.Map;
@@ -289,7 +289,7 @@ index d70fd987267deb9e19ef13b38221e89f0a9a8f88..4cca4752bdc010af65aacdb11d139354
  import net.kyori.adventure.text.Component;
  import net.minecraft.SharedConstants;
  import net.minecraft.advancements.predicates.DataComponentMatchers;
-@@ -45,6 +53,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
+@@ -46,6 +54,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
  import net.minecraft.world.item.enchantment.ItemEnchantments;
  import org.bukkit.Bukkit;
  import org.bukkit.Material;
@@ -297,7 +297,7 @@ index d70fd987267deb9e19ef13b38221e89f0a9a8f88..4cca4752bdc010af65aacdb11d139354
  import org.bukkit.configuration.serialization.DelegateDeserialization;
  import org.bukkit.craftbukkit.CraftRegistry;
  import org.bukkit.craftbukkit.enchantments.CraftEnchantment;
-@@ -60,6 +69,7 @@ import org.bukkit.inventory.ItemType;
+@@ -61,6 +70,7 @@ import org.bukkit.inventory.ItemType;
  import org.bukkit.inventory.meta.ItemMeta;
  import org.bukkit.material.MaterialData;
  import org.bukkit.persistence.PersistentDataContainer;
@@ -305,7 +305,7 @@ index d70fd987267deb9e19ef13b38221e89f0a9a8f88..4cca4752bdc010af65aacdb11d139354
  import org.jetbrains.annotations.NotNull;
  import org.jetbrains.annotations.Nullable;
  import org.jetbrains.annotations.Unmodifiable;
-@@ -547,6 +557,38 @@ public final class CraftItemStack extends ItemStack {
+@@ -548,6 +558,38 @@ public final class CraftItemStack extends ItemStack {
      }
      // Paper end
  

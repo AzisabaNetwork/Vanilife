@@ -53,7 +53,7 @@ index ef896fd3cad9ad8b67f5048fab2cfe28559bdca5..de0bedc9e3969e717c8b43a70c770a4a
  
          ret.setWorld(this.world);
 diff --git a/io/papermc/paper/threadedregions/ThreadedRegionizer.java b/io/papermc/paper/threadedregions/ThreadedRegionizer.java
-index 3449918b5001bb39c541ce1168eac4acf9144e1f..65095f1386f240b0ecc6ab2b12baa806f19a72fd 100644
+index 6b142ca35fbb5d15c1b7df72f61c9b3c8d559a5a..83b3b5d2e4d4361005043f90589ce22fc3e12e8c 100644
 --- a/io/papermc/paper/threadedregions/ThreadedRegionizer.java
 +++ b/io/papermc/paper/threadedregions/ThreadedRegionizer.java
 @@ -617,7 +617,7 @@ public final class ThreadedRegionizer<R extends ThreadedRegionizer.ThreadedRegio
@@ -156,7 +156,7 @@ index c9d9824e00fedcad83446b8f5d9ec3b61f90f566..30c921166a07b40ad02c7c66565c6cc2
              BuiltinStructures.BURIED_TREASURE,
              new BuriedTreasureStructure(
 diff --git a/net/minecraft/resources/RegistryDataLoader.java b/net/minecraft/resources/RegistryDataLoader.java
-index ecfac586c76e856634068066120e3002923de0b0..075cdb73f8da572a1bf1aee615fb787d0a17b412 100644
+index 1dda9f6acfae845f6b665939caf8ad1ed97f4910..a8ae0c2200918f6444ef6087c7f2e51a654de3ae 100644
 --- a/net/minecraft/resources/RegistryDataLoader.java
 +++ b/net/minecraft/resources/RegistryDataLoader.java
 @@ -18,7 +18,6 @@ import java.util.concurrent.ConcurrentHashMap;
@@ -175,7 +175,7 @@ index ecfac586c76e856634068066120e3002923de0b0..075cdb73f8da572a1bf1aee615fb787d
  import net.minecraft.core.component.BlockTransformer;
  import net.minecraft.core.registries.Registries;
  import net.minecraft.gametest.framework.GameTestInstance;
-@@ -255,8 +255,8 @@ public class RegistryDataLoader {
+@@ -256,8 +256,8 @@ public class RegistryDataLoader {
  
                          if (registry.key().equals(Registries.BIOME)) {
                              VanilifeBiomes.bootstrap((WritableRegistry<Biome>) registry, contextAndNewRegistries);
@@ -236,7 +236,7 @@ index a7cc0a6513d15d44bf121d479e14f2ae189070bb..4ac3c3fc2322371133cf7f7e22f2cf2c
          if (!start.isValid()) {
              throw ERROR_STRUCTURE_FAILED.create();
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index e53890d21c0f81a7b5de2cb7a8668193da9300e1..d9bd8aa8880b16ed3acb013af011c4794b8e3ea9 100644
+index cb569d164a29e4d910d47644a4d1691e6b15eeea..9ec68f9950bb2ac2188b402af8d8231f98e9d812 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -4,7 +4,6 @@ import com.google.common.collect.Lists;
@@ -446,7 +446,7 @@ index 44fcc919a2de54c3ceb0fd0875aadaea083fabad..15a6bb648eb4ea8180eb34bf59e2489d
          }
  
 diff --git a/net/minecraft/world/level/chunk/ChunkGenerator.java b/net/minecraft/world/level/chunk/ChunkGenerator.java
-index f7b93e721e8072775ae9922e595bff7190a5d476..6d02544b7beb9866adc3212eb8bd8b0c561d2afe 100644
+index e342a557d1d3be3fc98d14e04a86aa159bcf259a..9d3583ecdae6e61cd8a946c5cac2576bc3350667 100644
 --- a/net/minecraft/world/level/chunk/ChunkGenerator.java
 +++ b/net/minecraft/world/level/chunk/ChunkGenerator.java
 @@ -102,6 +102,50 @@ public abstract class ChunkGenerator {
@@ -509,7 +509,7 @@ index f7b93e721e8072775ae9922e595bff7190a5d476..6d02544b7beb9866adc3212eb8bd8b0c
              Registry<Structure> structuresRegistry = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
              Map<Integer, List<Structure>> structuresByStep = structuresRegistry.stream()
                  .collect(Collectors.groupingBy(structure -> structure.step().ordinal()));
-@@ -585,6 +629,19 @@ public abstract class ChunkGenerator {
+@@ -676,6 +720,19 @@ public abstract class ChunkGenerator {
          final ChunkAccess centerChunk,
          final StructureTemplateManager structureTemplateManager,
          final ResourceKey<Level> level
@@ -529,7 +529,7 @@ index f7b93e721e8072775ae9922e595bff7190a5d476..6d02544b7beb9866adc3212eb8bd8b0c
      ) {
          if (!SharedConstants.DEBUG_DISABLE_STRUCTURES) {
              ChunkPos sourceChunkPos = centerChunk.getPos();
-@@ -615,7 +672,8 @@ public abstract class ChunkGenerator {
+@@ -706,7 +763,8 @@ public abstract class ChunkGenerator {
                                      centerChunk,
                                      sourceChunkPos,
                                      level,
@@ -539,7 +539,7 @@ index f7b93e721e8072775ae9922e595bff7190a5d476..6d02544b7beb9866adc3212eb8bd8b0c
                                  );
                              } else {
                                  ArrayList<StructureSet.StructureSelectionEntry> options = new ArrayList<>(structures.size());
-@@ -652,7 +710,8 @@ public abstract class ChunkGenerator {
+@@ -743,7 +801,8 @@ public abstract class ChunkGenerator {
                                          centerChunk,
                                          sourceChunkPos,
                                          level,
@@ -549,7 +549,7 @@ index f7b93e721e8072775ae9922e595bff7190a5d476..6d02544b7beb9866adc3212eb8bd8b0c
                                      )) {
                                          return;
                                      }
-@@ -677,12 +736,14 @@ public abstract class ChunkGenerator {
+@@ -768,12 +827,14 @@ public abstract class ChunkGenerator {
          final ChunkAccess centerChunk,
          final ChunkPos sourceChunkPos,
          final ResourceKey<Level> level,
@@ -565,7 +565,7 @@ index f7b93e721e8072775ae9922e595bff7190a5d476..6d02544b7beb9866adc3212eb8bd8b0c
          StructureStart start = structure.generate(
              selected.structure(),
              level,
-@@ -690,13 +751,14 @@ public abstract class ChunkGenerator {
+@@ -781,13 +842,14 @@ public abstract class ChunkGenerator {
              this,
              this.biomeSource,
              climateSampler,
@@ -1608,7 +1608,7 @@ index 137be92ab5020e711907aa9cd4cf56fa5ba36b7f..d53c85836242814bf00590ab0e70bb48
      }
  
 diff --git a/net/minecraft/world/level/levelgen/structure/structures/NetherFortressStructure.java b/net/minecraft/world/level/levelgen/structure/structures/NetherFortressStructure.java
-index d693834ad4bb82b51f4d524ee7f0c196cd6e71f1..8f4c60a658ea75559d25a9432013dc6abb3693b3 100644
+index 998ecdb46099ed541b1d4d5d936f97801ee12d62..2016ad495e3ea446c2bfc3b1b8bca099f0ea1552 100644
 --- a/net/minecraft/world/level/levelgen/structure/structures/NetherFortressStructure.java
 +++ b/net/minecraft/world/level/levelgen/structure/structures/NetherFortressStructure.java
 @@ -32,7 +32,7 @@ public class NetherFortressStructure extends Structure {

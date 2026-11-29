@@ -81,6 +81,15 @@ subprojects {
         compileOnly(kotlinx.coroutines.core)
     }
 
+    // Paper enforces checkstyle on its Java projects (now including paper-server); the Kotlin plugins are not checked
+    if (!path.startsWith(":plugins")) {
+        apply(plugin = "io.papermc.paperweight.paper-checkstyle")
+
+        dependencies {
+            "checkstyle"(project(":folia-checkstyle"))
+        }
+    }
+
     tasks.withType<AbstractArchiveTask>().configureEach {
         isPreserveFileTimestamps = false
         isReproducibleFileOrder = true
