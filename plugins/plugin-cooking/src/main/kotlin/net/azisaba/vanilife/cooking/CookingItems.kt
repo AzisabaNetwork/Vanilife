@@ -3,7 +3,9 @@ package net.azisaba.vanilife.cooking
 import io.papermc.paper.registry.RegistryKey
 import io.papermc.paper.registry.TypedKey
 import io.papermc.paper.registry.event.RegistryComposeEvent
+import io.papermc.paper.datacomponent.DataComponentTypes
 import io.papermc.paper.datacomponent.item.FoodProperties
+import io.papermc.paper.datacomponent.item.UseCooldown
 import net.azisaba.vanilife.Season
 import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.item.ServerItem
@@ -85,6 +87,9 @@ object CookingItems {
     val TUNA_SUSHI: TypedKey<ServerItem> = RegistryKey.SERVER_ITEM.typedKey(Key.key(Vanilife.NAMESPACE, "tuna_sushi"))
     val UDON: TypedKey<ServerItem> = RegistryKey.SERVER_ITEM.typedKey(Key.key(Vanilife.NAMESPACE, "udon"))
     val YAKISOBA: TypedKey<ServerItem> = RegistryKey.SERVER_ITEM.typedKey(Key.key(Vanilife.NAMESPACE, "yakisoba"))
+
+    /** Own cooldown group so fanning does not put every server item (they share one base item) on cooldown. */
+    val PAPER_FAN_COOLDOWN_GROUP: Key = Key.key(Vanilife.NAMESPACE, "paper_fan")
 
     internal fun bootstrap(event: RegistryComposeEvent<ServerItem, ServerItemRegistryEntry.Builder>) {
         event.registry().register(BAMBOO_SHOOT, ::bambooShoot)
@@ -493,6 +498,7 @@ object CookingItems {
         builder.translationKey(CookingTranslations.ITEM_VANILIFE_PAPER_FAN)
             .category(ServerItemCategory.TOOL)
             .itemModel(CookingItemModels.PAPER_FAN_ITEM)
+            .withComponent(DataComponentTypes.USE_COOLDOWN, UseCooldown.useCooldown(30f).cooldownGroup(PAPER_FAN_COOLDOWN_GROUP).build())
     }
 
     private fun parfait(builder: ServerItemRegistryEntry.Builder) {

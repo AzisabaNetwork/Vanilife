@@ -152,7 +152,7 @@ object CookingTranslations {
         ITEM_VANILIFE_TUNA_SUSHI to Translation.literal("Tuna Sushi"),
         ITEM_VANILIFE_UDON to Translation.literal("Udon"),
         ITEM_VANILIFE_YAKISOBA to Translation.literal("Yakisoba"),
-    )
+    ) + MealBuff.us()
 
     fun jp(): PackLanguage = mapOf(
         ITEM_VANILIFE_BAMBOO_SHOOT to Translation.literal("たけのこ"),
@@ -228,5 +228,5 @@ object CookingTranslations {
         ITEM_VANILIFE_TUNA_SUSHI to Translation.literal("マグロ寿司"),
         ITEM_VANILIFE_UDON to Translation.literal("うどん"),
         ITEM_VANILIFE_YAKISOBA to Translation.literal("焼きそば"),
-    )
+    ) + MealBuff.jp()
 }
