@@ -43,17 +43,19 @@ import java.util.*
 
 internal class Main : JavaPlugin() {
     private companion object {
-        // Our pack targets a single format; BetterHud overlays for this format are flattened onto the pack root
-        const val PACK_FORMAT: Int = 75
+        // Minecraft 26.3 resource pack format (SharedConstants.RESOURCE_PACK_FORMAT_MAJOR / MINOR).
+        // Our pack targets a single format; BetterHud overlays for this format are flattened onto the pack root.
+        const val PACK_FORMAT_MAJOR: Int = 97
+        const val PACK_FORMAT_MINOR: Int = 1
     }
 
     override fun onEnable() {
-        val betterHudResources = BetterHudResources(PACK_FORMAT, logger)
+        val betterHudResources = BetterHudResources(PACK_FORMAT_MAJOR, logger)
 
         val packed = Packed {
             metadata {
-                minFormat(PACK_FORMAT)
-                maxFormat(PACK_FORMAT)
+                minFormat(PACK_FORMAT_MAJOR, 0)
+                maxFormat(PACK_FORMAT_MAJOR, PACK_FORMAT_MINOR)
                 describe(Component.text("(c) Azisaba Network"))
             }
 
