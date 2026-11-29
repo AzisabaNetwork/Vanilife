@@ -5,9 +5,9 @@ island_font:
   ascent: 7
   merge-default-bitmap: false
   use-unifont: false
-  include:
-    - japan
-    - china
+  # No "include": generate every glyph misaki_gothic has. The preset ranges ("japan" = hiragana/katakana only,
+  # "china" = CJK ideographs) leave out common characters such as "ー" (U+30FC) and "・", which then render as
+  # missing glyphs in island names.
   images:
     island:
       name: "island.png"
