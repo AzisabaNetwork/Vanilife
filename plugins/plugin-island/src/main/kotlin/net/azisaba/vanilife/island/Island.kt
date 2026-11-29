@@ -4,6 +4,8 @@ import io.papermc.paper.registry.TypedKey
 import io.papermc.paper.registry.RegistryKey
 import net.azisaba.serialization.IntProvider
 import net.azisaba.vanilife.ConfigurationHolder
+import net.azisaba.vanilife.island.dragon.DragonAccessor
+import net.azisaba.vanilife.island.dragon.DragonTranslations
 import net.azisaba.vanilife.island.enchantment.EnchantmentAccessor
 import net.azisaba.vanilife.island.event.IslandEnchantmentAddEvent
 import net.azisaba.vanilife.island.event.IslandEnchantmentRemoveEvent
@@ -16,6 +18,8 @@ import net.azisaba.vanilife.island.wrack.WrackAccessor
 import net.azisaba.vanilife.world.IslandPosition
 import net.kyori.adventure.audience.Audience
 import net.kyori.adventure.audience.ForwardingAudience
+import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.Bukkit
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.entity.Player
@@ -31,6 +35,7 @@ class Island internal constructor(
     private val primaryDataAccessor: PrimaryDataAccessor = PrimaryDataAccessor.fromDatabase(position, database),
     private val spawnDataAccessor: SpawnDataAccessor = SpawnDataAccessor.fromDatabase(position, database),
     private val skyColorAccessor: SkyColorAccessor = SkyColorAccessor.fromDatabase(position, database),
+    private val dragonAccessor: DragonAccessor = DragonAccessor.fromDatabase(position, database),
     private val levelDataAccessor: LevelDataAccessor = LevelDataAccessor.fromDatabase(position, database),
     private val enchantmentAccessor: EnchantmentAccessor = EnchantmentAccessor.fromDatabase(position, database),
     private val storageAccessor: StorageAccessor = StorageAccessor.fromDatabase(position, database),
@@ -42,6 +47,7 @@ class Island internal constructor(
     PrimaryDataAccessor by primaryDataAccessor,
     SpawnDataAccessor by spawnDataAccessor,
     SkyColorAccessor by skyColorAccessor,
+    DragonAccessor by dragonAccessor,
     LevelDataAccessor by levelDataAccessor,
     EnchantmentAccessor by enchantmentAccessor,
     StorageAccessor by storageAccessor,
@@ -84,6 +90,10 @@ class Island internal constructor(
             sendSkyColor(player)
         }
 
+        if (dragonInstalled) {
+            player.sendActionBar(Component.translatable(DragonTranslations.DRAGON_ACTIVE, NamedTextColor.LIGHT_PURPLE))
+        }
+
         if (ScoreSource.any { it is ScoreSource.VisitPlayer }) {
             val isFirstVisit = !hasVisited(player)
 
@@ -115,6 +125,7 @@ class Island internal constructor(
         bootstrapPrimaryData()
         bootstrapSpawnData()
         bootstrapSkyColorData()
+        bootstrapDragonData()
         bootstrapLevelData()
         bootstrapEnchantments()
         bootstrapStorage()

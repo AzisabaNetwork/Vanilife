@@ -31,4 +31,17 @@ object IslandsTable : LongIdTable("islands", "position") {
     val skyRainLevel: Column<Float> = float("sky_rain_level").default(0f)
 
     val skyThunderLevel: Column<Float> = float("sky_thunder_level").default(0f)
+
+    // Dragon-Island (see dragon/DragonAccessor)
+    val dragonInstalled: Column<Boolean> = bool("dragon_installed").default(false)
+
+    val dragonPresetAir: Column<String?> = varchar("dragon_preset_air", 64).nullable()
+
+    val dragonPresetWater: Column<String?> = varchar("dragon_preset_water", 64).nullable()
+
+    val dragonLegacyExists: Column<Boolean> = bool("dragon_legacy_exists").default(false)
+
+    val dragonLegacyBoostCredit: Column<Int> = integer("dragon_legacy_boost_credit").default(0)
+
+    val dragonLegacyLastPresetAir: Column<String?> = varchar("dragon_legacy_last_preset_air", 64).nullable()
 }

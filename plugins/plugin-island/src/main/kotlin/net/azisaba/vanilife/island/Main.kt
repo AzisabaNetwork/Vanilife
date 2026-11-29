@@ -3,7 +3,10 @@ package net.azisaba.vanilife.island
 import com.github.retrooper.packetevents.PacketEvents
 import io.github.retrooper.packetevents.factory.spigot.SpigotPacketEventsBuilder
 import net.azisaba.vanilife.ReloadableConfiguration
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents
 import net.azisaba.vanilife.island.cache.IslandCacheMap
+import net.azisaba.vanilife.island.dragon.DragonCommand
+import net.azisaba.vanilife.island.dragon.DragonService
 import net.azisaba.vanilife.island.leveling.LevelingConfiguration
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
 import net.azisaba.vanilife.island.wrack.WrackType
@@ -38,6 +41,7 @@ internal class Main : JavaPlugin() {
         WrackType.bootstrap(this)
 
         val cacheMap = IslandCacheMap(database, plugin = this, wrackConfig = config.map(Configuration::wrack))
+        val dragonService = DragonService(this, cacheMap, database, config.map(Configuration::dragon))
         val ticker = IslandTicker(
             this,
             cacheMap,
@@ -45,6 +49,7 @@ internal class Main : JavaPlugin() {
                 .map(LevelingConfiguration::levelUpRequirements),
             levelUpCheckIntervalTicks = config.map(Configuration::leveling)
                 .map(LevelingConfiguration::levelUpCheckIntervalTicks),
+            dragonService = dragonService,
         )
 
         koinApp = startKoin {
@@ -55,12 +60,20 @@ internal class Main : JavaPlugin() {
                     single<Database> { database }
                     single<IslandTicker> { ticker } onClose { it?.close() }
                     single<IslandCacheMap> { cacheMap }
+                    single<DragonService> { dragonService }
                 },
             )
         }
 
         setupEventListeners(koinApp.koin)
         setupIslandBetterHudPlaceholders()
+
+        dragonService.resetIfSeasonChanged()
+        lifecycleManager.registerEventHandler(
+            LifecycleEvents.COMMANDS.newHandler { event ->
+                event.registrar().register(DragonCommand(this, cacheMap, dragonService).create(), "Dragon-Island commands")
+            }
+        )
     }
 
     override fun onDisable() {

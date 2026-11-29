@@ -17,3 +17,26 @@ dependencies:
       load: BEFORE
     packetevents:
       load: BEFORE
+permissions:
+  vanilife.dragon.admin.*:
+    description: Allows all Dragon-Island admin operations
+    default: op
+    children:
+      vanilife.dragon.admin.grant: true
+      vanilife.dragon.admin.revoke: true
+      vanilife.dragon.admin.status: true
+  vanilife.dragon.admin.grant:
+    description: Allows /island dragon grant and managing other islands
+    default: op
+  vanilife.dragon.admin.revoke:
+    description: Allows /island dragon revoke
+    default: op
+  vanilife.dragon.admin.status:
+    description: Allows /island dragon status for any island
+    default: op
+  vanilife.dragon.use:
+    description: Allows owners to use /island dragon status and setcolor
+    default: true
+  vanilife.dragon.redeem:
+    description: Allows redeeming dragon legacy tickets
+    default: true

@@ -7,6 +7,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import net.azisaba.vanilife.ConfigurationHolder
 import net.azisaba.vanilife.island.cache.IslandCacheMap
+import net.azisaba.vanilife.island.dragon.DragonService
 import net.azisaba.vanilife.island.leveling.requirements.LevelUpRequirementProvider
 import net.azisaba.vanilife.island.leveling.tryLevelUp
 import org.bukkit.Bukkit
@@ -19,6 +20,7 @@ internal class IslandTicker(
     private val cacheMap: IslandCacheMap,
     private val levelUpRequirements: ConfigurationHolder<LevelUpRequirementProvider>,
     private val levelUpCheckIntervalTicks: ConfigurationHolder<Long>,
+    private val dragonService: DragonService,
 ) : AutoCloseable {
     private val job: Job = plugin.launch {
         var time = 0L
@@ -46,6 +48,10 @@ internal class IslandTicker(
         val tickLevel = tickLevel()
         if (time % tickLevel.tickInterval == 0L) {
             tickLevel.tick(this, time)
+        }
+
+        if (tickLevel == TickLevel.ACTIVE) {
+            dragonService.tick(this, time)
         }
 
         val levelUpCheckInterval = levelUpCheckIntervalTicks.value().coerceAtLeast(1L)
