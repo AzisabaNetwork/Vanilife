@@ -34,7 +34,7 @@ mining_combo_font:
       y: 5
       scale: 1.5
     netherite_pickaxe:
-      name: "item/stone_pickaxe.png"
+      name: "item/netherite_pickaxe.png"
       x: 0
       y: 5
       scale: 1.5
