@@ -1,0 +1,266 @@
+package net.azisaba.vanilife.menuprovider.tutorial
+
+import io.papermc.paper.registry.keys.SoundEventKeys
+import net.azisaba.vanilife.ConfigurationHolder
+import net.azisaba.vanilife.menuprovider.tutorial.dialog.TutorialDialogs
+import net.azisaba.vanilife.world.IslandsWorld
+import net.azisaba.vanilife.world.ResourceWorld
+import net.kyori.adventure.bossbar.BossBar
+import net.kyori.adventure.sound.Sound
+import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.event.ClickCallback
+import net.kyori.adventure.text.event.ClickEvent
+import net.kyori.adventure.text.event.HoverEvent
+import net.kyori.adventure.text.format.NamedTextColor
+import net.kyori.adventure.text.format.TextDecoration
+import net.kyori.adventure.title.Title
+import org.bukkit.entity.Player
+import org.bukkit.plugin.Plugin
+import java.time.Duration
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+
+/**
+ * Tracks each player's tutorial progress and drives the boss bar, titles and dialogs.
+ *
+ * Public methods may be called from any thread: state changes are always hopped onto the player's
+ * owning thread through the entity scheduler, because PDC access is region-bound on Folia.
+ */
+internal class TutorialManager(
+    private val plugin: Plugin,
+    private val config: ConfigurationHolder<TutorialConfiguration>,
+) {
+    private val bossBars: MutableMap<UUID, BossBar> = ConcurrentHashMap()
+
+    private val callbackOptions: ClickCallback.Options = ClickCallback.Options.builder()
+        .uses(1)
+        .lifetime(Duration.ofMinutes(30))
+        .build()
+
+    val isEnabled: Boolean
+        get() = config.value().enabled
+
+    fun handleJoin(player: Player) {
+        if (!isEnabled) return
+
+        onPlayerThread(player) {
+            when (val status = TutorialStorage.read(player)) {
+                TutorialStatus.NotStarted -> {
+                    TutorialStorage.write(player, TutorialStatus.Pending)
+                    if (player.hasPlayedBefore()) {
+                        // Existing players get a gentle announcement instead of a dialog popping up
+                        sendReminder(player, TutorialTranslations.CHAT_VANILIFE_TUTORIAL_ADDED)
+                    } else {
+                        player.scheduler.runDelayed(
+                            plugin,
+                            { player.showDialog(TutorialDialogs.welcome(player)) },
+                            null,
+                            config.value().welcomeDelayTicks.coerceAtLeast(1L),
+                        )
+                    }
+                }
+                TutorialStatus.Pending -> sendReminder(player, TutorialTranslations.CHAT_VANILIFE_TUTORIAL_REMINDER)
+                is TutorialStatus.InProgress -> updateBossBar(player, status)
+                TutorialStatus.Completed, TutorialStatus.Skipped -> Unit
+            }
+
+            // Periodic check: refreshes the boss bar and detects world-based steps even if a world change event was missed
+            player.scheduler.runAtFixedRate(plugin, { tick(player) }, null, 40L, 40L)
+        }
+    }
+
+    fun handleQuit(player: Player) {
+        bossBars.remove(player.uniqueId)?.let(player::hideBossBar)
+    }
+
+    fun start(player: Player) {
+        onPlayerThread(player) {
+            val status = TutorialStatus.InProgress(TutorialStep.FIRST, 0)
+            TutorialStorage.write(player, status)
+            updateBossBar(player, status)
+            player.playSound(Sound.sound(SoundEventKeys.BLOCK_NOTE_BLOCK_CHIME, Sound.Source.MASTER, 0.6f, 1.4f))
+            player.showDialog(TutorialDialogs.step(status.step, status.progress))
+            checkWorldSteps(player, status)
+        }
+    }
+
+    fun skip(player: Player) {
+        onPlayerThread(player) {
+            TutorialStorage.write(player, TutorialStatus.Skipped)
+            hideBossBar(player)
+            player.sendMessage(Component.translatable(TutorialTranslations.CHAT_VANILIFE_TUTORIAL_SKIPPED, NamedTextColor.GRAY))
+        }
+    }
+
+    fun openStatus(player: Player) {
+        onPlayerThread(player) {
+            player.showDialog(TutorialDialogs.status(TutorialStorage.read(player)))
+        }
+    }
+
+    /** Adds progress to [step] if it is the player's current step. */
+    fun progress(player: Player, step: TutorialStep, amount: Int = 1) {
+        if (!isEnabled) return
+        onPlayerThread(player) { progressNow(player, step, amount) }
+    }
+
+    fun sendReminder(player: Player, messageKey: String) {
+        player.sendMessage(
+            Component.text()
+                .append(Component.translatable(messageKey, NamedTextColor.YELLOW))
+                .appendSpace()
+                .append(
+                    Component.translatable(TutorialTranslations.CHAT_VANILIFE_TUTORIAL_START, NamedTextColor.GREEN, TextDecoration.BOLD)
+                        .hoverEvent(HoverEvent.showText(Component.translatable(TutorialTranslations.DIALOG_VANILIFE_TUTORIAL_WELCOME_START_TOOLTIP)))
+                        .clickEvent(ClickEvent.callback({ audience -> (audience as? Player)?.let(::start) }, callbackOptions))
+                )
+                .appendSpace()
+                .append(
+                    Component.translatable(TutorialTranslations.CHAT_VANILIFE_TUTORIAL_LATER, NamedTextColor.GRAY)
+                        .clickEvent(
+                            ClickEvent.callback(
+                                { audience -> (audience as? Player)?.showDialog(TutorialDialogs.skipConfirmation()) },
+                                callbackOptions,
+                            )
+                        )
+                )
+        )
+    }
+
+    private fun tick(player: Player) {
+        if (!isEnabled) {
+            hideBossBar(player)
+            return
+        }
+        val status = TutorialStorage.read(player) as? TutorialStatus.InProgress
+        if (status == null) {
+            hideBossBar(player)
+            return
+        }
+        updateBossBar(player, status)
+        checkWorldSteps(player, status)
+    }
+
+    private fun checkWorldSteps(player: Player, status: TutorialStatus.InProgress) {
+        val reached = when (status.step) {
+            TutorialStep.VISIT_RESOURCE_WORLD -> player.world is ResourceWorld
+            TutorialStep.RETURN_TO_ISLAND -> player.world is IslandsWorld
+            else -> false
+        }
+        if (reached) progressNow(player, status.step, status.step.goal)
+    }
+
+    private fun progressNow(player: Player, step: TutorialStep, amount: Int) {
+        val status = TutorialStorage.read(player) as? TutorialStatus.InProgress ?: return
+        if (status.step != step) return
+
+        val newProgress = (status.progress + amount).coerceAtMost(step.goal)
+        if (newProgress >= step.goal) {
+            completeStep(player, step)
+            return
+        }
+
+        val updated = status.copy(progress = newProgress)
+        TutorialStorage.write(player, updated)
+        updateBossBar(player, updated)
+        player.playSound(Sound.sound(SoundEventKeys.ENTITY_EXPERIENCE_ORB_PICKUP, Sound.Source.MASTER, 0.4f, 1.6f))
+    }
+
+    private fun completeStep(player: Player, step: TutorialStep) {
+        val next = step.next()
+        if (next == null) {
+            finish(player)
+            return
+        }
+
+        val status = TutorialStatus.InProgress(next, 0)
+        TutorialStorage.write(player, status)
+        updateBossBar(player, status)
+
+        player.showTitle(
+            Title.title(
+                Component.translatable(TutorialTranslations.TUTORIAL_VANILIFE_STEP_CLEAR, NamedTextColor.GOLD, TextDecoration.BOLD),
+                Component.translatable(step.objectiveKey, NamedTextColor.WHITE),
+                Title.Times.times(Duration.ofMillis(200), Duration.ofMillis(1800), Duration.ofMillis(400)),
+            )
+        )
+        player.playSound(Sound.sound(SoundEventKeys.ENTITY_PLAYER_LEVELUP, Sound.Source.MASTER, 0.7f, 1.2f))
+
+        if (config.value().autoOpenStepDialog) {
+            // Give the title a moment before the next explanation shows up
+            player.scheduler.runDelayed(plugin, { player.showDialog(TutorialDialogs.step(next, 0)) }, null, 30L)
+        } else {
+            sendNextStep(player, next)
+        }
+
+        // The player may already be standing where the next step wants them to be
+        checkWorldSteps(player, status)
+    }
+
+    private fun finish(player: Player) {
+        TutorialStorage.write(player, TutorialStatus.Completed)
+        hideBossBar(player)
+
+        player.showTitle(
+            Title.title(
+                Component.translatable(TutorialTranslations.TUTORIAL_VANILIFE_COMPLETE, NamedTextColor.GOLD, TextDecoration.BOLD),
+                Component.translatable(TutorialTranslations.TUTORIAL_VANILIFE_COMPLETE_SUBTITLE, NamedTextColor.YELLOW),
+                Title.Times.times(Duration.ofMillis(300), Duration.ofMillis(3000), Duration.ofMillis(600)),
+            )
+        )
+        player.playSound(Sound.sound(SoundEventKeys.UI_TOAST_CHALLENGE_COMPLETE, Sound.Source.MASTER, 0.8f, 1.0f))
+        player.scheduler.runDelayed(plugin, { player.showDialog(TutorialDialogs.complete(player)) }, null, 60L)
+    }
+
+    private fun sendNextStep(player: Player, step: TutorialStep) {
+        player.sendMessage(
+            Component.text()
+                .append(sprite(step.sprite))
+                .appendSpace()
+                .append(
+                    Component.translatable(
+                        TutorialTranslations.CHAT_VANILIFE_TUTORIAL_NEXT_STEP,
+                        NamedTextColor.YELLOW,
+                        Component.translatable(step.objectiveKey, NamedTextColor.WHITE),
+                    )
+                )
+                .appendSpace()
+                .append(
+                    Component.translatable(TutorialTranslations.CHAT_VANILIFE_TUTORIAL_OPEN, NamedTextColor.AQUA)
+                        .clickEvent(ClickEvent.showDialog(TutorialDialogs.step(step, 0)))
+                )
+        )
+    }
+
+    private fun updateBossBar(player: Player, status: TutorialStatus.InProgress) {
+        if (!config.value().showBossBar) {
+            hideBossBar(player)
+            return
+        }
+
+        val name = Component.translatable(
+            TutorialTranslations.TUTORIAL_VANILIFE_BOSSBAR,
+            NamedTextColor.WHITE,
+            Component.text(status.step.number.toString(), NamedTextColor.GOLD),
+            Component.text(TutorialStep.COUNT.toString(), NamedTextColor.GOLD),
+            Component.translatable(status.step.objectiveKey, NamedTextColor.YELLOW),
+            Component.text(status.progress.toString()),
+            Component.text(status.step.goal.toString()),
+        )
+        val progress = (status.progress.toFloat() / status.step.goal).coerceIn(0f, 1f)
+
+        val bossBar = bossBars.computeIfAbsent(player.uniqueId) {
+            BossBar.bossBar(name, progress, status.step.barColor, BossBar.Overlay.PROGRESS)
+        }
+        bossBar.name(name).progress(progress).color(status.step.barColor)
+        player.showBossBar(bossBar)
+    }
+
+    private fun hideBossBar(player: Player) {
+        bossBars.remove(player.uniqueId)?.let(player::hideBossBar)
+    }
+
+    private inline fun onPlayerThread(player: Player, crossinline block: () -> Unit) {
+        player.scheduler.run(plugin, { block() }, null)
+    }
+}

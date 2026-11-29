@@ -1,0 +1,145 @@
+package net.azisaba.vanilife.menuprovider.tutorial.dialog
+
+import io.papermc.paper.dialog.Dialog
+import io.papermc.paper.registry.RegistryAccess
+import io.papermc.paper.registry.RegistryKey
+import io.papermc.paper.registry.data.dialog.ActionButton
+import io.papermc.paper.registry.data.dialog.DialogBase
+import io.papermc.paper.registry.data.dialog.DialogRegistryEntry
+import io.papermc.paper.registry.data.dialog.action.DialogAction
+import io.papermc.paper.registry.data.dialog.body.DialogBody
+import io.papermc.paper.registry.data.dialog.type.DialogType
+import io.papermc.paper.registry.event.RegistryComposeEvent
+import io.papermc.paper.registry.set.RegistrySet
+import net.azisaba.vanilife.island.IslandFeature
+import net.azisaba.vanilife.menuprovider.tutorial.GuideTopic
+import net.azisaba.vanilife.menuprovider.tutorial.TutorialTranslations
+import net.azisaba.vanilife.menuprovider.tutorial.paragraph
+import net.azisaba.vanilife.menuprovider.tutorial.quickActionsKey
+import net.azisaba.vanilife.menuprovider.tutorial.sprite
+import net.kyori.adventure.audience.Audience
+import net.kyori.adventure.key.Key
+import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.JoinConfiguration
+import net.kyori.adventure.text.event.ClickCallback
+import net.kyori.adventure.text.format.NamedTextColor
+
+/**
+ * The guidebook: a static set of dialogs registered in the dialog registry at bootstrap.
+ *
+ * Because they are registry entries, they can be put into the `#minecraft:quick_actions` and
+ * `#minecraft:pause_screen_additions` dialog tags and are opened entirely client-side.
+ * Note: ItemStacks cannot be created during bootstrap, so these dialogs use sprite object components for icons.
+ */
+internal object GuideDialogs {
+    private const val BODY_WIDTH: Int = 300
+
+    val TITLE: Component = Component.text()
+        .append(sprite(Key.key("block/bookshelf")))
+        .appendSpace()
+        .append(Component.translatable(TutorialTranslations.DIALOG_VANILIFE_GUIDE))
+        .build()
+
+    fun bootstrap(event: RegistryComposeEvent<Dialog, DialogRegistryEntry.Builder>) {
+        GuideTopic.entries.forEach { topic ->
+            event.registry().register(topic.dialogKey) { builder -> topic(builder, topic) }
+        }
+        event.registry().register(GuideTopic.GUIDE) { builder -> guide(builder) }
+    }
+
+    fun showGuide(audience: Audience) {
+        audience.showDialog(RegistryAccess.registryAccess().getRegistry(RegistryKey.DIALOG).getOrThrow(GuideTopic.GUIDE))
+    }
+
+    private fun guide(builder: DialogRegistryEntry.Builder) {
+        builder
+            .base(
+                DialogBase.builder(TITLE)
+                    .externalTitle(TITLE.color(NamedTextColor.AQUA))
+                    .pause(false)
+                    .body(
+                        listOf(
+                            DialogBody.plainMessage(
+                                Component.translatable(TutorialTranslations.DIALOG_VANILIFE_GUIDE_DESCRIPTION),
+                                BODY_WIDTH,
+                            )
+                        )
+                    )
+                    .build()
+            )
+            .type(
+                DialogType.dialogList(RegistrySet.keySet(RegistryKey.DIALOG, GuideTopic.entries.map(GuideTopic::dialogKey)))
+                    .columns(2)
+                    .buttonWidth(150)
+                    .exitAction(
+                        ActionButton.builder(Component.translatable("gui.done"))
+                            .action(
+                                DialogAction.customClick(
+                                    { _, audience -> audience.closeDialog() },
+                                    ClickCallback.Options.builder().uses(ClickCallback.UNLIMITED_USES).build(),
+                                )
+                            )
+                            .build()
+                    )
+                    .build()
+            )
+    }
+
+    private fun topic(builder: DialogRegistryEntry.Builder, topic: GuideTopic) {
+        val title = Component.text()
+            .append(sprite(topic.icon))
+            .appendSpace()
+            .append(Component.translatable(topic.titleKey))
+            .build()
+
+        val body = buildList<DialogBody> {
+            topic.paragraphIcons.forEachIndexed { index, icon ->
+                // Every paragraph receives the quick actions key binding; only the ones that reference it use it
+                add(
+                    DialogBody.plainMessage(
+                        paragraph(icon, Component.translatable(topic.paragraphKey(index), quickActionsKey())),
+                        BODY_WIDTH,
+                    )
+                )
+            }
+
+            if (topic == GuideTopic.ISLAND) {
+                add(DialogBody.plainMessage(featureList(), BODY_WIDTH))
+            }
+        }
+
+        builder
+            .base(
+                DialogBase.builder(title)
+                    .externalTitle(title)
+                    .pause(false)
+                    .body(body)
+                    .build()
+            )
+            .type(
+                DialogType.notice(
+                    ActionButton.builder(Component.translatable("gui.back"))
+                        .action(
+                            DialogAction.customClick(
+                                { _, audience -> showGuide(audience) },
+                                ClickCallback.Options.builder().uses(ClickCallback.UNLIMITED_USES).build(),
+                            )
+                        )
+                        .build()
+                )
+            )
+    }
+
+    /** One line per unlockable island feature, generated from [IslandFeature] so it never goes stale. */
+    fun featureList(): Component = Component.join(
+        JoinConfiguration.newlines(),
+        IslandFeature.entries.map { feature ->
+            Component.translatable(
+                TutorialTranslations.DIALOG_VANILIFE_TUTORIAL_COMPLETE_FEATURE,
+                NamedTextColor.GRAY,
+                Component.text(feature.requiredLevel.toString(), NamedTextColor.GREEN),
+                Component.translatable(feature, NamedTextColor.WHITE),
+            )
+        },
+    )
+}

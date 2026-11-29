@@ -1,6 +1,9 @@
 package net.azisaba.vanilife.menuprovider
 
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents
 import net.azisaba.vanilife.ReloadableConfiguration
+import net.azisaba.vanilife.menuprovider.tutorial.TutorialCommands
+import net.azisaba.vanilife.menuprovider.tutorial.TutorialManager
 import net.azisaba.vanilife.reloadableConfig
 import org.bukkit.plugin.Plugin
 import org.bukkit.plugin.java.JavaPlugin
@@ -13,17 +16,26 @@ internal class Main : JavaPlugin() {
 
     override fun onEnable() {
         val config = reloadableConfig(Configuration(), Configuration.serializer())
+        val tutorialManager = TutorialManager(this, config.map(Configuration::tutorial))
 
         koinApp = startKoin {
             modules(
                 module {
                     single<Plugin> { this@Main }
                     single<ReloadableConfiguration<Configuration>> { config }
+                    single<TutorialManager> { tutorialManager }
                 },
             )
         }
 
-        setupEventListeners()
+        setupEventListeners(tutorialManager)
+
+        lifecycleManager.registerEventHandler(
+            LifecycleEvents.COMMANDS.newHandler { event ->
+                event.registrar().register(TutorialCommands.tutorial(tutorialManager), "Open the tutorial")
+                event.registrar().register(TutorialCommands.guide(), "Open the guidebook")
+            }
+        )
     }
 
     override fun onDisable() {

@@ -1,0 +1,515 @@
+package net.azisaba.vanilife.menuprovider.tutorial
+
+import net.azisaba.packed.lang.PackLanguage
+import net.azisaba.packed.lang.Translation
+
+object TutorialTranslations {
+    const val DIALOG_VANILIFE_MENU_TUTORIAL: String = "dialog.vanilife.menu.tutorial"
+
+    const val DIALOG_VANILIFE_TUTORIAL_WELCOME: String = "dialog.vanilife.tutorial.welcome"
+    const val DIALOG_VANILIFE_TUTORIAL_WELCOME_GREETING: String = "dialog.vanilife.tutorial.welcome.greeting"
+    const val DIALOG_VANILIFE_TUTORIAL_WELCOME_BODY: String = "dialog.vanilife.tutorial.welcome.body"
+    const val DIALOG_VANILIFE_TUTORIAL_WELCOME_MENU_HINT: String = "dialog.vanilife.tutorial.welcome.menu_hint"
+    const val DIALOG_VANILIFE_TUTORIAL_WELCOME_START: String = "dialog.vanilife.tutorial.welcome.start"
+    const val DIALOG_VANILIFE_TUTORIAL_WELCOME_START_TOOLTIP: String = "dialog.vanilife.tutorial.welcome.start.tooltip"
+    const val DIALOG_VANILIFE_TUTORIAL_WELCOME_LATER: String = "dialog.vanilife.tutorial.welcome.later"
+
+    const val DIALOG_VANILIFE_TUTORIAL_SKIP: String = "dialog.vanilife.tutorial.skip"
+    const val DIALOG_VANILIFE_TUTORIAL_SKIP_BODY: String = "dialog.vanilife.tutorial.skip.body"
+    const val DIALOG_VANILIFE_TUTORIAL_SKIP_YES: String = "dialog.vanilife.tutorial.skip.yes"
+    const val DIALOG_VANILIFE_TUTORIAL_SKIP_NO: String = "dialog.vanilife.tutorial.skip.no"
+
+    const val DIALOG_VANILIFE_TUTORIAL_STEP: String = "dialog.vanilife.tutorial.step"
+    const val DIALOG_VANILIFE_TUTORIAL_STEP_PROGRESS: String = "dialog.vanilife.tutorial.step.progress"
+    const val DIALOG_VANILIFE_TUTORIAL_STEP_OK: String = "dialog.vanilife.tutorial.step.ok"
+
+    const val DIALOG_VANILIFE_TUTORIAL_STATUS: String = "dialog.vanilife.tutorial.status"
+    const val DIALOG_VANILIFE_TUTORIAL_STATUS_CURRENT: String = "dialog.vanilife.tutorial.status.current"
+    const val DIALOG_VANILIFE_TUTORIAL_STATUS_PENDING: String = "dialog.vanilife.tutorial.status.pending"
+    const val DIALOG_VANILIFE_TUTORIAL_STATUS_COMPLETED: String = "dialog.vanilife.tutorial.status.completed"
+    const val DIALOG_VANILIFE_TUTORIAL_STATUS_SKIPPED: String = "dialog.vanilife.tutorial.status.skipped"
+    const val DIALOG_VANILIFE_TUTORIAL_STATUS_SHOW_STEP: String = "dialog.vanilife.tutorial.status.show_step"
+    const val DIALOG_VANILIFE_TUTORIAL_STATUS_START: String = "dialog.vanilife.tutorial.status.start"
+    const val DIALOG_VANILIFE_TUTORIAL_STATUS_RESTART: String = "dialog.vanilife.tutorial.status.restart"
+    const val DIALOG_VANILIFE_TUTORIAL_STATUS_SKIP: String = "dialog.vanilife.tutorial.status.skip"
+    const val DIALOG_VANILIFE_TUTORIAL_STATUS_GUIDE: String = "dialog.vanilife.tutorial.status.guide"
+
+    const val DIALOG_VANILIFE_TUTORIAL_COMPLETE: String = "dialog.vanilife.tutorial.complete"
+    const val DIALOG_VANILIFE_TUTORIAL_COMPLETE_BODY: String = "dialog.vanilife.tutorial.complete.body"
+    const val DIALOG_VANILIFE_TUTORIAL_COMPLETE_GOALS: String = "dialog.vanilife.tutorial.complete.goals"
+    const val DIALOG_VANILIFE_TUTORIAL_COMPLETE_FEATURE: String = "dialog.vanilife.tutorial.complete.feature"
+    const val DIALOG_VANILIFE_TUTORIAL_COMPLETE_CLOSE: String = "dialog.vanilife.tutorial.complete.close"
+
+    const val DIALOG_VANILIFE_GUIDE: String = "dialog.vanilife.guide"
+    const val DIALOG_VANILIFE_GUIDE_DESCRIPTION: String = "dialog.vanilife.guide.description"
+
+    const val TUTORIAL_VANILIFE_BOSSBAR: String = "tutorial.vanilife.bossbar"
+    const val TUTORIAL_VANILIFE_STEP_CLEAR: String = "tutorial.vanilife.step_clear"
+    const val TUTORIAL_VANILIFE_COMPLETE: String = "tutorial.vanilife.complete"
+    const val TUTORIAL_VANILIFE_COMPLETE_SUBTITLE: String = "tutorial.vanilife.complete.subtitle"
+
+    const val CHAT_VANILIFE_TUTORIAL_ADDED: String = "chat.vanilife.tutorial.added"
+    const val CHAT_VANILIFE_TUTORIAL_REMINDER: String = "chat.vanilife.tutorial.reminder"
+    const val CHAT_VANILIFE_TUTORIAL_START: String = "chat.vanilife.tutorial.start"
+    const val CHAT_VANILIFE_TUTORIAL_LATER: String = "chat.vanilife.tutorial.later"
+    const val CHAT_VANILIFE_TUTORIAL_NEXT_STEP: String = "chat.vanilife.tutorial.next_step"
+    const val CHAT_VANILIFE_TUTORIAL_OPEN: String = "chat.vanilife.tutorial.open"
+    const val CHAT_VANILIFE_TUTORIAL_SKIPPED: String = "chat.vanilife.tutorial.skipped"
+
+    private fun step(step: TutorialStep, objective: String, description: Translation, hint: String): List<Pair<String, Translation>> = listOf(
+        step.objectiveKey to Translation.literal(objective),
+        step.descriptionKey to description,
+        step.hintKey to Translation.literal(hint),
+    )
+
+    private fun guide(topic: GuideTopic, title: String, vararg paragraphs: Translation): List<Pair<String, Translation>> =
+        buildList {
+            add(topic.titleKey to Translation.literal(title))
+            paragraphs.forEachIndexed { index, paragraph -> add(topic.paragraphKey(index) to paragraph) }
+        }
+
+    fun us(): PackLanguage = buildList<Pair<String, Translation>> {
+        add(DIALOG_VANILIFE_MENU_TUTORIAL to Translation.literal("Tutorial"))
+
+        add(DIALOG_VANILIFE_TUTORIAL_WELCOME to Translation.literal("Welcome to Vanilife!"))
+        add(DIALOG_VANILIFE_TUTORIAL_WELCOME_GREETING to Translation.literal("Nice to meet you, ") + Translation.placeholder() + Translation.literal("!"))
+        add(
+            DIALOG_VANILIFE_TUTORIAL_WELCOME_BODY to Translation.literal(
+                "This island is all yours. Chop trees, grow crops and build to raise your island's level " +
+                    "and unlock new features one after another."
+            )
+        )
+        add(
+            DIALOG_VANILIFE_TUTORIAL_WELCOME_MENU_HINT to Translation.literal("Press ") + Translation.placeholder() +
+                Translation.literal(" (Quick Actions) or open the pause menu to access the Vanilife Menu at any time.")
+        )
+        add(DIALOG_VANILIFE_TUTORIAL_WELCOME_START to Translation.literal("Start the tutorial"))
+        add(DIALOG_VANILIFE_TUTORIAL_WELCOME_START_TOOLTIP to Translation.literal("Learn the basics through 6 short goals"))
+        add(DIALOG_VANILIFE_TUTORIAL_WELCOME_LATER to Translation.literal("Maybe later"))
+
+        add(DIALOG_VANILIFE_TUTORIAL_SKIP to Translation.literal("Skip the tutorial?"))
+        add(DIALOG_VANILIFE_TUTORIAL_SKIP_BODY to Translation.literal("You can restart it any time from \"Tutorial\" in the menu or with /tutorial."))
+        add(DIALOG_VANILIFE_TUTORIAL_SKIP_YES to Translation.literal("Skip"))
+        add(DIALOG_VANILIFE_TUTORIAL_SKIP_NO to Translation.literal("I'll do it"))
+
+        add(DIALOG_VANILIFE_TUTORIAL_STEP to Translation.literal("STEP ") + Translation.placeholder() + Translation.literal("/") + Translation.placeholder())
+        add(
+            DIALOG_VANILIFE_TUTORIAL_STEP_PROGRESS to Translation.literal("Progress: ") + Translation.placeholder() +
+                Translation.literal("  ") + Translation.placeholder() + Translation.literal(" / ") + Translation.placeholder()
+        )
+        add(DIALOG_VANILIFE_TUTORIAL_STEP_OK to Translation.literal("Let's go!"))
+
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS to Translation.literal("Tutorial"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_CURRENT to Translation.literal("Current goal:"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_PENDING to Translation.literal("You haven't started the tutorial yet."))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_COMPLETED to Translation.literal("You have completed the tutorial. Nice work!"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_SKIPPED to Translation.literal("You skipped the tutorial."))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_SHOW_STEP to Translation.literal("Show the current goal"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_START to Translation.literal("Start the tutorial"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_RESTART to Translation.literal("Start over"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_SKIP to Translation.literal("Skip"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_GUIDE to Translation.literal("Read the guidebook"))
+
+        add(DIALOG_VANILIFE_TUTORIAL_COMPLETE to Translation.literal("Tutorial complete!"))
+        add(
+            DIALOG_VANILIFE_TUTORIAL_COMPLETE_BODY to Translation.literal(
+                "Congratulations! You now know the basics of Vanilife.\nKeep growing your island to unlock more features."
+            )
+        )
+        add(DIALOG_VANILIFE_TUTORIAL_COMPLETE_GOALS to Translation.literal("Next goals"))
+        add(
+            DIALOG_VANILIFE_TUTORIAL_COMPLETE_FEATURE to Translation.literal("- Island level ") + Translation.placeholder() +
+                Translation.literal(": ") + Translation.placeholder()
+        )
+        add(DIALOG_VANILIFE_TUTORIAL_COMPLETE_CLOSE to Translation.literal("Off to my island!"))
+
+        add(DIALOG_VANILIFE_GUIDE to Translation.literal("Guidebook"))
+        add(DIALOG_VANILIFE_GUIDE_DESCRIPTION to Translation.literal("Pick a topic you want to learn about."))
+
+        add(
+            TUTORIAL_VANILIFE_BOSSBAR to Translation.literal("Tutorial ") + Translation.placeholder() + Translation.literal("/") +
+                Translation.placeholder() + Translation.literal(" | ") + Translation.placeholder() + Translation.literal(" (") +
+                Translation.placeholder() + Translation.literal("/") + Translation.placeholder() + Translation.literal(")")
+        )
+        add(TUTORIAL_VANILIFE_STEP_CLEAR to Translation.literal("Step clear!"))
+        add(TUTORIAL_VANILIFE_COMPLETE to Translation.literal("Tutorial complete!"))
+        add(TUTORIAL_VANILIFE_COMPLETE_SUBTITLE to Translation.literal("Enjoy your island life!"))
+
+        add(CHAT_VANILIFE_TUTORIAL_ADDED to Translation.literal("A tutorial has been added! Check out how to play."))
+        add(CHAT_VANILIFE_TUTORIAL_REMINDER to Translation.literal("You can learn how to play in the tutorial."))
+        add(CHAT_VANILIFE_TUTORIAL_START to Translation.literal("[Start]"))
+        add(CHAT_VANILIFE_TUTORIAL_LATER to Translation.literal("[Not now]"))
+        add(CHAT_VANILIFE_TUTORIAL_NEXT_STEP to Translation.literal("Next goal: ") + Translation.placeholder())
+        add(CHAT_VANILIFE_TUTORIAL_OPEN to Translation.literal("[Details]"))
+        add(
+            CHAT_VANILIFE_TUTORIAL_SKIPPED to Translation.literal(
+                "Tutorial skipped. You can restart it any time from \"Tutorial\" in the menu or with /tutorial."
+            )
+        )
+
+        addAll(
+            step(
+                TutorialStep.CHOP_LOGS,
+                "Collect 3 logs",
+                Translation.literal(
+                    "Let's start by chopping a tree on your island. Logs are the basis of building and tools.\n" +
+                        "Chopping trees also raises your island score a little."
+                ),
+                "Hint: You can punch trees by hand, but an axe is much faster.",
+            )
+        )
+        addAll(
+            step(
+                TutorialStep.HARVEST_CROPS,
+                "Harvest 3 grown crops",
+                Translation.literal(
+                    "Your island comes with a small wheat field. Break crops once they are fully grown to harvest them. " +
+                        "Replant the seeds and they will grow again."
+                ),
+                "Hint: Harvesting also earns island score. The \"Harvest\" enchantments replant crops for you.",
+            )
+        )
+        addAll(
+            step(
+                TutorialStep.BUILD,
+                "Place 8 blocks on your island",
+                Translation.literal(
+                    "Try building something on your island. Placing building blocks such as planks, cobblestone, bricks, " +
+                        "glass and torches raises your island score."
+                ),
+                "Hint: Anywhere on your own island is fine. You can't build on other players' islands.",
+            )
+        )
+        addAll(
+            step(
+                TutorialStep.OPEN_WRACK,
+                "Open a piece of drift",
+                Translation.literal(
+                    "While you spend time on your island, bottles and other drift wash up on the shore. " +
+                        "Right-click one once it reaches the beach to open it.\nSome of them contain new enchantments!"
+                ),
+                "Hint: Drift only arrives while you are on your island. Watch the sea for a while.",
+            )
+        )
+        addAll(
+            step(
+                TutorialStep.VISIT_RESOURCE_WORLD,
+                "Travel to the resource world",
+                Translation.literal(
+                    "Light a fire inside the prismarine frame on your island to open a portal. " +
+                        "Step into it to visit the resource world, where you can gather ores and materials."
+                ),
+                "Hint: Use flint and steel to light the fire. Frozen ores can be found in icy caves.",
+            )
+        )
+        addAll(
+            step(
+                TutorialStep.RETURN_TO_ISLAND,
+                "Return to your island",
+                Translation.literal("You can always go home with \"Return to Island\" in the menu. Press ") +
+                    Translation.placeholder() + Translation.literal(" to open the menu and give it a try."),
+                "Hint: The menu is also available from the pause screen (Esc).",
+            )
+        )
+
+        addAll(
+            guide(
+                GuideTopic.ISLAND,
+                "Your island and island level",
+                Translation.literal("This island is yours. Only you can place or break blocks here."),
+                Translation.literal(
+                    "Harvesting crops, chopping logs and placing building blocks earn island score. " +
+                        "From level 5 breeding animals counts too, and from level 10 visiting other islands."
+                ),
+                Translation.literal(
+                    "Repeating the same action earns less and less score, but it recovers over time. " +
+                        "Enjoying a little of everything is the trick."
+                ),
+                Translation.literal("Once you have enough score your island levels up and unlocks new features:"),
+            )
+        )
+        addAll(
+            guide(
+                GuideTopic.WRACK,
+                "Drift and enchantments",
+                Translation.literal("While you are on your island, bottles and other drift wash ashore. Right-click them to open."),
+                Translation.literal("Besides items, drift may contain new enchantments. Found enchantments are recorded on your island."),
+                Translation.literal(
+                    "The enchanting table only works on your island. Spend experience to apply enchantments recorded on your island."
+                ),
+                Translation.literal(
+                    "Check which enchantments exist in the \"Enchantment Encyclopedia\" in the menu. " +
+                        "Higher island levels bring rarer drift."
+                ),
+            )
+        )
+        addAll(
+            guide(
+                GuideTopic.RESOURCE_WORLD,
+                "The resource world",
+                Translation.literal("Light a fire inside the prismarine frame on your island to open a portal to the resource world."),
+                Translation.literal("In the resource world you can gather ores, wood and other materials."),
+                Translation.literal("Caves in cold regions sometimes hold frozen ores."),
+                Translation.literal("To go home, choose \"Return to Island\" in the menu."),
+            )
+        )
+        addAll(
+            guide(
+                GuideTopic.ENCHANTMENTS,
+                "Handy enchantments",
+                Translation.literal("Timber: break the bottom log and the whole tree falls. Reforestation: replants saplings automatically."),
+                Translation.literal("Harvest: replants crops automatically. Field Protection: stops you from trampling farmland."),
+                Translation.literal("Range / Vertical / Vein Mining: mine many blocks at once. Auto Smelt: ores drop already smelted."),
+                Translation.literal("Tool Swap: switches to the right tool for the block you are breaking."),
+            )
+        )
+        addAll(
+            guide(
+                GuideTopic.FOOD,
+                "Fishing and cooking",
+                Translation.literal("Cast your rod and a fish shadow approaches. Once it bites, click repeatedly to reel it in."),
+                Translation.literal("Cook your fish and vegetables in furnaces, smokers and campfires. Check recipes in the recipe book."),
+                Translation.literal("Ingredients have a peak season. Check the season shown in the item description."),
+            )
+        )
+        addAll(
+            guide(
+                GuideTopic.NPC,
+                "NPCs",
+                Translation.literal("You may meet NPCs around the world: cavemen, creepers, enders and cats."),
+                Translation.literal("Right-click an NPC to trade with it."),
+                Translation.literal("Sneak and right-click an NPC you own to change its name and mode (follow / free / sit)."),
+            )
+        )
+        addAll(
+            guide(
+                GuideTopic.MENU,
+                "Using the menu",
+                Translation.literal("Press ") + Translation.placeholder() +
+                    Translation.literal(" (Quick Actions) or open the pause menu to open the Vanilife Menu."),
+                Translation.literal(
+                    "From the menu you can return to your island, travel, use the trash and storage, " +
+                        "view the enchantment encyclopedia, change settings and join our Discord."
+                ),
+                Translation.literal("This guidebook is also available from the pause menu, the tutorial screen and /guide."),
+            )
+        )
+    }.toMap()
+
+    fun jp(): PackLanguage = buildList<Pair<String, Translation>> {
+        add(DIALOG_VANILIFE_MENU_TUTORIAL to Translation.literal("チュートリアル"))
+
+        add(DIALOG_VANILIFE_TUTORIAL_WELCOME to Translation.literal("ばにらいふへようこそ！"))
+        add(DIALOG_VANILIFE_TUTORIAL_WELCOME_GREETING to Translation.placeholder() + Translation.literal("さん、はじめまして！"))
+        add(
+            DIALOG_VANILIFE_TUTORIAL_WELCOME_BODY to Translation.literal(
+                "この島はあなただけの島です。木を切ったり、作物を育てたり、建築したりすると島レベルが上がり、" +
+                    "新しい機能がどんどん解放されていきます。"
+            )
+        )
+        add(
+            DIALOG_VANILIFE_TUTORIAL_WELCOME_MENU_HINT to Translation.placeholder() +
+                Translation.literal(" キー（クイックアクション）か、Escキーのポーズ画面からいつでも「ばにらいふメニュー」を開けます。")
+        )
+        add(DIALOG_VANILIFE_TUTORIAL_WELCOME_START to Translation.literal("チュートリアルを始める"))
+        add(DIALOG_VANILIFE_TUTORIAL_WELCOME_START_TOOLTIP to Translation.literal("6つのかんたんな目標で遊び方を覚えよう"))
+        add(DIALOG_VANILIFE_TUTORIAL_WELCOME_LATER to Translation.literal("あとで"))
+
+        add(DIALOG_VANILIFE_TUTORIAL_SKIP to Translation.literal("チュートリアルをスキップしますか？"))
+        add(DIALOG_VANILIFE_TUTORIAL_SKIP_BODY to Translation.literal("メニューの「チュートリアル」か /tutorial で、いつでも再開できます。"))
+        add(DIALOG_VANILIFE_TUTORIAL_SKIP_YES to Translation.literal("スキップする"))
+        add(DIALOG_VANILIFE_TUTORIAL_SKIP_NO to Translation.literal("やっぱりやる"))
+
+        add(DIALOG_VANILIFE_TUTORIAL_STEP to Translation.literal("STEP ") + Translation.placeholder() + Translation.literal("/") + Translation.placeholder())
+        add(
+            DIALOG_VANILIFE_TUTORIAL_STEP_PROGRESS to Translation.literal("進捗：") + Translation.placeholder() +
+                Translation.literal("　") + Translation.placeholder() + Translation.literal(" / ") + Translation.placeholder()
+        )
+        add(DIALOG_VANILIFE_TUTORIAL_STEP_OK to Translation.literal("やってみる！"))
+
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS to Translation.literal("チュートリアル"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_CURRENT to Translation.literal("現在の目標："))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_PENDING to Translation.literal("まだチュートリアルを始めていません。"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_COMPLETED to Translation.literal("チュートリアルはクリア済みです。おつかれさまでした！"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_SKIPPED to Translation.literal("チュートリアルはスキップされています。"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_SHOW_STEP to Translation.literal("現在の目標を確認する"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_START to Translation.literal("チュートリアルを始める"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_RESTART to Translation.literal("最初からやり直す"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_SKIP to Translation.literal("スキップする"))
+        add(DIALOG_VANILIFE_TUTORIAL_STATUS_GUIDE to Translation.literal("ガイドブックを読む"))
+
+        add(DIALOG_VANILIFE_TUTORIAL_COMPLETE to Translation.literal("チュートリアル完了！"))
+        add(
+            DIALOG_VANILIFE_TUTORIAL_COMPLETE_BODY to Translation.literal(
+                "おめでとうございます！これでばにらいふの基本はばっちりです。\n島をもっと育てて、新しい機能を解放していきましょう。"
+            )
+        )
+        add(DIALOG_VANILIFE_TUTORIAL_COMPLETE_GOALS to Translation.literal("これからの目標"))
+        add(
+            DIALOG_VANILIFE_TUTORIAL_COMPLETE_FEATURE to Translation.literal("・島レベル ") + Translation.placeholder() +
+                Translation.literal("：") + Translation.placeholder()
+        )
+        add(DIALOG_VANILIFE_TUTORIAL_COMPLETE_CLOSE to Translation.literal("島へ出かける！"))
+
+        add(DIALOG_VANILIFE_GUIDE to Translation.literal("ガイドブック"))
+        add(DIALOG_VANILIFE_GUIDE_DESCRIPTION to Translation.literal("知りたい項目を選んでください。"))
+
+        add(
+            TUTORIAL_VANILIFE_BOSSBAR to Translation.literal("チュートリアル ") + Translation.placeholder() + Translation.literal("/") +
+                Translation.placeholder() + Translation.literal("｜") + Translation.placeholder() + Translation.literal("（") +
+                Translation.placeholder() + Translation.literal("/") + Translation.placeholder() + Translation.literal("）")
+        )
+        add(TUTORIAL_VANILIFE_STEP_CLEAR to Translation.literal("ステップクリア！"))
+        add(TUTORIAL_VANILIFE_COMPLETE to Translation.literal("チュートリアル完了！"))
+        add(TUTORIAL_VANILIFE_COMPLETE_SUBTITLE to Translation.literal("島ぐらしを楽しんでね！"))
+
+        add(CHAT_VANILIFE_TUTORIAL_ADDED to Translation.literal("チュートリアルが追加されました！遊び方をチェックしてみましょう。"))
+        add(CHAT_VANILIFE_TUTORIAL_REMINDER to Translation.literal("チュートリアルで遊び方を確認できます。"))
+        add(CHAT_VANILIFE_TUTORIAL_START to Translation.literal("[始める]"))
+        add(CHAT_VANILIFE_TUTORIAL_LATER to Translation.literal("[今はいい]"))
+        add(CHAT_VANILIFE_TUTORIAL_NEXT_STEP to Translation.literal("次の目標：") + Translation.placeholder())
+        add(CHAT_VANILIFE_TUTORIAL_OPEN to Translation.literal("[詳しく見る]"))
+        add(
+            CHAT_VANILIFE_TUTORIAL_SKIPPED to Translation.literal(
+                "チュートリアルをスキップしました。メニューの「チュートリアル」か /tutorial で、いつでも再開できます。"
+            )
+        )
+
+        addAll(
+            step(
+                TutorialStep.CHOP_LOGS,
+                "原木を3つ集めよう",
+                Translation.literal(
+                    "まずは島の木を切って、原木を集めてみましょう。原木は建築や道具づくりの基本になります。\n" +
+                        "木を切ると、島のスコアも少し上がります。"
+                ),
+                "ヒント：素手でも切れますが、斧を作るとずっと早く切れます。",
+            )
+        )
+        addAll(
+            step(
+                TutorialStep.HARVEST_CROPS,
+                "育った作物を3つ収穫しよう",
+                Translation.literal(
+                    "島には最初から小さな小麦畑があります。しっかり実った作物を壊して収穫しましょう。" +
+                        "種を植え直せば、また育ちます。"
+                ),
+                "ヒント：収穫でも島スコアが貯まります。エンチャント「収穫」があれば自動で植え直してくれます。",
+            )
+        )
+        addAll(
+            step(
+                TutorialStep.BUILD,
+                "島にブロックを8個置こう",
+                Translation.literal(
+                    "自分の島に何か建ててみましょう。木材・丸石・レンガ・ガラス・松明などの建築ブロックを置くと、" +
+                        "島のスコアが上がります。"
+                ),
+                "ヒント：自分の島ならどこに置いてもOK。ほかの人の島には置けません。",
+            )
+        )
+        addAll(
+            step(
+                TutorialStep.OPEN_WRACK,
+                "漂流物を開けよう",
+                Translation.literal(
+                    "島で過ごしていると、浜辺にボトルなどの漂流物が流れ着きます。" +
+                        "浜辺に打ち上げられたら、右クリックで開けてみましょう。\n新しいエンチャントが入っていることもあります！"
+                ),
+                "ヒント：漂流物は自分の島にいるときに流れ着きます。のんびり海を眺めて待ってみよう。",
+            )
+        )
+        addAll(
+            step(
+                TutorialStep.VISIT_RESOURCE_WORLD,
+                "資源ワールドへ行こう",
+                Translation.literal(
+                    "島にあるプリズマリンの枠の内側に火をつけると、ポータルが開きます。" +
+                        "ポータルに入ると、鉱石や素材を集められる資源ワールドへ行けます。"
+                ),
+                "ヒント：火は火打石と打ち金でつけられます。寒い洞窟では凍った鉱石が見つかることも。",
+            )
+        )
+        addAll(
+            step(
+                TutorialStep.RETURN_TO_ISLAND,
+                "島に戻ろう",
+                Translation.literal("資源ワールドからは、メニューの「島に戻る」でいつでも帰れます。") +
+                    Translation.placeholder() + Translation.literal(" キーでメニューを開いてみましょう。"),
+                "ヒント：Escキーのポーズ画面からもメニューを開けます。",
+            )
+        )
+
+        addAll(
+            guide(
+                GuideTopic.ISLAND,
+                "島と島レベル",
+                Translation.literal("この島はあなただけの島です。島のブロックはあなたしか置いたり壊したりできません。"),
+                Translation.literal(
+                    "作物の収穫・原木の伐採・建築ブロックの設置で島スコアが貯まります。" +
+                        "島レベル5からは動物の繁殖、10からはほかの島の訪問でもスコアが入ります。"
+                ),
+                Translation.literal("同じ行動ばかり続けるとスコアが減っていきますが、時間がたつと回復します。いろいろな遊びを少しずつ楽しむのがコツです。"),
+                Translation.literal("スコアが貯まると島レベルが上がり、新しい機能が解放されます："),
+            )
+        )
+        addAll(
+            guide(
+                GuideTopic.WRACK,
+                "漂流物とエンチャント",
+                Translation.literal("島で過ごしていると、浜辺にボトルなどの漂流物が流れ着きます。右クリックで開けましょう。"),
+                Translation.literal("漂流物からは、アイテムのほかに新しいエンチャントが見つかることがあります。見つけたエンチャントは島に記録されます。"),
+                Translation.literal("エンチャント作業台は自分の島でだけ使えます。島に記録されたエンチャントを、経験値を払って道具に付けられます。"),
+                Translation.literal("どんなエンチャントがあるかは、メニューの「エンチャント図鑑」で確認できます。島レベルが上がるほど、珍しい漂流物が流れ着くようになります。"),
+            )
+        )
+        addAll(
+            guide(
+                GuideTopic.RESOURCE_WORLD,
+                "資源ワールド",
+                Translation.literal("島にあるプリズマリンの枠の内側に火をつけると、資源ワールドへのポータルが開きます。"),
+                Translation.literal("資源ワールドでは、鉱石や木材などの素材を集められます。"),
+                Translation.literal("寒い地域の洞窟では、凍った鉱石が手に入ることがあります。"),
+                Translation.literal("島へ帰るときは、メニューの「島に戻る」を選びましょう。"),
+            )
+        )
+        addAll(
+            guide(
+                GuideTopic.ENCHANTMENTS,
+                "便利なエンチャント",
+                Translation.literal("木こり：根元の原木を切るだけで木がまるごと倒れます。植林：切った場所に苗木を自動で植えます。"),
+                Translation.literal("収穫：作物を収穫すると自動で植え直します。畑保護：畑を踏み荒らさなくなります。"),
+                Translation.literal("範囲採掘・縦採掘・一括採掘：まとめて掘れます。自動精錬：鉱石が精錬された状態で手に入ります。"),
+                Translation.literal("ツールスワップ：壊すブロックに合わせて、道具を自動で持ち替えます。"),
+            )
+        )
+        addAll(
+            guide(
+                GuideTopic.FOOD,
+                "釣りと料理",
+                Translation.literal("釣り竿を投げると魚の影が近づいてきます。魚がかかったら、クリックを連打して引き寄せましょう。"),
+                Translation.literal("釣った魚や収穫した野菜は、かまど・燻製器・たき火で料理できます。レシピはレシピ本で確認しましょう。"),
+                Translation.literal("食材には旬があります。アイテムの説明に表示される旬の時期をチェックしてみましょう。"),
+            )
+        )
+        addAll(
+            guide(
+                GuideTopic.NPC,
+                "NPC",
+                Translation.literal("ワールドでは、原始人・クリーパー・エンダー・ねこのNPCに出会えることがあります。"),
+                Translation.literal("NPCを右クリックすると取引ができます。"),
+                Translation.literal("自分のNPCはスニークしながら右クリックすると、名前やモード（追従・自由行動・待機）を設定できます。"),
+            )
+        )
+        addAll(
+            guide(
+                GuideTopic.MENU,
+                "メニューの使い方",
+                Translation.placeholder() +
+                    Translation.literal(" キー（クイックアクション）か、Escキーのポーズ画面から「ばにらいふメニュー」を開けます。"),
+                Translation.literal("メニューからは、島に戻る・旅行・ごみ箱・収納・エンチャント図鑑・ゲーム設定・Discordが使えます。"),
+                Translation.literal("このガイドブックは、ポーズ画面・チュートリアル画面・/guide コマンドからも開けます。"),
+            )
+        )
+    }.toMap()
+}

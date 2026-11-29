@@ -17,6 +17,8 @@ import net.azisaba.vanilife.menuprovider.MenuProviderFonts
 import net.azisaba.vanilife.menuprovider.MenuProviderTranslations
 import net.azisaba.vanilife.menuprovider.inventory.StorageInventory
 import net.azisaba.vanilife.menuprovider.inventory.TrashInventory
+import net.azisaba.vanilife.menuprovider.tutorial.TutorialManager
+import net.azisaba.vanilife.menuprovider.tutorial.dialog.TutorialDialogs
 import net.azisaba.vanilife.portal.PortalDialogs
 import net.azisaba.vanilife.portal.dialog.ReturnToIslandDialog
 import net.kyori.adventure.text.Component
@@ -92,6 +94,8 @@ internal object MenuDialog : KoinComponent {
 
     private val plugin: Plugin by inject()
 
+    private val tutorialManager: TutorialManager by inject()
+
     fun bootstrap(builder: DialogRegistryEntry.Builder) {
         builder
             .base(
@@ -104,6 +108,7 @@ internal object MenuDialog : KoinComponent {
             .type(
                 DialogType.multiAction(
                     listOf(
+                        tutorialButton(),
                         returnToIsland(),
                         travelButton(),
                         trashButton(),
@@ -135,6 +140,17 @@ internal object MenuDialog : KoinComponent {
                         .getRegistry(RegistryKey.DIALOG)
                         .getOrThrow(MenuProviderDialogs.MENU)
                 )
+            )
+        )
+        .build()
+
+    private fun tutorialButton(): ActionButton = ActionButton.builder(TutorialDialogs.MENU_LABEL)
+        .action(
+            DialogAction.customClick(
+                { _, audience -> (audience as? Player)?.let(tutorialManager::openStatus) },
+                ClickCallback.Options.builder()
+                    .uses(ClickCallback.UNLIMITED_USES)
+                    .build()
             )
         )
         .build()
