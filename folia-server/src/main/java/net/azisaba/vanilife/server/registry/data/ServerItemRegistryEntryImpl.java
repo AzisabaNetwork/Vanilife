@@ -7,6 +7,7 @@ import io.papermc.paper.datacomponent.PaperDataComponentType;
 import io.papermc.paper.datacomponent.item.ItemLore;
 import io.papermc.paper.registry.PaperRegistryBuilder;
 import io.papermc.paper.registry.data.util.Conversions;
+import io.papermc.paper.util.converter.CodecConverter;
 import java.util.Collections;
 import java.util.Set;
 import net.azisaba.vanilife.Season;
@@ -142,8 +143,15 @@ public record ServerItemRegistryEntryImpl(
             );
         }
 
+        // Mirrors CraftItemStack#setDataInternal (Paper replaced DataComponentAdapter with Converter)
         private <A, V> void withComponentInternal(final PaperDataComponentType<A, V> type, final @Nullable A value) {
-            this.componentsBuilder.set(type.getHandle(), type.getAdapter().toVanilla(value, type.getHolder()));
+            final V vanillaValue = type.getConverter().toVanilla(value);
+            if (type.getConverter() instanceof final CodecConverter<V, A> codecConverter) {
+                codecConverter.validate(vanillaValue, true).ifPresent(message -> {
+                    throw new IllegalArgumentException("Failed to encode data component %s (%s)".formatted(type.getKey().asString(), message));
+                });
+            }
+            this.componentsBuilder.set(type.getHandle(), vanillaValue);
         }
     }
 }
