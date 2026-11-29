@@ -47,6 +47,9 @@ gradle.projectsEvaluated {
     listOf("runServer", "runDevServer").forEach { taskName ->
         (rootProject.findProject(":folia-server")?.tasks?.findByName(taskName) as? JavaExec)?.apply {
             dependsOn(pluginShadowJarTasks)
+            // On Windows the console encoding defaults to the system code page (MS932), which garbles Japanese
+            // log output (e.g. PostgreSQL error messages) in IDE consoles, so force UTF-8.
+            jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
             argumentProviders.add(
                 objects.newInstance(AddPluginArgumentProvider::class.java).apply {
                     pluginJars.from(pluginShadowJarFiles)
