@@ -1,6 +1,15 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 
-tasks.withType<AbstractArchiveTask>().configureEach {
+// Version embedded in paper-plugin.yml and in the jar names.
+// CI builds: "<mcVersion>-b<BUILD_NUMBER>" (+ commit in paper-plugin.yml); local builds: "<mcVersion>-local".
+val mcVersion: String = providers.gradleProperty("mcVersion").get()
+val buildNumber: String? = providers.environmentVariable("BUILD_NUMBER").orNull
+val commitHash: String? = providers.environmentVariable("GITHUB_SHA").orNull?.take(7)
+val distributionVersion: String = if (buildNumber != null) "$mcVersion-b$buildNumber" else "$mcVersion-local"
+val pluginVersion: String = if (commitHash != null) "$distributionVersion+$commitHash" else distributionVersion
+
+// The :plugins project itself has no code; only its own jar is disabled so the distribution zips below still run
+tasks.withType<Jar>().configureEach {
     enabled = false
 }
 
@@ -9,6 +18,25 @@ subprojects {
 
     dependencies {
         compileOnly(project(":folia-api"))
+    }
+
+    if (name.startsWith("plugin-")) {
+        // plugin-tool-swap -> Vanilife-ToolSwap-<version>.jar, matching the AzisabaNetwork.Vanilife.ToolSwap plugin name
+        val displayName = name.removePrefix("plugin-").split('-').joinToString("") { part ->
+            part.replaceFirstChar(Char::uppercaseChar)
+        }
+        tasks.named<ShadowJar>("shadowJar") {
+            archiveBaseName.set("Vanilife-$displayName")
+            archiveVersion.set(distributionVersion)
+        }
+
+        tasks.named<ProcessResources>("processResources") {
+            val injectedVersion = pluginVersion
+            inputs.property("pluginVersion", injectedVersion)
+            filesMatching("paper-plugin.yml") {
+                filter { line -> if (line.startsWith("version:")) "version: '$injectedVersion'" else line }
+            }
+        }
     }
 
     tasks.named<ShadowJar>("shadowJar") {
@@ -35,6 +63,29 @@ gradle.projectsEvaluated {
         group = "build"
         description = "Builds shadow JARs for plugin modules under :plugins."
         dependsOn(pluginShadowJarTasks)
+    }
+
+    // Everything a server needs from this repository besides the server jar: build/dist/vanilife-plugins-<version>.zip
+    tasks.register<Zip>("distPlugins") {
+        group = "distribution"
+        description = "Packs all plugin JARs into a zip that extracts into a server's root directory."
+        archiveFileName.set("vanilife-plugins-$distributionVersion.zip")
+        destinationDirectory.set(rootProject.layout.buildDirectory.dir("dist"))
+        from(pluginShadowJarFiles) {
+            into("plugins")
+        }
+    }
+
+    // Configuration of third-party plugins (BetterHud, BetterModel, ...) kept in plugin-configs/
+    tasks.register<Zip>("distConfigs") {
+        group = "distribution"
+        description = "Packs plugin-configs/ into a zip that extracts into a server's root directory."
+        archiveFileName.set("vanilife-configs-$distributionVersion.zip")
+        destinationDirectory.set(rootProject.layout.buildDirectory.dir("dist"))
+        from(rootProject.layout.projectDirectory.dir("plugin-configs")) {
+            into("plugins")
+            exclude("ToDo")
+        }
     }
 
     tasks.register<Sync>("collectPluginJars") {
