@@ -152,11 +152,10 @@ internal class MoonViewing(private val plugin: Plugin) : Listener, AutoCloseable
 
     /** Records that [player] viewed the moon on [night] and returns how many full moons they have viewed. */
     private fun markViewed(player: Player, night: MoonCalendar.FullMoonNight): Int {
-        val count = player.persistentDataContainer.getOrDefault(COUNT_KEY, PersistentDataType.INTEGER, 0) + 1
-        player.editPersistentDataContainer { container ->
-            container.set(LAST_NIGHT_KEY, PersistentDataType.STRING, night.date.toString())
-            container.set(COUNT_KEY, PersistentDataType.INTEGER, count)
-        }
+        val container = player.persistentDataContainer
+        val count = container.getOrDefault(COUNT_KEY, PersistentDataType.INTEGER, 0) + 1
+        container.set(LAST_NIGHT_KEY, PersistentDataType.STRING, night.date.toString())
+        container.set(COUNT_KEY, PersistentDataType.INTEGER, count)
         return count
     }
 
