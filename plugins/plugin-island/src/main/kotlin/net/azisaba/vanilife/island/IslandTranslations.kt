@@ -82,6 +82,13 @@ object IslandTranslations {
     const val ISLAND_STAR_UP_REWARD: String = "island.star_up.reward"
     const val ISLAND_STAR_UP_BROADCAST: String = "island.star_up.broadcast"
 
+    const val ISLAND_MOON_NIGHT: String = "island.moon.night"
+    const val ISLAND_MOON_HARVEST_NIGHT: String = "island.moon.harvest_night"
+    const val ISLAND_MOON_GAZING: String = "island.moon.gazing"
+    const val ISLAND_MOON_VIEWED_ACTION_BAR: String = "island.moon.viewed.action_bar"
+    const val ISLAND_MOON_VIEWED: String = "island.moon.viewed"
+    const val ISLAND_MOON_GATHERING: String = "island.moon.gathering"
+
     const val ISLAND_GLOWING_BAMBOO: String = "island.glowing_bamboo"
     const val ISLAND_FIVE_TREASURES_INTRO: String = "island.five_treasures.intro"
     const val ISLAND_FIVE_TREASURES_FOUND: String = "island.five_treasures.found"
@@ -171,6 +178,20 @@ object IslandTranslations {
         ISLAND_STAR_UP_REWARD to Translation.literal("A treasure is drifting toward your beach."),
         ISLAND_STAR_UP_BROADCAST to Translation.placeholder() + Translation.literal("'s island \"") + Translation.placeholder() +
             Translation.literal("\" reached ") + Translation.placeholder() + Translation.literal("!"),
+        ISLAND_MOON_NIGHT to Translation.literal(
+            "☽ Tonight is a full moon. Look up at the moon from an island for a while to enjoy moon-viewing. " +
+                "The more people view it together on one island, the more the island grows!"
+        ),
+        ISLAND_MOON_HARVEST_NIGHT to Translation.literal(
+            "☽ Tonight is the harvest moon, the finest full moon of the year. Look up at the moon from an island " +
+                "for a while to enjoy moon-viewing. Islands grow even more than on other full moons tonight!"
+        ),
+        ISLAND_MOON_GAZING to Translation.literal("☽ Gazing at the moon ") + Translation.placeholder(),
+        ISLAND_MOON_VIEWED_ACTION_BAR to Translation.literal("☽ What a beautiful moon..."),
+        ISLAND_MOON_VIEWED to Translation.literal("☽ You enjoyed moon-viewing. (Full moons viewed: ") +
+            Translation.placeholder() + Translation.literal(")"),
+        ISLAND_MOON_GATHERING to Translation.literal("☽ ") + Translation.placeholder() +
+            Translation.literal(" viewed the moon too. Moon-viewers on this island tonight: ") + Translation.placeholder(),
         ITEM_VANILIFE_STONE_BEGGING_BOWL to Translation.literal("Stone Begging Bowl"),
         ITEM_VANILIFE_JEWELED_BRANCH to Translation.literal("Jeweled Branch of Hōrai"),
         ITEM_VANILIFE_FIRE_RAT_ROBE to Translation.literal("Robe of Fire-Rat Fur"),
@@ -276,6 +297,20 @@ object IslandTranslations {
         ISLAND_STAR_UP_REWARD to Translation.literal("お祝いの宝物が浜辺に流れ着きます。"),
         ISLAND_STAR_UP_BROADCAST to Translation.placeholder() + Translation.literal(" さんの島「") + Translation.placeholder() +
             Translation.literal("」が ") + Translation.placeholder() + Translation.literal(" になりました！"),
+        ISLAND_MOON_NIGHT to Translation.literal(
+            "☽ 今夜は満月です。島で夜空の月をしばらく見上げると、お月見ができます。" +
+                "同じ島でみんなで見るほど、島が大きく育ちます！"
+        ),
+        ISLAND_MOON_HARVEST_NIGHT to Translation.literal(
+            "☽ 今夜は一年でいちばんの満月「名月」です。島で夜空の月をしばらく見上げると、お月見ができます。" +
+                "今夜のお月見は、いつもの満月よりも島が育ちます！"
+        ),
+        ISLAND_MOON_GAZING to Translation.literal("☽ 月を眺めています ") + Translation.placeholder(),
+        ISLAND_MOON_VIEWED_ACTION_BAR to Translation.literal("☽ きれいな満月…"),
+        ISLAND_MOON_VIEWED to Translation.literal("☽ お月見をしました。（これまでのお月見：") +
+            Translation.placeholder() + Translation.literal(" 回）"),
+        ISLAND_MOON_GATHERING to Translation.literal("☽ ") + Translation.placeholder() +
+            Translation.literal(" さんもお月見をしました。今夜この島で月を見た人：") + Translation.placeholder() + Translation.literal(" 人"),
         ITEM_VANILIFE_STONE_BEGGING_BOWL to Translation.literal("仏の御石の鉢"),
         ITEM_VANILIFE_JEWELED_BRANCH to Translation.literal("蓬莱の玉の枝"),
         ITEM_VANILIFE_FIRE_RAT_ROBE to Translation.literal("火鼠の皮衣"),

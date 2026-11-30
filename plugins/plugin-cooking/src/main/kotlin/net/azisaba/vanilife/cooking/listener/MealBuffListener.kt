@@ -6,6 +6,7 @@ import net.azisaba.vanilife.cooking.MealBuff
 import net.azisaba.vanilife.cooking.MealEffectTable
 import net.azisaba.vanilife.cooking.MealEffects
 import net.azisaba.vanilife.cooking.SeasonalDish
+import net.azisaba.vanilife.life.MoonCalendar
 import net.kyori.adventure.sound.Sound
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
@@ -16,6 +17,7 @@ import org.bukkit.event.Listener
 import org.bukkit.event.block.Action
 import org.bukkit.event.player.PlayerInteractEvent
 import org.bukkit.event.player.PlayerItemConsumeEvent
+import java.time.ZonedDateTime
 
 internal class MealBuffListener : Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -23,11 +25,19 @@ internal class MealBuffListener : Listener {
         val key = event.item.serverItemKey() ?: return
         val meal = MealEffectTable[key] ?: return
         val seasonal = SeasonalDish.isSeasonal(event.item)
+        // Tsukimi dango eaten on a real full-moon night lasts longer, on top of the seasonal bonus
+        val fullMoon = key == CookingItems.TSUKIMI_DANGO && MoonCalendar.currentFullMoonNight(ZonedDateTime.now()) != null
+        var effects = if (seasonal) meal.extended(SeasonalDish.DURATION_MULTIPLIER) else meal
+        if (fullMoon) effects = effects.extended(FULL_MOON_DANGO_MULTIPLIER)
         grant(
             event.player,
-            if (seasonal) meal.extended(SeasonalDish.DURATION_MULTIPLIER) else meal,
+            effects,
             Sound.sound(SoundEventKeys.ENTITY_PLAYER_BURP, Sound.Source.PLAYER, 0.6f, 1.2f),
-            if (seasonal) MealBuff.SEASONAL_MESSAGE_KEY else MealBuff.MESSAGE_KEY,
+            when {
+                fullMoon -> MealBuff.FULL_MOON_MESSAGE_KEY
+                seasonal -> MealBuff.SEASONAL_MESSAGE_KEY
+                else -> MealBuff.MESSAGE_KEY
+            },
         )
     }
 
@@ -60,5 +70,6 @@ internal class MealBuffListener : Listener {
 
     private companion object {
         const val PAPER_FAN_COOLDOWN_TICKS: Int = 20 * 30
+        const val FULL_MOON_DANGO_MULTIPLIER: Double = 2.0
     }
 }

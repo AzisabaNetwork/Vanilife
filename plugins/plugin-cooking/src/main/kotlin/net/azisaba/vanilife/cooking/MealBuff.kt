@@ -44,6 +44,7 @@ enum class MealBuff(private val english: String, private val japanese: String) {
     POWER_MEAL("Power Meal", "パワーごはん"),
     WARM_BOWL("Warm Bowl", "あったか麺"),
     STIR_FRIED("Stir-Fried", "鉄板の味"),
+    MOONLIT("Moonlit", "月明かり"),
     ;
 
     val translationKey: String = "cooking.vanilife.buff.${name.lowercase()}"
@@ -55,13 +56,18 @@ enum class MealBuff(private val english: String, private val japanese: String) {
         /** Action bar shown after eating a dish cooked from in-season ingredients. */
         const val SEASONAL_MESSAGE_KEY: String = "cooking.vanilife.buff_granted.seasonal"
 
+        /** Action bar shown after eating tsukimi dango on a full-moon night. */
+        const val FULL_MOON_MESSAGE_KEY: String = "cooking.vanilife.buff_granted.full_moon"
+
         fun us(): PackLanguage = entries.associate { it.translationKey to Translation.literal(it.english) } +
             (MESSAGE_KEY to Translation.placeholder() + Translation.literal(" boost!")) +
-            (SEASONAL_MESSAGE_KEY to Translation.literal("Seasonal flavor! ") + Translation.placeholder() + Translation.literal(" boost lasts longer!"))
+            (SEASONAL_MESSAGE_KEY to Translation.literal("Seasonal flavor! ") + Translation.placeholder() + Translation.literal(" boost lasts longer!")) +
+            (FULL_MOON_MESSAGE_KEY to Translation.literal("Dango under the full moon! ") + Translation.placeholder() + Translation.literal(" boost lasts longer!"))
 
         fun jp(): PackLanguage = entries.associate { it.translationKey to Translation.literal(it.japanese) } +
             (MESSAGE_KEY to Translation.literal("「") + Translation.placeholder() + Translation.literal("」の効果がついた！")) +
-            (SEASONAL_MESSAGE_KEY to Translation.literal("旬の味！「") + Translation.placeholder() + Translation.literal("」の効果が長持ち！"))
+            (SEASONAL_MESSAGE_KEY to Translation.literal("旬の味！「") + Translation.placeholder() + Translation.literal("」の効果が長持ち！")) +
+            (FULL_MOON_MESSAGE_KEY to Translation.literal("満月の夜の月見団子！「") + Translation.placeholder() + Translation.literal("」の効果が長持ち！"))
     }
 }
 
@@ -111,6 +117,7 @@ object MealEffectTable {
             CookingItems.TAKOYAKI to meal(MealBuff.STREET_FOOD, effect(PotionEffectType.SATURATION, 8, 1), effect(PotionEffectType.SPEED, 10)),
             CookingItems.TAMAGO_SUSHI to meal(MealBuff.COMFORT, effect(PotionEffectType.SATURATION, 6, 1), effect(PotionEffectType.REGENERATION, 5)),
             CookingItems.TERIYAKI_YELLOWTAIL to meal(MealBuff.TERIYAKI_BOOST, effect(PotionEffectType.SATURATION, 9, 1), effect(PotionEffectType.STRENGTH, 20)),
+            CookingItems.TSUKIMI_DANGO to meal(MealBuff.MOONLIT, effect(PotionEffectType.NIGHT_VISION, 180), effect(PotionEffectType.SLOW_FALLING, 30)),
             CookingItems.TONKATSU to meal(MealBuff.POWER_MEAL, effect(PotionEffectType.STRENGTH, 40), effect(PotionEffectType.SATURATION, 12, 1)),
             CookingItems.TUNA_SUSHI to meal(MealBuff.FRESH, effect(PotionEffectType.SATURATION, 6, 1), effect(PotionEffectType.ABSORPTION, 8)),
             CookingItems.UDON to meal(MealBuff.WARM_BOWL, effect(PotionEffectType.SATURATION, 10, 1), effect(PotionEffectType.REGENERATION, 8)),
