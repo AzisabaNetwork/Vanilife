@@ -20,6 +20,7 @@ import net.azisaba.vanilife.npc.NpcFonts
 import net.azisaba.vanilife.npc.NpcTranslations
 import net.azisaba.vanilife.npc.NpcType
 import net.azisaba.vanilife.npc.spawn
+import net.azisaba.vanilife.npc.yamlConfig
 import net.azisaba.vanilife.npc.spawn.NpcNaturalSpawner
 import net.azisaba.vanilife.npc.spawn.NpcSpawnRuleLoader
 import net.azisaba.vanilife.npc.trading.NpcOffersLoader
