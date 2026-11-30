@@ -10,6 +10,7 @@ import net.azisaba.vanilife.island.Island
 import net.azisaba.vanilife.island.IslandFeature
 import net.azisaba.vanilife.island.IslandFonts
 import net.azisaba.vanilife.island.IslandTranslations
+import net.azisaba.vanilife.island.likes.IslandLikes
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
 import net.kyori.adventure.text.format.ShadowColor
@@ -118,6 +119,14 @@ object IslandInfoDialog : KoinComponent {
                                 IslandTranslations.DIALOG_VANILIFE_ISLAND_INFO_VISITORS,
                                 NamedTextColor.GRAY,
                                 Component.text(island.visitors().size, NamedTextColor.WHITE),
+                            )
+                        )
+                        .appendNewline()
+                        .append(
+                            Component.translatable(
+                                IslandTranslations.DIALOG_VANILIFE_ISLAND_INFO_LIKES,
+                                NamedTextColor.GRAY,
+                                IslandLikes.likes(island.likes),
                             )
                         )
                         .appendNewline()

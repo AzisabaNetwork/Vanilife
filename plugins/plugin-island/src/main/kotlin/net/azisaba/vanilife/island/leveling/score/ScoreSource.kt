@@ -138,6 +138,16 @@ sealed interface ScoreSource {
                 ),
                 targetLevel = IslandLevelPredicate.AtLeast(10),
             ),
+            Key.key(Vanilife.NAMESPACE, "receive_like") to ReceiveLike(
+                // Each player can like an island once a day, so this mostly limits likes from many alts
+                rule = ScoringRule(
+                    baseScore = 80.0,
+                    minMultiplier = 0.1,
+                    decayCount = 10,
+                    recoveryDuration = 10.minutes,
+                ),
+                targetLevel = IslandLevelPredicate.Always,
+            ),
             Key.key(Vanilife.NAMESPACE, "catch_fish") to CatchFish(
                 peakSeasonMultiplier = 1.5,
                 rule = ScoringRule(
@@ -216,6 +226,14 @@ sealed interface ScoreSource {
     @SerialName("VisitPlayer")
     data class VisitPlayer(
         val firstVisitOnly: Boolean = false,
+        override val rule: ScoringRule,
+        override val targetLevel: IslandLevelPredicate,
+    ) : ScoreSource
+
+    /** Another player liking the island. */
+    @Serializable
+    @SerialName("ReceiveLike")
+    data class ReceiveLike(
         override val rule: ScoringRule,
         override val targetLevel: IslandLevelPredicate,
     ) : ScoreSource

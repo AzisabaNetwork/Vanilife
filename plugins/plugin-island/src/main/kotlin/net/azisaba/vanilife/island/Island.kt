@@ -11,6 +11,8 @@ import net.azisaba.vanilife.island.event.IslandEnchantmentAddEvent
 import net.azisaba.vanilife.island.event.IslandEnchantmentRemoveEvent
 import net.azisaba.vanilife.island.leveling.LevelDataAccessor
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
+import net.azisaba.vanilife.island.likes.IslandLikes
+import net.azisaba.vanilife.island.likes.LikeAccessor
 import net.azisaba.vanilife.island.storage.StorageAccessor
 import net.azisaba.vanilife.island.visitors.VisitorsAccessor
 import net.azisaba.vanilife.island.waves.WaveAccessor
@@ -42,6 +44,7 @@ class Island internal constructor(
     private val enchantmentAccessor: EnchantmentAccessor = EnchantmentAccessor.fromDatabase(position, database),
     private val storageAccessor: StorageAccessor = StorageAccessor.fromDatabase(position, database),
     private val visitorsAccessor: VisitorsAccessor = VisitorsAccessor.fromDatabase(position, database),
+    private val likeAccessor: LikeAccessor = LikeAccessor.fromDatabase(position, database),
     private val waveAccessor: WaveAccessor = WaveAccessor.create(position),
     private val wrackAccessor: WrackAccessor = WrackAccessor.create(position, wrackSpawnLimit, wrackSpawnIntervalTicks, plugin),
 ) :
@@ -54,6 +57,7 @@ class Island internal constructor(
     EnchantmentAccessor by enchantmentAccessor,
     StorageAccessor by storageAccessor,
     VisitorsAccessor by visitorsAccessor,
+    LikeAccessor by likeAccessor,
     WaveAccessor by waveAccessor,
     WrackAccessor by wrackAccessor {
     override fun audiences(): Iterable<Audience> = IslandPlayerMap.collect(this).mapNotNull(Bukkit::getPlayer)
@@ -119,6 +123,7 @@ class Island internal constructor(
         }
 
         beginVisit(player)
+        IslandLikes.invite(player, this)
         addWaveViewer(player.uniqueId)
         addWrackViewer(player)
     }
@@ -142,6 +147,7 @@ class Island internal constructor(
         bootstrapLevelData()
         bootstrapEnchantments()
         bootstrapStorage()
+        bootstrapLikes()
     }
 
     companion object {

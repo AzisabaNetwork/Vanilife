@@ -18,6 +18,9 @@ object IslandsTable : LongIdTable("islands", "position") {
     // Stars earned after reaching the max level; see LevelDataAccessor.addStars
     val stars: Column<Int> = integer("stars").default(0)
 
+    // Total likes received; see likes/LikeAccessor
+    val likes: Column<Int> = integer("likes").default(0)
+
     // A SQL DEFAULT would be rendered as the JSON string "Untitled", which PostgreSQL parses as a column reference
     val displayName: Column<Component> = component("display_name").clientDefault { Component.text("Untitled") }
 
