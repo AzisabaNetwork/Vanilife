@@ -9,6 +9,7 @@ import io.papermc.paper.registry.data.dialog.DialogBase
 import io.papermc.paper.registry.data.dialog.DialogRegistryEntry
 import io.papermc.paper.registry.data.dialog.action.DialogAction
 import io.papermc.paper.registry.data.dialog.type.DialogType
+import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.enchanting.dialog.EnchantmentsDialog
 import net.azisaba.vanilife.fishing.book.FishBookDialog
 import net.azisaba.vanilife.island.dialog.TravelDialog
@@ -22,6 +23,7 @@ import net.azisaba.vanilife.menuprovider.tutorial.TutorialManager
 import net.azisaba.vanilife.menuprovider.tutorial.dialog.TutorialDialogs
 import net.azisaba.vanilife.portal.PortalDialogs
 import net.azisaba.vanilife.portal.dialog.ReturnToIslandDialog
+import net.kyori.adventure.key.Key
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.event.ClickCallback
 import net.kyori.adventure.text.event.ClickEvent
@@ -97,6 +99,38 @@ internal object MenuDialog : KoinComponent {
 
     private val tutorialManager: TutorialManager by inject()
 
+    /**
+     * Handlers of the menu buttons, keyed by their custom click identifier.
+     *
+     * The menu is a registry dialog built once at bootstrap, so its buttons must not use [ClickCallback]s:
+     * those expire after a fixed lifetime and the buttons would silently stop working on a long-running server.
+     * Instead each button sends a custom click with a fixed identifier, handled in [handleClick].
+     */
+    private val actions: Map<Key, (Player) -> Unit> = mapOf(
+        actionKey("close") to { player -> player.closeDialog() },
+        actionKey("tutorial") to { player -> tutorialManager.openStatus(player) },
+        actionKey("return_to_island") to { player ->
+            player.showDialog(RegistryAccess.registryAccess().getRegistry(RegistryKey.DIALOG).getOrThrow(PortalDialogs.RETURN))
+        },
+        actionKey("travel") to { player -> plugin.launch { player.showDialog(TravelDialog.create(player)) } },
+        actionKey("in_season") to { player -> player.showDialog(InSeasonDialog.create()) },
+        actionKey("trash") to { player -> player.openInventory(TrashInventory(plugin).inventory) },
+        actionKey("storage") to { player ->
+            plugin.launch(plugin.entityDispatcher(player)) {
+                val island = player.ownedIsland()
+                player.openInventory(StorageInventory(island, island.storageSize, plugin).inventory)
+            }
+        },
+        actionKey("enchantments") to { player ->
+            plugin.launch { player.showDialog(EnchantmentsDialog.create(player.ownedIsland())) }
+        },
+        actionKey("fish_book") to { player ->
+            plugin.launch(plugin.entityDispatcher(player)) { player.showDialog(FishBookDialog.create(player)) }
+        },
+        actionKey("settings") to { player -> plugin.launch { player.showDialog(SettingsDialog.create(player)) } },
+        actionKey("discord") to { player -> player.showDialog(DiscordDialog.create()) },
+    )
+
     fun bootstrap(builder: DialogRegistryEntry.Builder) {
         builder
             .base(
@@ -109,30 +143,26 @@ internal object MenuDialog : KoinComponent {
             .type(
                 DialogType.multiAction(
                     listOf(
-                        tutorialButton(),
-                        returnToIsland(),
-                        travelButton(),
-                        inSeasonButton(),
-                        trashButton(),
-                        storageButton(),
-                        enchantments(),
-                        fishBook(),
-                        settingsButton(),
-                        discordButton(),
+                        button(TutorialDialogs.MENU_LABEL, "tutorial"),
+                        button(RETURN_TO_ISLAND, "return_to_island"),
+                        button(TravelDialog.TITLE, "travel"),
+                        button(InSeasonDialog.TITLE, "in_season"),
+                        button(TRASH, "trash"),
+                        button(STORAGE, "storage"),
+                        button(EnchantmentsDialog.TITLE, "enchantments"),
+                        button(FishBookDialog.TITLE, "fish_book"),
+                        button(SETTINGS, "settings"),
+                        button(DISCORD, "discord"),
                     )
-                ).exitAction(
-                    ActionButton.builder(Component.translatable("gui.done"))
-                        .action(
-                            DialogAction.customClick(
-                                { _, audience -> audience.closeDialog() },
-                                ClickCallback.Options.builder()
-                                    .uses(ClickCallback.UNLIMITED_USES)
-                                    .build()
-                            )
-                        )
-                        .build()
-                ).columns(1).build()
+                ).exitAction(button(Component.translatable("gui.done"), "close")).columns(1).build()
             )
+    }
+
+    /** Runs the menu button bound to [identifier]. Returns false if the identifier is not a menu button. */
+    fun handleClick(identifier: Key, player: Player): Boolean {
+        val action = actions[identifier] ?: return false
+        action(player)
+        return true
     }
 
     fun backToMenuButton(): ActionButton = ActionButton.builder(Component.translatable("gui.back"))
@@ -147,139 +177,9 @@ internal object MenuDialog : KoinComponent {
         )
         .build()
 
-    private fun tutorialButton(): ActionButton = ActionButton.builder(TutorialDialogs.MENU_LABEL)
-        .action(
-            DialogAction.customClick(
-                { _, audience -> (audience as? Player)?.let(tutorialManager::openStatus) },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
-            )
-        )
+    private fun actionKey(name: String): Key = Key.key(Vanilife.NAMESPACE, "menu/$name")
+
+    private fun button(label: Component, action: String): ActionButton = ActionButton.builder(label)
+        .action(DialogAction.customClick(actionKey(action), null))
         .build()
-
-    private fun travelButton(): ActionButton = ActionButton.builder(TravelDialog.TITLE)
-        .action(
-            DialogAction.customClick(
-                { _, audience ->
-                    val player = audience as? Player ?: return@customClick
-                    plugin.launch {
-                        audience.showDialog(TravelDialog.create(player))
-                    }
-                },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
-            )
-        )
-        .build()
-
-    private fun enchantments(): ActionButton = ActionButton.builder(EnchantmentsDialog.TITLE)
-        .action(
-            DialogAction.customClick(
-                { _, audience ->
-                    val player = audience as? Player ?: return@customClick
-                    plugin.launch {
-                        val island = player.ownedIsland()
-                        audience.showDialog(EnchantmentsDialog.create(island))
-                    }
-                },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
-            )
-        )
-        .build()
-
-    private fun fishBook(): ActionButton = ActionButton.builder(FishBookDialog.TITLE)
-        .action(
-            DialogAction.customClick(
-                { _, audience ->
-                    val player = audience as? Player ?: return@customClick
-                    plugin.launch(plugin.entityDispatcher(player)) {
-                        player.showDialog(FishBookDialog.create(player))
-                    }
-                },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
-            )
-        )
-        .build()
-
-    private fun returnToIsland(): ActionButton = ActionButton.builder(RETURN_TO_ISLAND).action(
-        DialogAction.customClick(
-            { _, audience ->
-                audience.showDialog(
-                    RegistryAccess.registryAccess()
-                        .getRegistry(RegistryKey.DIALOG)
-                        .getOrThrow(PortalDialogs.RETURN)
-                )
-            },
-            ClickCallback.Options.builder()
-                .uses(ClickCallback.UNLIMITED_USES)
-                .build()
-        )
-    ).build()
-
-    private fun settingsButton(): ActionButton = ActionButton.builder(SETTINGS).action(
-        DialogAction.customClick(
-            { _, audience ->
-                (audience as? Player)?.let { player ->
-                    plugin.launch {
-                        player.showDialog(SettingsDialog.create(player))
-                    }
-                }
-            },
-            ClickCallback.Options.builder()
-                .uses(ClickCallback.UNLIMITED_USES)
-                .build()
-        )
-    ).build()
-
-    private fun inSeasonButton(): ActionButton = ActionButton.builder(InSeasonDialog.TITLE)
-        .action(
-            DialogAction.customClick(
-                { _, audience -> audience.showDialog(InSeasonDialog.create()) },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
-            )
-        ).build()
-
-    private fun trashButton(): ActionButton = ActionButton.builder(TRASH)
-        .action(
-            DialogAction.customClick(
-                { _, audience -> (audience as? Player)?.openInventory(TrashInventory(plugin).inventory) },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
-            )
-        ).build()
-
-    private fun storageButton(): ActionButton = ActionButton.builder(STORAGE)
-        .action(
-            DialogAction.customClick(
-                { _, audience ->
-                    val player = audience as? Player ?: return@customClick
-                    plugin.launch(plugin.entityDispatcher(player)) {
-                        val island = player.ownedIsland()
-                        player.openInventory(StorageInventory(island, island.storageSize, plugin).inventory)
-                    }
-                },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
-            )
-        ).build()
-
-    private fun discordButton(): ActionButton = ActionButton.builder(DISCORD)
-        .action(
-            DialogAction.customClick(
-                { _, audience -> audience.showDialog(DiscordDialog.create()) },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
-            )
-        ).build()
 }
