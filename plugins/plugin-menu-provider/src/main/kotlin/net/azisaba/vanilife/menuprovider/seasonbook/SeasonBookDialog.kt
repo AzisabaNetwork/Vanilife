@@ -3,6 +3,7 @@ package net.azisaba.vanilife.menuprovider.seasonbook
 import io.papermc.paper.dialog.Dialog
 import io.papermc.paper.registry.data.dialog.DialogBase
 import io.papermc.paper.registry.data.dialog.body.DialogBody
+import io.papermc.paper.registry.data.dialog.body.PlainMessageDialogBody
 import io.papermc.paper.registry.data.dialog.type.DialogType
 import net.azisaba.vanilife.item.ServerItem
 import net.azisaba.vanilife.menuprovider.MenuProviderTranslations
@@ -92,5 +93,5 @@ internal object SeasonBookDialog {
         )
     ).build()
 
-    private fun message(component: Component): DialogBody = DialogBody.plainMessage(component, BODY_WIDTH)
+    private fun message(component: Component): PlainMessageDialogBody = DialogBody.plainMessage(component, BODY_WIDTH)
 }
