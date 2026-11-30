@@ -43,13 +43,13 @@ internal class TradingGoal(private val npc: NpcWrapper, private val mob: Mob, tr
 
     override fun start() {
         val trader = activeTrader ?: return
-        npc.refreshMerchantRecipesIfSeasonChanged()
+        npc.refreshMerchantRecipesIfStale()
         val view = MenuType.MERCHANT.builder()
             .title(
                 Component.text()
                     .append(Component.text(npc.npcType.icon, NamedTextColor.WHITE).font(NpcFonts.NPC_ICONS))
                     .appendSpace()
-                    .append(Component.text("ねこ"))
+                    .append(npc.customName() ?: npc.npcType.defaultName())
                     .build()
             )
             .merchant(npc.merchant)
