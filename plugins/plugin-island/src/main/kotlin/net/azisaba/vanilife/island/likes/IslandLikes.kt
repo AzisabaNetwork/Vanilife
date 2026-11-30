@@ -10,6 +10,7 @@ import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.island.Island
 import net.azisaba.vanilife.island.IslandPlayerMap
 import net.azisaba.vanilife.island.IslandTranslations
+import net.azisaba.vanilife.island.gathering.IslandGatherings
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
 import net.kyori.adventure.key.Key
 import net.kyori.adventure.nbt.api.BinaryTagHolder
@@ -46,7 +47,7 @@ internal object IslandLikes {
 
         ScoreSource.byLevel(island.level)
             .filterIsInstance<ScoreSource.ReceiveLike>()
-            .forEach { source -> island.updateScore(source) }
+            .forEach { source -> island.updateScore(source, IslandGatherings.scoreMultiplier(island.position)) }
 
         player.playSound(Sound.sound(SoundEventKeys.ENTITY_EXPERIENCE_ORB_PICKUP, Sound.Source.PLAYER, 0.5f, 1.4f))
         player.sendMessage(Component.translatable(IslandTranslations.ISLAND_LIKE_SENT, NamedTextColor.LIGHT_PURPLE, island.displayName))

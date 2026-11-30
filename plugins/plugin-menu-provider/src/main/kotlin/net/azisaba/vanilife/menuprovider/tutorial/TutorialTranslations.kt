@@ -44,6 +44,7 @@ object TutorialTranslations {
     const val DIALOG_VANILIFE_GUIDE_DESCRIPTION: String = "dialog.vanilife.guide.description"
     const val DIALOG_VANILIFE_GUIDE_ISLAND_STARS: String = "dialog.vanilife.guide.island.stars"
     const val DIALOG_VANILIFE_GUIDE_ISLAND_LIKES: String = "dialog.vanilife.guide.island.likes"
+    const val DIALOG_VANILIFE_GUIDE_ISLAND_GATHERING: String = "dialog.vanilife.guide.island.gathering"
 
     const val TUTORIAL_VANILIFE_BOSSBAR: String = "tutorial.vanilife.bossbar"
     const val TUTORIAL_VANILIFE_STEP_CLEAR: String = "tutorial.vanilife.step_clear"
@@ -243,6 +244,13 @@ object TutorialTranslations {
             DIALOG_VANILIFE_GUIDE_ISLAND_LIKES to Translation.literal(
                 "When you visit someone's island, like it with the [♥ Like] link in the chat or /like (once a day per island). " +
                     "Liked islands earn score and appear higher in the travel list."
+            )
+        )
+        add(
+            DIALOG_VANILIFE_GUIDE_ISLAND_GATHERING to Translation.literal(
+                "Open a gathering from Gatherings in the menu (or /gathering) to invite everyone to your island for an hour, " +
+                    "whatever their island level; visits and likes score more meanwhile. " +
+                    "To join a friend, ask with /meet <name> and they can welcome you to the island they are on."
             )
         )
         addAll(
@@ -488,6 +496,13 @@ object TutorialTranslations {
             DIALOG_VANILIFE_GUIDE_ISLAND_LIKES to Translation.literal(
                 "ほかの人の島に遊びに行ったら、チャットの［♥ いいね］か /like でいいねできます（1つの島に1日1回）。" +
                     "いいねされた島にはスコアが入り、旅行先の一覧で上のほうに表示されます。"
+            )
+        )
+        add(
+            DIALOG_VANILIFE_GUIDE_ISLAND_GATHERING to Translation.literal(
+                "メニューの「集い」（または /gathering）で集いを開くと、1時間のあいだ島レベルに関係なくだれでもあなたの島に来られます。" +
+                    "その間は訪問といいねのスコアが増えます。フレンドのいる島へ行きたいときは /meet <名前> でお願いすると、" +
+                    "相手が今いる島に迎えてくれます。"
             )
         )
         addAll(

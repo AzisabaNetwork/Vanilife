@@ -7,6 +7,7 @@ import net.azisaba.vanilife.ReloadableConfiguration
 import net.azisaba.vanilife.island.cache.IslandCacheMap
 import net.azisaba.vanilife.island.dragon.DragonCommand
 import net.azisaba.vanilife.island.dragon.DragonService
+import net.azisaba.vanilife.island.gathering.GatheringListener
 import net.azisaba.vanilife.island.leveling.LevelingConfiguration
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
 import net.azisaba.vanilife.island.likes.IslandLikes
@@ -63,6 +64,7 @@ internal class Main : JavaPlugin() {
                     single<IslandTicker> { ticker } onClose { it?.close() }
                     single<IslandCacheMap> { cacheMap }
                     single<DragonService> { dragonService }
+                    single<GatheringListener> { GatheringListener(this@Main) } onClose { it?.close() }
                 },
             )
         }
@@ -75,6 +77,8 @@ internal class Main : JavaPlugin() {
             LifecycleEvents.COMMANDS.newHandler { event ->
                 event.registrar().register(DragonCommand(this, cacheMap, dragonService).create(), "Dragon-Island commands")
                 event.registrar().register(IslandLikes.command(this), "Like the island you are visiting")
+                event.registrar().register(koinApp.koin.get<GatheringListener>().gatheringCommand(), "Open or join gatherings")
+                event.registrar().register(koinApp.koin.get<GatheringListener>().meetCommand(), "Ask a player to bring you to their island")
             }
         )
     }

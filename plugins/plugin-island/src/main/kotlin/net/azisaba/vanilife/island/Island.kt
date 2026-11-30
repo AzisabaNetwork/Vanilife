@@ -9,6 +9,7 @@ import net.azisaba.vanilife.island.dragon.DragonTranslations
 import net.azisaba.vanilife.island.enchantment.EnchantmentAccessor
 import net.azisaba.vanilife.island.event.IslandEnchantmentAddEvent
 import net.azisaba.vanilife.island.event.IslandEnchantmentRemoveEvent
+import net.azisaba.vanilife.island.gathering.IslandGatherings
 import net.azisaba.vanilife.island.leveling.LevelDataAccessor
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
 import net.azisaba.vanilife.island.likes.IslandLikes
@@ -118,7 +119,7 @@ class Island internal constructor(
                 .filterIsInstance<ScoreSource.VisitPlayer>()
                 .filter { !it.firstVisitOnly || isFirstVisit }
                 .forEach { source ->
-                    updateScore(source)
+                    updateScore(source, IslandGatherings.scoreMultiplier(position))
                 }
         }
 
