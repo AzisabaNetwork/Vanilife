@@ -2,6 +2,7 @@ package net.azisaba.vanilife.island
 
 import net.azisaba.vanilife.island.dragon.DefaultDragonBuffProvider
 import net.azisaba.vanilife.island.dragon.DragonKillListener
+import net.azisaba.vanilife.island.likes.IslandLikeListener
 import net.azisaba.vanilife.island.listener.FlightListener
 import net.azisaba.vanilife.island.listener.PlayerListener
 import net.azisaba.vanilife.island.listener.ProtectionListener
@@ -19,4 +20,5 @@ internal fun Main.setupEventListeners(koin: Koin) {
     server.pluginManager.registerEvents(TravelTicketListener(this), this)
     server.pluginManager.registerEvents(DragonKillListener(koin.get(), koin.get(), koin.get()), this)
     server.pluginManager.registerEvents(DefaultDragonBuffProvider, this)
+    server.pluginManager.registerEvents(IslandLikeListener(this), this)
 }

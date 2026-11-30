@@ -14,6 +14,7 @@ import net.azisaba.vanilife.island.IslandFonts
 import net.azisaba.vanilife.island.IslandPlayerMap
 import net.azisaba.vanilife.island.IslandTranslations
 import net.azisaba.vanilife.island.cache.IslandCacheMap
+import net.azisaba.vanilife.island.likes.IslandLikes
 import net.azisaba.vanilife.island.ownedIsland
 import net.azisaba.vanilife.island.teleport
 import net.azisaba.vanilife.world.IslandPosition
@@ -122,7 +123,7 @@ object TravelDialog : KoinComponent {
         }
     }
 
-    /** Other islands, the most crowded first. */
+    /** Other islands, the most crowded first, then the most liked. */
     private suspend fun candidates(ownIsland: Island): List<Island> {
         val islands = LinkedHashMap<IslandPosition, Island>()
         cacheMap.listIslands().forEach { islands[it.position] = it }
@@ -132,6 +133,7 @@ object TravelDialog : KoinComponent {
             .filter { it.position != ownIsland.position }
             .sortedWith(
                 compareByDescending<Island> { IslandPlayerMap.collect(it).size }
+                    .thenByDescending(Island::likes)
                     .thenByDescending(Island::level)
                     .thenByDescending(Island::stars)
                     .thenByDescending(Island::score)
@@ -210,6 +212,11 @@ object TravelDialog : KoinComponent {
             .append(island.displayName)
             .appendSpace()
             .append(Component.text("($ownerName)", NamedTextColor.GRAY))
+            .also { builder ->
+                if (island.likes > 0) {
+                    builder.appendSpace().append(IslandLikes.likes(island.likes))
+                }
+            }
             .build()
 
         return ActionButton.builder(label)
@@ -259,6 +266,14 @@ object TravelDialog : KoinComponent {
                     )
                     .append(Component.text(island.visitors().size))
                     .build(),
+            )
+        )
+        .appendNewline()
+        .append(
+            Component.translatable(
+                IslandTranslations.DIALOG_VANILIFE_TRAVEL_TICKET_SEARCH_LIKES,
+                NamedTextColor.GRAY,
+                IslandLikes.likes(island.likes),
             )
         )
         .appendNewline()

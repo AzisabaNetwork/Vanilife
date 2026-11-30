@@ -1,6 +1,7 @@
 package net.azisaba.vanilife.island
 
 import net.azisaba.vanilife.island.enchantment.IslandEnchantmentsTable
+import net.azisaba.vanilife.island.likes.IslandLikesTable
 import net.azisaba.vanilife.island.storage.IslandStorageTable
 import net.azisaba.vanilife.island.visitors.IslandVisitorsTable
 import org.jetbrains.exposed.v1.jdbc.Database
@@ -13,12 +14,14 @@ internal fun Database.setupTables(): Database = transaction(this) {
         IslandEnchantmentsTable,
         IslandStorageTable,
         IslandVisitorsTable,
+        IslandLikesTable,
     )
     SchemaUtils.addMissingColumnsStatements(
         IslandsTable,
         IslandEnchantmentsTable,
         IslandStorageTable,
         IslandVisitorsTable,
+        IslandLikesTable,
     ).forEach(::exec)
     this@setupTables
 }
