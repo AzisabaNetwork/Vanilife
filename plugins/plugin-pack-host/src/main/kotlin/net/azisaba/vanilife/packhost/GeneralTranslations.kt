@@ -48,31 +48,6 @@ object GeneralTranslations {
         Season.WINTER.withStage(Season.Stage.EARLY).translationKey() to Translation.literal("Early Winter"),
         Season.WINTER.withStage(Season.Stage.MID).translationKey() to Translation.literal("Mid Winter"),
         Season.WINTER.withStage(Season.Stage.LATE).translationKey() to Translation.literal("Late Winter"),
-
-        *RegistryAccess.registryAccess()
-            .getRegistry(RegistryKey.SERVER_ITEM)
-            .filter(ServerItem::hasPeakSeason)
-            .map { item ->
-                item.translationKey() + ".season" to if (Season.Sub.now() in item.peakSeason()) {
-                    Translation.lightPurple() +
-                        Translation.obfuscated() +
-                        Translation.literal(">>") +
-                        Translation.resetStyle() +
-                        Translation.lightPurple() +
-                        Translation.bold() +
-                        Translation.literal("IN SEASON") +
-                        Translation.obfuscated() +
-                        Translation.literal("<<")
-                } else {
-                    Translation.darkGray() +
-                        Translation.literal("In season in") +
-                        Translation.gray() +
-                        Translation.literal("${computeMonthsUntilPeakSeason(item)}") +
-                        Translation.darkGray() +
-                        Translation.literal("month(s).")
-                }
-            }
-            .toTypedArray()
     )
 
     fun jp(): PackLanguage = mapOf(
@@ -108,7 +83,40 @@ object GeneralTranslations {
         Season.WINTER.withStage(Season.Stage.EARLY).translationKey() to Translation.literal("初冬"),
         Season.WINTER.withStage(Season.Stage.MID).translationKey() to Translation.literal("仲冬"),
         Season.WINTER.withStage(Season.Stage.LATE).translationKey() to Translation.literal("晩冬"),
+    )
 
+    /**
+     * The "in season" / "in season in N months" line of each seasonal item, which depends on the current month.
+     * Exported separately by [SeasonTranslations] so that it can be refreshed when the month changes.
+     */
+    fun seasonUs(): PackLanguage = mapOf(
+        *RegistryAccess.registryAccess()
+            .getRegistry(RegistryKey.SERVER_ITEM)
+            .filter(ServerItem::hasPeakSeason)
+            .map { item ->
+                item.translationKey() + ".season" to if (Season.Sub.now() in item.peakSeason()) {
+                    Translation.lightPurple() +
+                        Translation.obfuscated() +
+                        Translation.literal(">>") +
+                        Translation.resetStyle() +
+                        Translation.lightPurple() +
+                        Translation.bold() +
+                        Translation.literal("IN SEASON") +
+                        Translation.obfuscated() +
+                        Translation.literal("<<")
+                } else {
+                    Translation.darkGray() +
+                        Translation.literal("In season in") +
+                        Translation.gray() +
+                        Translation.literal("${computeMonthsUntilPeakSeason(item)}") +
+                        Translation.darkGray() +
+                        Translation.literal("month(s).")
+                }
+            }
+            .toTypedArray()
+    )
+
+    fun seasonJp(): PackLanguage = mapOf(
         *RegistryAccess.registryAccess()
             .getRegistry(RegistryKey.SERVER_ITEM)
             .filter(ServerItem::hasPeakSeason)

@@ -54,8 +54,11 @@ internal class Main : JavaPlugin() {
         const val PACK_FORMAT_MINOR: Int = 1
     }
 
+    private var seasonRefresher: SeasonRefresher? = null
+
     override fun onEnable() {
         val betterHudResources = BetterHudResources(PACK_FORMAT_MAJOR, logger)
+        val seasonTranslations = SeasonTranslations()
 
         val packed = Packed {
             metadata {
@@ -334,6 +337,8 @@ internal class Main : JavaPlugin() {
                 "bettermodel_modern"
             )
 
+            otherSource(seasonTranslations)
+
             // Added last so BetterHud's boss bar shaders and textures take precedence
             otherSource(betterHudResources)
         }
@@ -357,5 +362,12 @@ internal class Main : JavaPlugin() {
         }
 
         server.pluginManager.registerEvents(PlayerListener(service), this)
+
+        seasonRefresher = SeasonRefresher(this, seasonTranslations, service).also(SeasonRefresher::start)
+    }
+
+    override fun onDisable() {
+        seasonRefresher?.stop()
+        seasonRefresher = null
     }
 }
