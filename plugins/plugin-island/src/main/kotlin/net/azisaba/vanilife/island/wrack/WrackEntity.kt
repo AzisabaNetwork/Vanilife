@@ -39,6 +39,9 @@ class WrackEntity internal constructor(
 
     private val destroyed: AtomicBoolean = AtomicBoolean(false)
 
+    @Volatile
+    private var hitBoxEntity: TextDisplay? = null
+
     private val totalTicks: Long = path.random.nextLong(20L * 15, 20L * 30)
 
     private val tracker: DummyTracker = wrackType.modelOrThrow()
@@ -74,7 +77,9 @@ class WrackEntity internal constructor(
         val location = Location(world, path.endPos.x(), path.endPos.y(), path.endPos.z())
         tracker.location(BukkitLocation(location))
         plugin.launch(plugin.regionDispatcher(location)) {
+            if (destroyed.get()) return@launch
             val textDisplay = world.spawn(location, TextDisplay::class.java) { it.isPersistent = false }
+            hitBoxEntity = textDisplay
             tracker.createHitBox(
                 BaseEntity.of(BukkitEntity(textDisplay)),
                 HitBoxListener.builder()
@@ -83,6 +88,13 @@ class WrackEntity internal constructor(
                 BonePredicate.TRUE,
             )
         }
+    }
+
+    /** Removes this wrack without dropping anything. */
+    fun dispose() {
+        if (!destroyed.compareAndSet(false, true)) return
+        tracker.close()
+        hitBoxEntity?.let { entity -> entity.scheduler.run(plugin, { entity.remove() }, null) }
     }
 
     private fun interact(event: HitBoxInteractAtEvent) {

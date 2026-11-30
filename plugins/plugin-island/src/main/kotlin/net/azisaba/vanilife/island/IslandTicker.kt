@@ -35,8 +35,26 @@ internal class IslandTicker(
                     plugin.logger.log(Level.SEVERE, "Failed to tick island at ${island.position}", e)
                 }
             }
+            if (time % EVICTION_INTERVAL_TICKS == 0L) {
+                evictIdleIslands()
+            }
             time++
             delay(50L.milliseconds)
+        }
+    }
+
+    private suspend fun evictIdleIslands() {
+        try {
+            val evicted = cacheMap.evictIdle(EVICTION_IDLE_MILLIS) { island ->
+                IslandPlayerMap.collect(island).isNotEmpty() || Bukkit.getPlayer(island.owner) != null
+            }
+            if (evicted > 0) {
+                plugin.logger.fine("Unloaded $evicted idle island(s)")
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            plugin.logger.log(Level.SEVERE, "Failed to unload idle islands", e)
         }
     }
 
@@ -64,6 +82,13 @@ internal class IslandTicker(
         IslandPlayerMap.collect(this).isNotEmpty() -> TickLevel.ACTIVE
         Bukkit.getPlayer(owner) != null -> TickLevel.OWNER_ONLINE
         else -> TickLevel.IDLE
+    }
+
+    private companion object {
+        const val EVICTION_INTERVAL_TICKS: Long = 20L * 60
+
+        // Islands without players whose owner is offline are unloaded after this long without being looked up
+        const val EVICTION_IDLE_MILLIS: Long = 30L * 60 * 1000
     }
 
     private enum class TickLevel(val tickInterval: Long) {

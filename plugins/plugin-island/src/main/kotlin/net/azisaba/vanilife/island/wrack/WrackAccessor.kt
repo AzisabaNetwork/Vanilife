@@ -20,6 +20,9 @@ interface WrackAccessor {
 
     suspend fun wrackTick(time: Long, level: Int, enchantments: EnchantmentAccessor)
 
+    /** Removes every wrack of this island, e.g. when the island is unloaded from memory. */
+    fun disposeWracks()
+
     /**
      * Applies queued viewer changes, spawns and destructions without advancing the wracks.
      *
@@ -66,6 +69,13 @@ private class WrackAccessorImpl(
         if (result.isFailure) {
             plugin.componentLogger.warn("Failed to enqueue action: $action (${result.exceptionOrNull()})")
         }
+    }
+
+    override fun disposeWracks() {
+        wrackEntities.toList().forEach(WrackEntity::dispose)
+        wrackEntities.clear()
+        tickingWrackEntities.clear()
+        viewers.clear()
     }
 
     override suspend fun wrackTick(time: Long, level: Int, enchantments: EnchantmentAccessor) {

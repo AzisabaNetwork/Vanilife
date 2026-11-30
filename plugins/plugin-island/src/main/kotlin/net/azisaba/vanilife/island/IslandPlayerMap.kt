@@ -2,7 +2,9 @@ package net.azisaba.vanilife.island
 
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import net.azisaba.vanilife.island.cache.IslandCacheMap
 import org.bukkit.entity.Player
+import org.koin.core.context.GlobalContext
 import java.util.*
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentMap
@@ -27,13 +29,16 @@ object IslandPlayerMap {
     fun collect(island: Island): Set<UUID> = map.filterValues { it == island }.keys
 
     suspend fun put(player: Player, island: Island) = lockOf(player.uniqueId).withLock {
+        // The caller may hold an instance that was unloaded since (e.g. from a dialog opened earlier); register the
+        // player on the instance that is cached now, which is the one being ticked
+        val target = GlobalContext.get().get<IslandCacheMap>().lookup(island.position) ?: island
         val previousIsland = lookup(player.uniqueId)
-        if (previousIsland === island) return@withLock
+        if (previousIsland === target) return@withLock
 
         previousIsland?.removePlayer(player)
-        island.addPlayer(player)
+        target.addPlayer(player)
 
-        map[player.uniqueId] = island
+        map[player.uniqueId] = target
     }
 
     suspend fun remove(player: Player) = lockOf(player.uniqueId).withLock {
