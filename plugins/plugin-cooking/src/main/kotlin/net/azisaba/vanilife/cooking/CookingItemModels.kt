@@ -77,6 +77,7 @@ object CookingItemModels {
     val TERIYAKI_YELLOWTAIL_ITEM: PackedKey<PackItemModel> = PackedKey.itemModel(Vanilife.NAMESPACE, "teriyaki_yellowtail")
     val TOMATO: PackedKey<PackItemModel> = PackedKey.itemModel(Vanilife.NAMESPACE, "tomato")
     val TONKATSU_ITEM: PackedKey<PackItemModel> = PackedKey.itemModel(Vanilife.NAMESPACE, "tonkatsu")
+    val TSUKIMI_DANGO_ITEM: PackedKey<PackItemModel> = PackedKey.itemModel(Vanilife.NAMESPACE, "tsukimi_dango")
     val TUNA_SUSHI_ITEM: PackedKey<PackItemModel> = PackedKey.itemModel(Vanilife.NAMESPACE, "tuna_sushi")
     val UDON_ITEM: PackedKey<PackItemModel> = PackedKey.itemModel(Vanilife.NAMESPACE, "udon")
     val YAKISOBA_ITEM: PackedKey<PackItemModel> = PackedKey.itemModel(Vanilife.NAMESPACE, "yakisoba")
@@ -220,6 +221,8 @@ object CookingItemModels {
     fun tomatoItem(): PackItemModel = PackItemModel(PackModelItemModelProperties(CookingModels.TOMATO))
 
     fun tonkatsuItem(): PackItemModel = PackItemModel(PackModelItemModelProperties(CookingModels.TONKATSU))
+
+    fun tsukimiDangoItem(): PackItemModel = PackItemModel(PackModelItemModelProperties(CookingModels.TSUKIMI_DANGO))
 
     fun tunaSushiItem(): PackItemModel = PackItemModel(PackModelItemModelProperties(CookingModels.TUNA_SUSHI))
 
