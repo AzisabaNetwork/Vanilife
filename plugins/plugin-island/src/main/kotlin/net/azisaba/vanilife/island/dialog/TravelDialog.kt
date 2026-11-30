@@ -133,6 +133,7 @@ object TravelDialog : KoinComponent {
             .sortedWith(
                 compareByDescending<Island> { IslandPlayerMap.collect(it).size }
                     .thenByDescending(Island::level)
+                    .thenByDescending(Island::stars)
                     .thenByDescending(Island::score)
             )
     }
@@ -204,12 +205,7 @@ object TravelDialog : KoinComponent {
     private suspend fun islandButton(island: Island, useTicket: Boolean): ActionButton {
         val ownerName = Bukkit.getOfflinePlayer(island.owner).name ?: island.owner.toString().take(8)
         val label = Component.text()
-            .append(
-                Component.text(IslandFonts.LevelIcons.levelOf(island.level), NamedTextColor.WHITE)
-                    .font(IslandFonts.LEVEL_ICONS)
-                    .shadowColor(ShadowColor.none())
-            )
-            .append(Component.text(island.level, NamedTextColor.WHITE))
+            .append(IslandInfoDialog.level(island))
             .appendSpace()
             .append(island.displayName)
             .appendSpace()
@@ -246,15 +242,7 @@ object TravelDialog : KoinComponent {
             Component.translatable(
                 IslandTranslations.DIALOG_VANILIFE_TRAVEL_TICKET_SEARCH_LEVEL,
                 NamedTextColor.GRAY,
-                Component.text()
-                    .color(NamedTextColor.WHITE)
-                    .append(
-                        Component.text(IslandFonts.LevelIcons.levelOf(island.level))
-                            .font(IslandFonts.LEVEL_ICONS)
-                            .shadowColor(ShadowColor.none())
-                    )
-                    .append(Component.text(island.level))
-                    .build(),
+                IslandInfoDialog.level(island),
             )
         )
         .appendNewline()

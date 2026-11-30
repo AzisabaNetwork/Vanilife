@@ -12,6 +12,7 @@ import io.papermc.paper.registry.data.dialog.type.DialogType
 import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.enchanting.dialog.EnchantmentsDialog
 import net.azisaba.vanilife.fishing.book.FishBookDialog
+import net.azisaba.vanilife.island.dialog.IslandInfoDialog
 import net.azisaba.vanilife.island.dialog.TravelDialog
 import net.azisaba.vanilife.island.ownedIsland
 import net.azisaba.vanilife.menuprovider.MenuProviderDialogs
@@ -113,6 +114,9 @@ internal object MenuDialog : KoinComponent {
         actionKey("return_to_island") to { player ->
             player.showDialog(RegistryAccess.registryAccess().getRegistry(RegistryKey.DIALOG).getOrThrow(PortalDialogs.RETURN))
         },
+        actionKey("island_info") to { player ->
+            plugin.launch { player.showDialog(IslandInfoDialog.create(player.ownedIsland())) }
+        },
         actionKey("travel") to { player -> plugin.launch { player.showDialog(TravelDialog.create(player)) } },
         actionKey("in_season") to { player -> player.showDialog(InSeasonDialog.create()) },
         actionKey("season_book") to { player ->
@@ -149,6 +153,7 @@ internal object MenuDialog : KoinComponent {
                     listOf(
                         button(TutorialDialogs.MENU_LABEL, "tutorial"),
                         button(RETURN_TO_ISLAND, "return_to_island"),
+                        button(IslandInfoDialog.TITLE, "island_info"),
                         button(TravelDialog.TITLE, "travel"),
                         button(InSeasonDialog.TITLE, "in_season"),
                         button(SeasonBookDialog.TITLE, "season_book"),

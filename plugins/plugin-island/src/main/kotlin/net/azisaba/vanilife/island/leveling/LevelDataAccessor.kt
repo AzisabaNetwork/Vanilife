@@ -13,11 +13,15 @@ import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.transactions.suspendTransaction
 import org.jetbrains.exposed.v1.jdbc.update
+import kotlin.math.floor
 
 interface LevelDataAccessor {
     val level: Int
 
     val score: Double
+
+    /** Stars earned after reaching [Island.MAX_LEVEL]: each star takes the configured star score. Never decreases. */
+    val stars: Int
 
     suspend fun level(level: Int)
 
@@ -29,6 +33,14 @@ interface LevelDataAccessor {
      * @param bonusMultiplier extra multiplier on top of the source's own rule, e.g. for items in their peak season
      */
     suspend fun updateScore(source: ScoreSource, bonusMultiplier: Double = 1.0)
+
+    /**
+     * Turns score into stars: adds as many stars as [scorePerStar] fits into the current score and keeps the rest
+     * as progress toward the next star.
+     *
+     * @return the number of stars added
+     */
+    suspend fun addStars(scorePerStar: Double): Int
 
     @ApiStatus.Internal
     suspend fun bootstrapLevelData()
@@ -47,6 +59,9 @@ private class LevelDataAccessorImpl(
 
     override val score: Double
         get() = requireLoaded().score
+
+    override val stars: Int
+        get() = requireLoaded().stars
 
     private var cacheData: CacheData? = null
 
@@ -79,18 +94,38 @@ private class LevelDataAccessorImpl(
         score(newScore)
     }
 
+    override suspend fun addStars(scorePerStar: Double): Int = scoreMutex.withLock {
+        require(scorePerStar > 0) { "scorePerStar must be > 0, but was $scorePerStar" }
+
+        val current = requireLoaded()
+        val gained = floor(current.score / scorePerStar).toInt()
+        if (gained <= 0) return@withLock 0
+
+        val newStars = current.stars + gained
+        val newScore = current.score - gained * scorePerStar
+        suspendTransaction(database) {
+            IslandsTable.update(where = { IslandsTable.id eq position.toLong() }) {
+                it[IslandsTable.stars] = newStars
+                it[IslandsTable.score] = newScore
+            }
+        }
+        cacheData = current.copy(stars = newStars, score = newScore)
+        gained
+    }
+
     override suspend fun bootstrapLevelData() = suspendTransaction(database) {
-        val row = IslandsTable.select(IslandsTable.level, IslandsTable.score)
+        val row = IslandsTable.select(IslandsTable.level, IslandsTable.score, IslandsTable.stars)
             .where { IslandsTable.id eq position.toLong() }
             .single()
         cacheData = CacheData(
             level = row[IslandsTable.level],
             score = row[IslandsTable.score],
+            stars = row[IslandsTable.stars],
         )
     }
 
     private fun requireLoaded(): CacheData = cacheData
         ?: throw IllegalStateException("Level data has not yet been loaded")
 
-    private data class CacheData(val level: Int, val score: Double)
+    private data class CacheData(val level: Int, val score: Double, val stars: Int)
 }

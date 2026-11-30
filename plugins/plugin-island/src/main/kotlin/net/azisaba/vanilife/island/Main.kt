@@ -49,6 +49,7 @@ internal class Main : JavaPlugin() {
                 .map(LevelingConfiguration::levelUpRequirements),
             levelUpCheckIntervalTicks = config.map(Configuration::leveling)
                 .map(LevelingConfiguration::levelUpCheckIntervalTicks),
+            starConfig = config.map(Configuration::leveling).map(LevelingConfiguration::stars),
             dragonService = dragonService,
         )
 
