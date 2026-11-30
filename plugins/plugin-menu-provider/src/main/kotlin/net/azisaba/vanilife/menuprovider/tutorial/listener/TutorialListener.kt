@@ -1,5 +1,7 @@
 package net.azisaba.vanilife.menuprovider.tutorial.listener
 
+import io.papermc.paper.connection.PlayerGameConnection
+import io.papermc.paper.event.player.PlayerCustomClickEvent
 import net.azisaba.vanilife.island.event.IslandWrackCollectEvent
 import net.azisaba.vanilife.menuprovider.tutorial.TutorialManager
 import net.azisaba.vanilife.menuprovider.tutorial.TutorialStep
@@ -46,6 +48,12 @@ internal class TutorialListener(private val manager: TutorialManager) : Listener
     fun onBlockPlace(event: BlockPlaceEvent) {
         if (event.block.world !is IslandsWorld) return
         manager.progress(event.player, TutorialStep.BUILD)
+    }
+
+    @EventHandler
+    fun onPlayerCustomClick(event: PlayerCustomClickEvent) {
+        val player = (event.commonConnection as? PlayerGameConnection)?.player ?: return
+        manager.handleClick(event.identifier, player)
     }
 
     @EventHandler

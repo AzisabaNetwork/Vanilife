@@ -2,13 +2,15 @@ package net.azisaba.vanilife.menuprovider.tutorial
 
 import io.papermc.paper.registry.keys.SoundEventKeys
 import net.azisaba.vanilife.ConfigurationHolder
+import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.menuprovider.tutorial.dialog.TutorialDialogs
 import net.azisaba.vanilife.world.IslandsWorld
 import net.azisaba.vanilife.world.ResourceWorld
 import net.kyori.adventure.bossbar.BossBar
+import net.kyori.adventure.key.Key
+import net.kyori.adventure.nbt.api.BinaryTagHolder
 import net.kyori.adventure.sound.Sound
 import net.kyori.adventure.text.Component
-import net.kyori.adventure.text.event.ClickCallback
 import net.kyori.adventure.text.event.ClickEvent
 import net.kyori.adventure.text.event.HoverEvent
 import net.kyori.adventure.text.format.NamedTextColor
@@ -31,11 +33,6 @@ internal class TutorialManager(
     private val config: ConfigurationHolder<TutorialConfiguration>,
 ) {
     private val bossBars: MutableMap<UUID, BossBar> = ConcurrentHashMap()
-
-    private val callbackOptions: ClickCallback.Options = ClickCallback.Options.builder()
-        .uses(1)
-        .lifetime(Duration.ofMinutes(30))
-        .build()
 
     val isEnabled: Boolean
         get() = config.value().enabled
@@ -74,14 +71,46 @@ internal class TutorialManager(
     }
 
     fun start(player: Player) {
-        onPlayerThread(player) {
-            val status = TutorialStatus.InProgress(TutorialStep.FIRST, 0)
-            TutorialStorage.write(player, status)
-            updateBossBar(player, status)
-            player.playSound(Sound.sound(SoundEventKeys.BLOCK_NOTE_BLOCK_CHIME, Sound.Source.MASTER, 0.6f, 1.4f))
-            player.showDialog(TutorialDialogs.step(status.step, status.progress))
-            checkWorldSteps(player, status)
+        onPlayerThread(player) { startNow(player) }
+    }
+
+    /**
+     * Handles the custom clicks sent by the chat links. They carry a fixed ID instead of a callback so they keep
+     * working however long the message has been in the chat, and act on the player's current status.
+     */
+    fun handleClick(identifier: Key, player: Player): Boolean {
+        when (identifier) {
+            START_KEY -> onPlayerThread(player) {
+                when (val status = TutorialStorage.read(player)) {
+                    is TutorialStatus.InProgress -> player.showDialog(TutorialDialogs.step(status.step, status.progress))
+                    TutorialStatus.Completed -> player.showDialog(TutorialDialogs.status(status))
+                    else -> startNow(player)
+                }
+            }
+            LATER_KEY -> onPlayerThread(player) {
+                when (val status = TutorialStorage.read(player)) {
+                    TutorialStatus.NotStarted, TutorialStatus.Pending -> player.showDialog(TutorialDialogs.skipConfirmation())
+                    else -> player.showDialog(TutorialDialogs.status(status))
+                }
+            }
+            OPEN_STEP_KEY -> onPlayerThread(player) {
+                when (val status = TutorialStorage.read(player)) {
+                    is TutorialStatus.InProgress -> player.showDialog(TutorialDialogs.step(status.step, status.progress))
+                    else -> player.showDialog(TutorialDialogs.status(status))
+                }
+            }
+            else -> return false
         }
+        return true
+    }
+
+    private fun startNow(player: Player) {
+        val status = TutorialStatus.InProgress(TutorialStep.FIRST, 0)
+        TutorialStorage.write(player, status)
+        updateBossBar(player, status)
+        player.playSound(Sound.sound(SoundEventKeys.BLOCK_NOTE_BLOCK_CHIME, Sound.Source.MASTER, 0.6f, 1.4f))
+        player.showDialog(TutorialDialogs.step(status.step, status.progress))
+        checkWorldSteps(player, status)
     }
 
     fun skip(player: Player) {
@@ -112,17 +141,12 @@ internal class TutorialManager(
                 .append(
                     Component.translatable(TutorialTranslations.CHAT_VANILIFE_TUTORIAL_START, NamedTextColor.GREEN, TextDecoration.BOLD)
                         .hoverEvent(HoverEvent.showText(Component.translatable(TutorialTranslations.DIALOG_VANILIFE_TUTORIAL_WELCOME_START_TOOLTIP)))
-                        .clickEvent(ClickEvent.callback({ audience -> (audience as? Player)?.let(::start) }, callbackOptions))
+                        .clickEvent(ClickEvent.custom(START_KEY, EMPTY_PAYLOAD))
                 )
                 .appendSpace()
                 .append(
                     Component.translatable(TutorialTranslations.CHAT_VANILIFE_TUTORIAL_LATER, NamedTextColor.GRAY)
-                        .clickEvent(
-                            ClickEvent.callback(
-                                { audience -> (audience as? Player)?.showDialog(TutorialDialogs.skipConfirmation()) },
-                                callbackOptions,
-                            )
-                        )
+                        .clickEvent(ClickEvent.custom(LATER_KEY, EMPTY_PAYLOAD))
                 )
         )
     }
@@ -227,7 +251,7 @@ internal class TutorialManager(
                 .appendSpace()
                 .append(
                     Component.translatable(TutorialTranslations.CHAT_VANILIFE_TUTORIAL_OPEN, NamedTextColor.AQUA)
-                        .clickEvent(ClickEvent.showDialog(TutorialDialogs.step(step, 0)))
+                        .clickEvent(ClickEvent.custom(OPEN_STEP_KEY, EMPTY_PAYLOAD))
                 )
         )
     }
@@ -262,5 +286,12 @@ internal class TutorialManager(
 
     private inline fun onPlayerThread(player: Player, crossinline block: () -> Unit) {
         player.scheduler.run(plugin, { block() }, null)
+    }
+
+    private companion object {
+        val START_KEY: Key = Key.key(Vanilife.NAMESPACE, "tutorial/start")
+        val LATER_KEY: Key = Key.key(Vanilife.NAMESPACE, "tutorial/later")
+        val OPEN_STEP_KEY: Key = Key.key(Vanilife.NAMESPACE, "tutorial/open_step")
+        val EMPTY_PAYLOAD: BinaryTagHolder = BinaryTagHolder.binaryTagHolder("{}")
     }
 }
