@@ -9,6 +9,7 @@ import net.azisaba.vanilife.fishing.FishType
 import net.azisaba.vanilife.fishing.FishingContext
 import net.azisaba.vanilife.fishing.loot
 import net.azisaba.vanilife.fishing.shadow.WrapperFishShadow
+import net.azisaba.vanilife.life.PlayerCatchFishEvent
 import net.kyori.adventure.bossbar.BossBar
 import net.kyori.adventure.sound.Sound
 import net.kyori.adventure.text.Component
@@ -105,6 +106,7 @@ class FishingGame(val plugin: Plugin, val context: FishingContext) {
         val toPlayerVec = context.player.location.toVector().subtract(dropLocation.toVector())
 
         plugin.launch(plugin.regionDispatcher(dropLocation)) {
+            PlayerCatchFishEvent(context.player, reward.clone(), dropLocation.clone()).callEvent()
             dropLocation.world.dropItem(dropLocation, reward) { spawned ->
                 spawned.setCanMobPickup(false)
                 spawned.velocity = if (toPlayerVec.lengthSquared() > 1.0e-6) {

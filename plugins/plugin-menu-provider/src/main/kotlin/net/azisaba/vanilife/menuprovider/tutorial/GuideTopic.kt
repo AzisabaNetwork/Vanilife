@@ -16,6 +16,7 @@ enum class GuideTopic(val icon: Key, val paragraphIcons: List<Key>) {
         listOf(
             Key.key("block/oak_sapling"),
             Key.key("block/wheat_stage7"),
+            Key.key("block/melon_side"),
             Key.key("block/hay_block_side"),
             Key.key("block/lantern"),
         ),
