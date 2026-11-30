@@ -112,6 +112,7 @@ internal object MenuDialog : KoinComponent {
                         tutorialButton(),
                         returnToIsland(),
                         travelButton(),
+                        inSeasonButton(),
                         trashButton(),
                         storageButton(),
                         enchantments(),
@@ -235,6 +236,16 @@ internal object MenuDialog : KoinComponent {
                 .build()
         )
     ).build()
+
+    private fun inSeasonButton(): ActionButton = ActionButton.builder(InSeasonDialog.TITLE)
+        .action(
+            DialogAction.customClick(
+                { _, audience -> audience.showDialog(InSeasonDialog.create()) },
+                ClickCallback.Options.builder()
+                    .uses(ClickCallback.UNLIMITED_USES)
+                    .build()
+            )
+        ).build()
 
     private fun trashButton(): ActionButton = ActionButton.builder(TRASH)
         .action(

@@ -292,7 +292,7 @@ object TutorialTranslations {
                 Translation.literal("Press ") + Translation.placeholder() +
                     Translation.literal(" (Quick Actions) or open the pause menu to open the Vanilife Menu."),
                 Translation.literal(
-                    "From the menu you can return to your island, travel, use the trash and storage, " +
+                    "From the menu you can return to your island, travel, see what is in season, use the trash and storage, " +
                         "view the enchantment encyclopedia and the fish book, change settings and join our Discord."
                 ),
                 Translation.literal("This guidebook is also available from the pause menu, the tutorial screen and /guide."),
@@ -513,7 +513,7 @@ object TutorialTranslations {
                 "メニューの使い方",
                 Translation.placeholder() +
                     Translation.literal(" キー（クイックアクション）か、Escキーのポーズ画面から「ばにらいふメニュー」を開けます。"),
-                Translation.literal("メニューからは、島に戻る・旅行・ごみ箱・収納・エンチャント図鑑・釣り図鑑・ゲーム設定・Discordが使えます。"),
+                Translation.literal("メニューからは、島に戻る・旅行・いまが旬・ごみ箱・収納・エンチャント図鑑・釣り図鑑・ゲーム設定・Discordが使えます。"),
                 Translation.literal("このガイドブックは、ポーズ画面・チュートリアル画面・/guide コマンドからも開けます。"),
             )
         )

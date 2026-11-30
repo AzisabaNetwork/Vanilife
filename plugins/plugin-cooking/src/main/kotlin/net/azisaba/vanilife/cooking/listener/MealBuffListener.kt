@@ -5,6 +5,7 @@ import net.azisaba.vanilife.cooking.CookingItems
 import net.azisaba.vanilife.cooking.MealBuff
 import net.azisaba.vanilife.cooking.MealEffectTable
 import net.azisaba.vanilife.cooking.MealEffects
+import net.azisaba.vanilife.cooking.SeasonalDish
 import net.kyori.adventure.sound.Sound
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
@@ -21,7 +22,13 @@ internal class MealBuffListener : Listener {
     fun onPlayerItemConsume(event: PlayerItemConsumeEvent) {
         val key = event.item.serverItemKey() ?: return
         val meal = MealEffectTable[key] ?: return
-        grant(event.player, meal, Sound.sound(SoundEventKeys.ENTITY_PLAYER_BURP, Sound.Source.PLAYER, 0.6f, 1.2f))
+        val seasonal = SeasonalDish.isSeasonal(event.item)
+        grant(
+            event.player,
+            if (seasonal) meal.extended(SeasonalDish.DURATION_MULTIPLIER) else meal,
+            Sound.sound(SoundEventKeys.ENTITY_PLAYER_BURP, Sound.Source.PLAYER, 0.6f, 1.2f),
+            if (seasonal) MealBuff.SEASONAL_MESSAGE_KEY else MealBuff.MESSAGE_KEY,
+        )
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = false)
@@ -39,12 +46,12 @@ internal class MealBuffListener : Listener {
         grant(player, MealEffectTable.paperFan, Sound.sound(SoundEventKeys.ITEM_BOOK_PAGE_TURN, Sound.Source.PLAYER, 0.8f, 1.6f))
     }
 
-    private fun grant(player: Player, meal: MealEffects, sound: Sound) {
+    private fun grant(player: Player, meal: MealEffects, sound: Sound, messageKey: String = MealBuff.MESSAGE_KEY) {
         player.addPotionEffects(meal.effects)
         player.playSound(sound)
         player.sendActionBar(
             Component.translatable(
-                MealBuff.MESSAGE_KEY,
+                messageKey,
                 NamedTextColor.YELLOW,
                 Component.translatable(meal.buff.translationKey, NamedTextColor.GOLD),
             )

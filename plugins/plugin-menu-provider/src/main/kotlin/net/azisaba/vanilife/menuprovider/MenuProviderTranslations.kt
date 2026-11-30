@@ -8,6 +8,10 @@ object MenuProviderTranslations {
 
     const val DIALOG_VANILIFE_SETTINGS: String = "dialog.vanilife.settings"
 
+    const val DIALOG_VANILIFE_IN_SEASON: String = "dialog.vanilife.in_season"
+    const val DIALOG_VANILIFE_IN_SEASON_SUMMARY: String = "dialog.vanilife.in_season.summary"
+    const val DIALOG_VANILIFE_IN_SEASON_NONE: String = "dialog.vanilife.in_season.none"
+
     const val DIALOG_VANILIFE_MENU: String = "dialog.vanilife.menu"
     const val DIALOG_VANILIFE_MENU_DISCORD: String = "dialog.vanilife.menu.discord"
     const val DIALOG_VANILIFE_MENU_RETURN_TO_ISLAND: String = "dialog.vanilife.menu.return_to_island"
@@ -21,6 +25,10 @@ object MenuProviderTranslations {
     fun us(): PackLanguage = mapOf(
         DIALOG_VANILIFE_DISCORD to Translation.literal("Join our Discord"),
         DIALOG_VANILIFE_SETTINGS to Translation.literal("Game Settings"),
+        DIALOG_VANILIFE_IN_SEASON to Translation.literal("In Season Now"),
+        DIALOG_VANILIFE_IN_SEASON_SUMMARY to Translation.literal("It is ") + Translation.placeholder() +
+            Translation.literal(". These are at their best now. Dishes cooked with them glitter and their boosts last longer."),
+        DIALOG_VANILIFE_IN_SEASON_NONE to Translation.literal("Nothing is in season right now."),
         DIALOG_VANILIFE_MENU to Translation.literal("Vanilife Menu"),
         DIALOG_VANILIFE_MENU_DISCORD to Translation.literal("Discord"),
         DIALOG_VANILIFE_MENU_RETURN_TO_ISLAND to Translation.literal("Return to Island"),
@@ -34,6 +42,10 @@ object MenuProviderTranslations {
     fun jp(): PackLanguage = mapOf(
         DIALOG_VANILIFE_DISCORD to Translation.literal("Discordに参加する"),
         DIALOG_VANILIFE_SETTINGS to Translation.literal("ゲーム設定"),
+        DIALOG_VANILIFE_IN_SEASON to Translation.literal("いまが旬"),
+        DIALOG_VANILIFE_IN_SEASON_SUMMARY to Translation.literal("いまは") + Translation.placeholder() +
+            Translation.literal("。旬の食材を使った料理はキラキラ光り、食べたときの効果が長持ちします。"),
+        DIALOG_VANILIFE_IN_SEASON_NONE to Translation.literal("いまが旬のものはありません。"),
         DIALOG_VANILIFE_MENU to Translation.literal("ばにらいふメニュー"),
         DIALOG_VANILIFE_MENU_DISCORD to Translation.literal("Discord"),
         DIALOG_VANILIFE_MENU_RETURN_TO_ISLAND to Translation.literal("島に戻る"),
