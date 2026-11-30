@@ -41,6 +41,9 @@ internal class ResourcePackService(
     @Volatile
     private var info: ResourcePackInfo = createInfo(sha1(zipPath))
 
+    val isReady: Boolean
+        get() = ready.isDone
+
     /** Marks the pack as final, releasing players waiting in [awaitReady]. */
     fun markReady() {
         ready.complete(Unit)
