@@ -7,6 +7,7 @@ import net.azisaba.serialization.IntProvider
 import net.azisaba.vanilife.ItemStackProvider
 import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.npc.NpcType
+import net.azisaba.vanilife.registry.data.ServerItemCategory
 import net.kyori.adventure.key.Key
 import org.bukkit.plugin.Plugin
 import java.nio.file.Files
@@ -76,6 +77,11 @@ internal class NpcOffersLoader(private val plugin: Plugin) {
 
     private fun defaultOffersFor(type: NpcType): Map<String, NpcOffer> = when (type) {
         NpcType.NEKO -> mapOf(
+            "00_seasonal_request" to NpcOffer.SeasonalRequest(
+                categories = setOf(ServerItemCategory.FISH),
+                amount = 3,
+                reward = mc("emerald", 6),
+            ),
             "01_buy_fish" to NpcOffer.RandomChoice(
                 entries = listOf(
                     trade(mc("emerald", 1), vanilife("mackerel", 2)),
@@ -108,6 +114,11 @@ internal class NpcOffersLoader(private val plugin: Plugin) {
             ),
         )
         NpcType.CREEPER -> mapOf(
+            "00_seasonal_request" to NpcOffer.SeasonalRequest(
+                categories = setOf(ServerItemCategory.VEGETABLE, ServerItemCategory.FRUIT),
+                amount = 8,
+                reward = mc("emerald", 5),
+            ),
             "01_sell_fertilizer" to trade(vanilife("fertilizer", 4), mc("emerald", 1), maxUses = 16),
             "02_sell_grains" to NpcOffer.RandomChoice(
                 entries = listOf(

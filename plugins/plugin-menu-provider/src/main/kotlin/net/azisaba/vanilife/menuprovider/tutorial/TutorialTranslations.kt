@@ -281,7 +281,10 @@ object TutorialTranslations {
                 GuideTopic.NPC,
                 "NPCs",
                 Translation.literal("You may meet NPCs around the world: cavemen, creepers, enders and cats."),
-                Translation.literal("Right-click an NPC to trade with it."),
+                Translation.literal(
+                    "Right-click an NPC to trade with it. Cats and creepers also ask for in-season fish and produce, " +
+                        "and their requests change with the season."
+                ),
                 Translation.literal("Sneak and right-click an NPC you own to change its name and mode (follow / free / sit)."),
             )
         )
@@ -503,7 +506,9 @@ object TutorialTranslations {
                 GuideTopic.NPC,
                 "NPC",
                 Translation.literal("ワールドでは、原始人・クリーパー・エンダー・ねこのNPCに出会えることがあります。"),
-                Translation.literal("NPCを右クリックすると取引ができます。"),
+                Translation.literal(
+                    "NPCを右クリックすると取引ができます。ねこやクリーパーは旬の魚や野菜・果物の納品も頼んできます。依頼は季節ごとに変わります。"
+                ),
                 Translation.literal("自分のNPCはスニークしながら右クリックすると、名前やモード（追従・自由行動・待機）を設定できます。"),
             )
         )

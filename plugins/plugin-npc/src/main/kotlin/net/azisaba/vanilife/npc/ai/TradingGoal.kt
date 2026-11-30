@@ -43,6 +43,7 @@ internal class TradingGoal(private val npc: NpcWrapper, private val mob: Mob, tr
 
     override fun start() {
         val trader = activeTrader ?: return
+        npc.refreshMerchantRecipesIfSeasonChanged()
         val view = MenuType.MERCHANT.builder()
             .title(
                 Component.text()

@@ -1,9 +1,13 @@
 package net.azisaba.vanilife.npc.trading
 
+import io.papermc.paper.registry.RegistryAccess
+import io.papermc.paper.registry.RegistryKey
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import net.azisaba.vanilife.ItemStackProvider
 import net.azisaba.vanilife.Season
+import net.azisaba.vanilife.registry.data.ServerItemCategory
+import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.MerchantRecipe
 import kotlin.random.Random
 
@@ -87,6 +91,38 @@ sealed interface NpcOffer {
             }
 
             return base
+        }
+    }
+
+    /**
+     * A seasonal delivery request: the NPC asks for [amount] of one server item from [categories] that is in its
+     * peak season right now, and pays [reward] for it. Each roll picks a new item, so the request changes with the
+     * season. Requests are listed before other trades.
+     */
+    @Serializable
+    @SerialName("SeasonalRequest")
+    data class SeasonalRequest(
+        val categories: Set<@Serializable(with = ServerItemCategorySerializer::class) ServerItemCategory>,
+        val amount: Int,
+        val reward: ItemStackProvider,
+        val maxUses: Int = 1,
+    ) : NpcOffer {
+        init {
+            require(amount in 1..64) { "amount must be in 1..64, but was $amount" }
+        }
+
+        override fun offer(random: Random): MerchantRecipe? {
+            val now = Season.Sub.now()
+            val wanted = RegistryAccess.registryAccess()
+                .getRegistry(RegistryKey.SERVER_ITEM)
+                .filter { it.category() in categories && now in it.peakSeason() }
+                .sortedBy { it.key().asString() }
+                .randomOrNull(random)
+                ?: return null
+
+            return MerchantRecipe(reward.sample(random), maxUses).apply {
+                addIngredient(ItemStack.of(wanted, amount))
+            }
         }
     }
 }
