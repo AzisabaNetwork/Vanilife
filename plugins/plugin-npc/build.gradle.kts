@@ -11,3 +11,8 @@ dependencies {
     testImplementation(project(":plugins:plugin-runtime"))
     testImplementation(libs.bettermodel.bukkit.api)
 }
+
+// common's shadow jar replaces its plain jar at the same path, so the test classpath must wait for it
+tasks.named<Test>("test") {
+    dependsOn(":plugins:common:shadowJar")
+}
