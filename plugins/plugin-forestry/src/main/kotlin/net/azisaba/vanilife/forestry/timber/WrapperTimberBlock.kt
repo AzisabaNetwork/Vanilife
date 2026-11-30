@@ -8,8 +8,8 @@ import com.github.retrooper.packetevents.protocol.particle.type.ParticleTypes
 import com.github.retrooper.packetevents.util.Quaternion4f
 import com.github.retrooper.packetevents.util.Vector3d
 import com.github.retrooper.packetevents.util.Vector3f
-import io.github.retrooper.packetevents.util.SpigotConversionUtil
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerParticle
+import io.github.retrooper.packetevents.util.SpigotConversionUtil
 import me.tofaa.entitylib.meta.MetaFields
 import me.tofaa.entitylib.wrapper.WrapperEntity
 import org.bukkit.Material

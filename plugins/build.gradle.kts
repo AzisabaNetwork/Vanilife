@@ -1,4 +1,5 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+import org.jlleitschuh.gradle.ktlint.KtlintExtension
 
 // Version embedded in paper-plugin.yml and in the jar names.
 // CI builds: "<mcVersion>-b<BUILD_NUMBER>" (+ commit in paper-plugin.yml); local builds: "<mcVersion>-local".
@@ -13,11 +14,33 @@ tasks.withType<Jar>().configureEach {
     enabled = false
 }
 
+// Captured here because `libs` inside `subprojects {}` would be looked up on each subproject, which lacks it
+val catalog = libs
+
 subprojects {
     apply(plugin = "com.gradleup.shadow")
+    // Lints Kotlin sources and build scripts as part of `check`; rules are configured in the root .editorconfig
+    apply(plugin = "org.jlleitschuh.gradle.ktlint")
+
+    extensions.configure<KtlintExtension> {
+        version.set(catalog.versions.ktlint)
+    }
 
     dependencies {
         compileOnly(project(":folia-api"))
+
+        // Plugins only get these at runtime from the server, so unit tests need them on their own classpath
+        testImplementation(project(":folia-api"))
+        testImplementation(catalog.kotlinx.coroutines.core)
+        testImplementation(catalog.kotlinx.serialization.core)
+        testImplementation(kotlin("test"))
+        testImplementation(platform(catalog.junit.bom))
+        testImplementation(catalog.junit.jupiter)
+        testRuntimeOnly(catalog.junit.platform.launcher)
+    }
+
+    tasks.withType<Test>().configureEach {
+        useJUnitPlatform()
     }
 
     if (name.startsWith("plugin-")) {

@@ -1,11 +1,11 @@
 package net.azisaba.vanilife.cooking
 
-import io.papermc.paper.registry.RegistryKey
-import io.papermc.paper.registry.TypedKey
-import io.papermc.paper.registry.event.RegistryComposeEvent
 import io.papermc.paper.datacomponent.DataComponentTypes
 import io.papermc.paper.datacomponent.item.FoodProperties
 import io.papermc.paper.datacomponent.item.UseCooldown
+import io.papermc.paper.registry.RegistryKey
+import io.papermc.paper.registry.TypedKey
+import io.papermc.paper.registry.event.RegistryComposeEvent
 import net.azisaba.vanilife.Season
 import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.item.ServerItem

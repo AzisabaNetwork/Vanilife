@@ -1,9 +1,9 @@
 package net.azisaba.vanilife.npc
 
-import net.azisaba.vanilife.npc.wrapper.NpcWrapperMap
 import net.azisaba.vanilife.npc.spawn.NpcNaturalSpawner
 import net.azisaba.vanilife.npc.spawn.NpcSpawnRuleLoader
 import net.azisaba.vanilife.npc.trading.NpcOffersLoader
+import net.azisaba.vanilife.npc.wrapper.NpcWrapperMap
 import org.bukkit.plugin.Plugin
 import org.bukkit.plugin.java.JavaPlugin
 import org.koin.core.KoinApplication

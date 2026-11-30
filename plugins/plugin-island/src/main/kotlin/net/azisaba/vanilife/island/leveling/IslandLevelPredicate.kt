@@ -49,11 +49,12 @@ sealed interface IslandLevelPredicate {
     @Serializable
     @SerialName("AnyOf")
     data class AnyOf(val predicates: List<IslandLevelPredicate>) : IslandLevelPredicate {
-        override val min: Int = predicates.minOf { it.min }
-
+        // Validated before `min` is computed, which would otherwise fail with NoSuchElementException
         init {
             require(predicates.isNotEmpty()) { "predicates cannot be empty" }
         }
+
+        override val min: Int = predicates.minOf { it.min }
 
         override fun matches(level: Int): Boolean = predicates.any { it.matches(level) }
     }
@@ -61,11 +62,12 @@ sealed interface IslandLevelPredicate {
     @Serializable
     @SerialName("AllOf")
     data class AllOf(val predicates: List<IslandLevelPredicate>) : IslandLevelPredicate {
-        override val min: Int = predicates.maxOf { it.min }
-
+        // Validated before `min` is computed, which would otherwise fail with NoSuchElementException
         init {
             require(predicates.isNotEmpty()) { "predicates cannot be empty" }
         }
+
+        override val min: Int = predicates.maxOf { it.min }
 
         override fun matches(level: Int): Boolean = predicates.all { it.matches(level) }
     }
