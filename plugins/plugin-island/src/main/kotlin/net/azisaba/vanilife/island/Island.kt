@@ -25,6 +25,8 @@ import org.bukkit.enchantments.Enchantment
 import org.bukkit.entity.Player
 import org.bukkit.plugin.Plugin
 import org.jetbrains.exposed.v1.jdbc.Database
+import java.util.UUID
+import kotlin.time.Duration
 
 class Island internal constructor(
     position: IslandPosition,
@@ -81,7 +83,13 @@ class Island internal constructor(
     override suspend fun removeEnchantment(enchantment: Enchantment): Boolean =
         removeEnchantment(RegistryKey.ENCHANTMENT.typedKey(enchantment.key()))
 
-    internal suspend fun addPlayer(player: Player) {
+    // The owner's own time on the island is recorded too, but they are not one of its visitors
+    override suspend fun visitors(): Set<UUID> = visitorsAccessor.visitors() - owner
+
+    override suspend fun totalStayTime(): Duration = visitorsAccessor.totalStayTime() - visitorsAccessor.stayTimeOf(owner)
+
+    /** Applies the unlocked features that act on players standing on this island (flight, sky color). */
+    internal fun applyFeatures(player: Player) {
         if (isEnabled(IslandFeature.FLIGHT)) {
             player.allowFlight = true
         }
@@ -89,12 +97,17 @@ class Island internal constructor(
         if (isEnabled(IslandFeature.CUSTOM_SKY_COLOR)) {
             sendSkyColor(player)
         }
+    }
+
+    internal suspend fun addPlayer(player: Player) {
+        applyFeatures(player)
 
         if (dragonInstalled) {
             player.sendActionBar(Component.translatable(DragonTranslations.DRAGON_ACTIVE, NamedTextColor.LIGHT_PURPLE))
         }
 
-        if (ScoreSource.any { it is ScoreSource.VisitPlayer }) {
+        // Only other players visiting count; the owner coming home must not farm the visit score
+        if (player.uniqueId != owner && ScoreSource.any { it is ScoreSource.VisitPlayer }) {
             val isFirstVisit = !hasVisited(player)
 
             ScoreSource.byLevel(level)

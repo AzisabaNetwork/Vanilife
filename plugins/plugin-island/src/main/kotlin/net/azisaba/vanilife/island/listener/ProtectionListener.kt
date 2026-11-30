@@ -17,6 +17,7 @@ import org.bukkit.event.block.BlockIgniteEvent
 import org.bukkit.event.block.BlockMultiPlaceEvent
 import org.bukkit.event.block.BlockPlaceEvent
 import org.bukkit.event.entity.EntityDamageByEntityEvent
+import org.bukkit.event.entity.ProjectileHitEvent
 import org.bukkit.event.hanging.HangingBreakByEntityEvent
 import org.bukkit.event.hanging.HangingPlaceEvent
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent
@@ -152,6 +153,17 @@ internal class ProtectionListener(private val cacheMap: IslandCacheMap) : Listen
         if (event.entity.world !is IslandsWorld) return
         val attacker = resolveAttacker(event.damager) ?: return
         if (event.entity is Player || !canModify(attacker, event.entity.location)) {
+            event.isCancelled = true
+        }
+    }
+
+    // Arrows, wind charges and the like shot by visitors must not ignite TNT, break pots, press buttons or open doors
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    fun onProjectileHit(event: ProjectileHitEvent) {
+        val hitBlock = event.hitBlock ?: return
+        if (hitBlock.world !is IslandsWorld) return
+        val shooter = event.entity.shooter as? Player ?: return
+        if (!canModify(shooter, hitBlock.location)) {
             event.isCancelled = true
         }
     }

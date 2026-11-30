@@ -11,6 +11,8 @@ object IslandTranslations {
     const val DIALOG_VANILIFE_SKY_COLOR_THUNDER_LEVEL: String = "dialog.vanilife.sky_color.thunder_level"
     const val DIALOG_VANILIFE_SPAWN_LOCATION: String = "dialog.vanilife.spawn_location"
     const val DIALOG_VANILIFE_SPAWN_LOCATION_DESCRIPTION: String = "dialog.vanilife.spawn_location.description"
+    const val DIALOG_VANILIFE_SPAWN_LOCATION_CHANGED: String = "dialog.vanilife.spawn_location.changed"
+    const val DIALOG_VANILIFE_SPAWN_LOCATION_INVALID: String = "dialog.vanilife.spawn_location.invalid"
     const val DIALOG_VANILIFE_TRAVEL: String = "dialog.vanilife.travel"
     const val DIALOG_VANILIFE_TRAVEL_DESCRIPTION: String = "dialog.vanilife.travel.description"
     const val DIALOG_VANILIFE_TRAVEL_EMPTY: String = "dialog.vanilife.travel.empty"
@@ -52,6 +54,8 @@ object IslandTranslations {
         DIALOG_VANILIFE_SKY_COLOR_THUNDER_LEVEL to Translation.literal("Thunder Level"),
         DIALOG_VANILIFE_SPAWN_LOCATION to Translation.literal("Change island's spawn point"),
         DIALOG_VANILIFE_SPAWN_LOCATION_DESCRIPTION to Translation.literal("Do you want to change your island spawn point to your current location?"),
+        DIALOG_VANILIFE_SPAWN_LOCATION_CHANGED to Translation.literal("Your island spawn point has been changed."),
+        DIALOG_VANILIFE_SPAWN_LOCATION_INVALID to Translation.literal("Stand on solid ground on your own island to set the spawn point there."),
         DIALOG_VANILIFE_TRAVEL to Translation.literal("Travel to Another Island"),
         DIALOG_VANILIFE_TRAVEL_DESCRIPTION to Translation.literal("Select an island to visit."),
         DIALOG_VANILIFE_TRAVEL_EMPTY to Translation.literal("No other islands are available to visit."),
@@ -90,6 +94,8 @@ object IslandTranslations {
         DIALOG_VANILIFE_SKY_COLOR_THUNDER_LEVEL to Translation.literal("雷レベル"),
         DIALOG_VANILIFE_SPAWN_LOCATION to Translation.literal("島のスポーン地点を変更"),
         DIALOG_VANILIFE_SPAWN_LOCATION_DESCRIPTION to Translation.literal("島のスポーン地点を現在の位置に変更しますか？"),
+        DIALOG_VANILIFE_SPAWN_LOCATION_CHANGED to Translation.literal("島のスポーン地点を変更しました。"),
+        DIALOG_VANILIFE_SPAWN_LOCATION_INVALID to Translation.literal("スポーン地点は、自分の島の足場がある場所でしか設定できません。"),
         DIALOG_VANILIFE_TRAVEL to Translation.literal("他の島へ旅行する"),
         DIALOG_VANILIFE_TRAVEL_DESCRIPTION to Translation.literal("訪問する島を選択してください。"),
         DIALOG_VANILIFE_TRAVEL_EMPTY to Translation.literal("現在訪問できる他の島がありません。"),
