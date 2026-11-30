@@ -13,6 +13,8 @@ import net.azisaba.vanilife.npc.wrapper.NpcWrapper
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.event.ClickCallback
 import net.kyori.adventure.text.minimessage.MiniMessage
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver
+import net.kyori.adventure.text.minimessage.tag.standard.StandardTags
 import org.bukkit.plugin.Plugin
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -20,9 +22,25 @@ import org.koin.core.component.inject
 object NpcMenuDialog : KoinComponent {
     private val plugin: Plugin by inject()
 
+    /**
+     * Players type NPC names, so only styling tags are allowed. Click, hover, font, translatable, selector,
+     * newline and similar tags stay literal text.
+     */
+    private val NAME_FORMAT: MiniMessage = MiniMessage.builder()
+        .tags(
+            TagResolver.resolver(
+                StandardTags.color(),
+                StandardTags.decorations(),
+                StandardTags.gradient(),
+                StandardTags.rainbow(),
+                StandardTags.reset(),
+            )
+        )
+        .build()
+
     fun create(npcWrapper: NpcWrapper): Dialog = Dialog.create { builder ->
         val currentName = npcWrapper.customName()
-            ?.let { MiniMessage.miniMessage().serialize(it) }
+            ?.let { NAME_FORMAT.serialize(it) }
             .orEmpty()
 
         builder.empty()
@@ -91,7 +109,7 @@ object NpcMenuDialog : KoinComponent {
             npcWrapper.customName(null)
             npcWrapper.delegate.isCustomNameVisible = false
         } else {
-            npcWrapper.customName(MiniMessage.miniMessage().deserialize(trimmed))
+            npcWrapper.customName(NAME_FORMAT.deserialize(trimmed))
             npcWrapper.delegate.isCustomNameVisible = true
         }
     }
