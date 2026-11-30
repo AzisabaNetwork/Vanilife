@@ -62,6 +62,15 @@ fun interface Miner {
 
         internal fun breakBlockWithCheck(block: Block, context: Context) {
             if (!isMinable(block) || context.isToolBroken) return
+
+            val event = MinerBlockBreakEvent(block, context.player)
+            if (!event.callEvent()) return
+            if (!event.isDropItems) {
+                block.type = Material.AIR
+                context.pickaxe?.damage(1, context.player)
+                return
+            }
+
             if (context.pickaxe != null) {
                 block.breakNaturally(context.pickaxe, true, true)
                 context.pickaxe.damage(1, context.player)
