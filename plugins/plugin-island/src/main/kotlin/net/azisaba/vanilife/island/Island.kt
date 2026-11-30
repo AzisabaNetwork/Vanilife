@@ -1,7 +1,7 @@
 package net.azisaba.vanilife.island
 
-import io.papermc.paper.registry.TypedKey
 import io.papermc.paper.registry.RegistryKey
+import io.papermc.paper.registry.TypedKey
 import net.azisaba.serialization.IntProvider
 import net.azisaba.vanilife.ConfigurationHolder
 import net.azisaba.vanilife.island.dragon.DragonAccessor

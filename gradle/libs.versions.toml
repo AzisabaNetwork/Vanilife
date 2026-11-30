@@ -3,6 +3,10 @@ kotlin = "2.3.0"
 kotlinx-coroutines = "1.10.2"
 kotlinx-serialization = "1.10.0"
 
+junit = "6.0.3"
+ktlint = "1.8.0"
+jlleitschuh-ktlint = "14.2.0"
+
 bettercommand = "1.4.3"
 betterhud = "1.14.1"
 bettermodel = "3.5.1"
@@ -24,6 +28,7 @@ shadow = "9.3.1"
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "jlleitschuh-ktlint" }
 paperweight-patcher = { id = "io.papermc.paperweight.patcher", version.ref = "paperweight" }
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
 
@@ -64,3 +69,8 @@ postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" 
 
 # Utility
 kaml = { module = "com.charleskorn.kaml:kaml", version.ref = "kaml" }
+
+# Testing
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }

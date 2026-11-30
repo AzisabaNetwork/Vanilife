@@ -2,8 +2,8 @@ package net.azisaba.vanilife.island
 
 import com.github.retrooper.packetevents.PacketEvents
 import io.github.retrooper.packetevents.factory.spigot.SpigotPacketEventsBuilder
-import net.azisaba.vanilife.ReloadableConfiguration
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents
+import net.azisaba.vanilife.ReloadableConfiguration
 import net.azisaba.vanilife.island.cache.IslandCacheMap
 import net.azisaba.vanilife.island.dragon.DragonCommand
 import net.azisaba.vanilife.island.dragon.DragonService

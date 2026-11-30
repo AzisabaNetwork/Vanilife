@@ -55,21 +55,21 @@ object GeneralTranslations {
             .map { item ->
                 item.translationKey() + ".season" to if (Season.Sub.now() in item.peakSeason()) {
                     Translation.lightPurple() +
-                            Translation.obfuscated() +
-                            Translation.literal(">>") +
-                            Translation.resetStyle() +
-                            Translation.lightPurple() +
-                            Translation.bold() +
-                            Translation.literal("IN SEASON") +
-                            Translation.obfuscated() +
-                            Translation.literal("<<")
+                        Translation.obfuscated() +
+                        Translation.literal(">>") +
+                        Translation.resetStyle() +
+                        Translation.lightPurple() +
+                        Translation.bold() +
+                        Translation.literal("IN SEASON") +
+                        Translation.obfuscated() +
+                        Translation.literal("<<")
                 } else {
                     Translation.darkGray() +
-                            Translation.literal("In season in") +
-                            Translation.gray() +
-                            Translation.literal("${computeMonthsUntilPeakSeason(item)}") +
-                            Translation.darkGray() +
-                            Translation.literal("month(s).")
+                        Translation.literal("In season in") +
+                        Translation.gray() +
+                        Translation.literal("${computeMonthsUntilPeakSeason(item)}") +
+                        Translation.darkGray() +
+                        Translation.literal("month(s).")
                 }
             }
             .toTypedArray()
@@ -115,19 +115,19 @@ object GeneralTranslations {
             .map { item ->
                 item.translationKey() + ".season" to if (Season.Sub.now() in item.peakSeason()) {
                     Translation.lightPurple() +
-                            Translation.obfuscated() +
-                            Translation.literal(">>") +
-                            Translation.resetStyle() +
-                            Translation.lightPurple() +
-                            Translation.bold() +
-                            Translation.literal("今が旬です") +
-                            Translation.obfuscated() +
-                            Translation.literal("<<")
+                        Translation.obfuscated() +
+                        Translation.literal(">>") +
+                        Translation.resetStyle() +
+                        Translation.lightPurple() +
+                        Translation.bold() +
+                        Translation.literal("今が旬です") +
+                        Translation.obfuscated() +
+                        Translation.literal("<<")
                 } else {
                     Translation.gray() +
-                            Translation.literal("${computeMonthsUntilPeakSeason(item)}") +
-                            Translation.darkGray() +
-                            Translation.literal("ヶ月後に旬を迎えます。")
+                        Translation.literal("${computeMonthsUntilPeakSeason(item)}") +
+                        Translation.darkGray() +
+                        Translation.literal("ヶ月後に旬を迎えます。")
                 }
             }
             .toTypedArray()

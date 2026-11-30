@@ -21,7 +21,7 @@ enum class NpcType(val key: Key, val icon: Char, val modelName: String) : Keyed 
         modelName = "npc_creeper",
     ),
     ENDER(
-      key = Key.key(Vanilife.NAMESPACE, "ender"),
+        key = Key.key(Vanilife.NAMESPACE, "ender"),
         icon = NpcFonts.NpcIcons.ENDER,
         modelName = "npc_ender",
     ),
