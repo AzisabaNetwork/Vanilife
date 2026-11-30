@@ -28,7 +28,7 @@ internal data class VeinMiner(private val maxBlocks: Int) : Miner {
         adjacentLocationsOf(sourceLocation).forEach(queue::addLast)
 
         var brokenBlocks = 0
-        while (queue.isNotEmpty() && brokenBlocks < maxBlocks) {
+        while (queue.isNotEmpty() && brokenBlocks < maxBlocks && !context.isToolBroken) {
             val current = queue.removeFirst()
             val currentKey = blockKeyOf(current)
             if (!visited.add(currentKey)) continue
