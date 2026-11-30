@@ -11,6 +11,7 @@ object IslandTranslations {
     const val DIALOG_VANILIFE_SKY_COLOR_THUNDER_LEVEL: String = "dialog.vanilife.sky_color.thunder_level"
     const val DIALOG_VANILIFE_SPAWN_LOCATION: String = "dialog.vanilife.spawn_location"
     const val DIALOG_VANILIFE_SPAWN_LOCATION_DESCRIPTION: String = "dialog.vanilife.spawn_location.description"
+    const val DIALOG_VANILIFE_SPAWN_LOCATION_OUTSIDE_ISLAND: String = "dialog.vanilife.spawn_location.outside_island"
     const val DIALOG_VANILIFE_TRAVEL: String = "dialog.vanilife.travel"
     const val DIALOG_VANILIFE_TRAVEL_DESCRIPTION: String = "dialog.vanilife.travel.description"
     const val DIALOG_VANILIFE_TRAVEL_EMPTY: String = "dialog.vanilife.travel.empty"
@@ -48,6 +49,7 @@ object IslandTranslations {
         DIALOG_VANILIFE_DISPLAY_NAME to Translation.literal("Change island's name"),
         DIALOG_VANILIFE_DISPLAY_NAME_NEW_NAME to Translation.literal("New Name"),
         DIALOG_VANILIFE_SKY_COLOR to Translation.literal("Change island's sky color"),
+        DIALOG_VANILIFE_SPAWN_LOCATION_OUTSIDE_ISLAND to Translation.literal("You can only set the spawn point while standing on your own island."),
         DIALOG_VANILIFE_SKY_COLOR_RAIN_LEVEL to Translation.literal("Rain Level"),
         DIALOG_VANILIFE_SKY_COLOR_THUNDER_LEVEL to Translation.literal("Thunder Level"),
         DIALOG_VANILIFE_SPAWN_LOCATION to Translation.literal("Change island's spawn point"),
@@ -90,6 +92,7 @@ object IslandTranslations {
         DIALOG_VANILIFE_SKY_COLOR_THUNDER_LEVEL to Translation.literal("雷レベル"),
         DIALOG_VANILIFE_SPAWN_LOCATION to Translation.literal("島のスポーン地点を変更"),
         DIALOG_VANILIFE_SPAWN_LOCATION_DESCRIPTION to Translation.literal("島のスポーン地点を現在の位置に変更しますか？"),
+        DIALOG_VANILIFE_SPAWN_LOCATION_OUTSIDE_ISLAND to Translation.literal("スポーン地点は自分の島の上でのみ設定できます。"),
         DIALOG_VANILIFE_TRAVEL to Translation.literal("他の島へ旅行する"),
         DIALOG_VANILIFE_TRAVEL_DESCRIPTION to Translation.literal("訪問する島を選択してください。"),
         DIALOG_VANILIFE_TRAVEL_EMPTY to Translation.literal("現在訪問できる他の島がありません。"),

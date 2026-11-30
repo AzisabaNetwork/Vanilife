@@ -1,5 +1,6 @@
 package net.azisaba.vanilife.island.dialog
 
+import com.github.shynixn.mccoroutine.folia.entityDispatcher
 import com.github.shynixn.mccoroutine.folia.launch
 import io.papermc.paper.dialog.Dialog
 import io.papermc.paper.registry.data.dialog.ActionButton
@@ -10,8 +11,11 @@ import io.papermc.paper.registry.data.dialog.type.DialogType
 import net.azisaba.vanilife.island.Island
 import net.azisaba.vanilife.island.IslandFonts
 import net.azisaba.vanilife.island.IslandTranslations
+import net.azisaba.vanilife.world.IslandPosition
+import net.azisaba.vanilife.world.IslandsWorld
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.event.ClickCallback
+import net.kyori.adventure.text.format.NamedTextColor
 import net.kyori.adventure.text.format.ShadowColor
 import org.bukkit.entity.Player
 import org.bukkit.plugin.Plugin
@@ -55,8 +59,18 @@ object SpawnLocationDialog : KoinComponent {
             DialogAction.customClick(
                 { _, audience ->
                     val player = audience as? Player ?: return@customClick
-                    plugin.launch {
-                        island.spawnPoint(player.location)
+                    plugin.launch(plugin.entityDispatcher(player)) {
+                        val location = player.location
+                        if (location.world !is IslandsWorld || IslandPosition.fromPosition(location) != island.position) {
+                            player.sendMessage(
+                                Component.translatable(
+                                    IslandTranslations.DIALOG_VANILIFE_SPAWN_LOCATION_OUTSIDE_ISLAND,
+                                    NamedTextColor.RED,
+                                )
+                            )
+                            return@launch
+                        }
+                        island.spawnPoint(location)
                     }
                     player.closeDialog()
                 },
