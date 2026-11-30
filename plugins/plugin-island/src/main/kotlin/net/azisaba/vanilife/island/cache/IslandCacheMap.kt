@@ -90,6 +90,35 @@ internal class IslandCacheMap(
 
     override fun iterator(): Iterator<Island> = instanceRegistry.iterator()
 
+    /**
+     * Unloads islands that nobody has used for [idleMillis] and for which [isInUse] is false.
+     *
+     * The server is not restarted, so without this every island ever loaded (by its owner joining, a visit or the
+     * travel list) would stay in memory and keep being ticked. Island data is written to the database as it
+     * changes, so an unloaded island is simply loaded again by the next [lookup]; only transient state such as
+     * drifting wracks and score decay is dropped.
+     *
+     * @return the number of unloaded islands
+     */
+    suspend fun evictIdle(idleMillis: Long, isInUse: (Island) -> Boolean): Int {
+        var evicted = 0
+        for (island in instanceRegistry.iterator().asSequence().toList()) {
+            val position = island.position
+            if (instanceRegistry.idleMillis(position) < idleMillis || isInUse(island)) continue
+
+            val removed = lockRegistry.withIslandInitLock(position) {
+                // Re-checked under the lock: a lookup may have touched the island in the meantime
+                instanceRegistry.idleMillis(position) >= idleMillis && !isInUse(island) &&
+                    instanceRegistry.remove(position, island)
+            }
+            if (removed) {
+                island.disposeWracks()
+                evicted++
+            }
+        }
+        return evicted
+    }
+
     private suspend fun initIsland(position: IslandPosition): Island = Island(
         position = position,
         wrackSpawnLimit = wrackConfig.map(WrackConfiguration::spawnLimit),
