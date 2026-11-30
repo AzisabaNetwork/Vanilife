@@ -109,7 +109,7 @@
   - `ver/26.3` follows PaperMC/Folia `ver/26.3.x` by merge (never rebase), so GitHub can tell it is up to date.
   - `.github/workflows/sync-upstream.yml` merges upstream daily: Folia's patches are taken as-is and the Vanilife patches stay after the upstream patch they followed (`.github/scripts/sync_upstream_patches.py`, which also renumbers them). If patches apply and the build passes, it pushes to `ver/26.3` and starts the Release workflow.
   - Do not edit Folia's own patches; the sync stops when one differs from upstream. Put Vanilife changes in Vanilife patches.
-  - When the sync fails after merging (patches no longer apply or the build breaks), the merge is left on `chore/sync-upstream-folia-failed` with a pull request: fix the Vanilife patches there and merge it with a merge commit (not squash).
+  - When the sync fails, it opens the issue "Folia upstream sync failed" (closed again by the next successful sync). If it failed after merging (patches no longer apply or the build breaks), the merge is also left on `chore/sync-upstream-folia-failed` with a pull request: fix the Vanilife patches there and merge it with a merge commit (not squash).
 
 - Files and locations that matter (quick map)
   - Root build: `build.gradle.kts`
