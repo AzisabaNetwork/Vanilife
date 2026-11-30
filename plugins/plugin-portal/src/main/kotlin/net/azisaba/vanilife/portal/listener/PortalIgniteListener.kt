@@ -12,7 +12,8 @@ import org.bukkit.event.world.PortalCreateEvent
 import org.bukkit.plugin.Plugin
 
 internal class PortalIgniteListener(private val finder: PortalFinder, private val plugin: Plugin) : Listener {
-    @EventHandler
+    // ignoreCancelled: island protection cancels ignitions on islands the player may not build on
+    @EventHandler(ignoreCancelled = true)
     fun onBlockIgnite(event: BlockIgniteEvent) {
         if (event.block.world != Vanilife.getIslandsWorld()) return
 

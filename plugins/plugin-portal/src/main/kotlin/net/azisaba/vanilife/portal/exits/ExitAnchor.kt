@@ -5,6 +5,7 @@ import io.papermc.paper.math.Position
 import net.azisaba.vanilife.Vanilife
 import net.kyori.adventure.key.Key
 import net.kyori.adventure.key.Keyed
+import org.bukkit.Location
 import org.bukkit.World
 import org.bukkit.block.Block
 import org.bukkit.block.BlockFace
@@ -13,18 +14,21 @@ import org.bukkit.block.data.type.RespawnAnchor
 import org.bukkit.entity.Player
 
 data class ExitAnchor(val type: Type, val position: BlockPosition) {
-    fun teleportOrClear(world: World, player: Player): Boolean {
+    /**
+     * Returns where [player] arrives at this anchor (using up a respawn anchor charge), or clears the anchor and
+     * returns null if it can no longer be used. Must run on the region that owns the anchor block.
+     */
+    fun destinationOrClear(world: World, player: Player): Location? {
         val anchorBlock = world.getBlockAt(position.blockX(), position.blockY(), position.blockZ())
             .takeIf { ExitSafetyRule.test(it.getRelative(BlockFace.UP)) }
             ?.takeIf(type::use)
 
         if (anchorBlock == null) {
             world.clearExitAnchor(player)
-            return false
+            return null
         }
 
-        player.teleportAsync(anchorBlock.getRelative(BlockFace.UP).location)
-        return true
+        return anchorBlock.getRelative(BlockFace.UP).location
     }
 
     enum class Type(val key: Key) : Keyed {
