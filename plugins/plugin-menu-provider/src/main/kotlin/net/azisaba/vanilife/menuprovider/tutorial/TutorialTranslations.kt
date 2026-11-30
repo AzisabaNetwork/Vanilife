@@ -290,7 +290,8 @@ object TutorialTranslations {
                 Translation.literal("You may meet NPCs around the world: cavemen, creepers, enders and cats."),
                 Translation.literal(
                     "Right-click an NPC to trade with it. Cats and creepers also ask for in-season fish and produce, " +
-                        "and their requests change with the season."
+                        "and their requests change with the season. Spend your emeralds on travel tickets and sea treasures " +
+                        "from cats, rare finds from cavemen, and music discs and seasonal curios from enders."
                 ),
                 Translation.literal("Sneak and right-click an NPC you own to change its name and mode (follow / free / sit)."),
             )
@@ -521,7 +522,8 @@ object TutorialTranslations {
                 "NPC",
                 Translation.literal("ワールドでは、原始人・クリーパー・エンダー・ねこのNPCに出会えることがあります。"),
                 Translation.literal(
-                    "NPCを右クリックすると取引ができます。ねこやクリーパーは旬の魚や野菜・果物の納品も頼んできます。依頼は季節ごとに変わります。"
+                    "NPCを右クリックすると取引ができます。ねこやクリーパーは旬の魚や野菜・果物の納品も頼んできます。依頼は季節ごとに変わります。" +
+                        "貯まったエメラルドは、ねこの旅行券や海の宝物、原始人の珍しい発掘品、エンダーのレコードや季節の品に使えます。"
                 ),
                 Translation.literal("自分のNPCはスニークしながら右クリックすると、名前やモード（追従・自由行動・待機）を設定できます。"),
             )
