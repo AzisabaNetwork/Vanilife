@@ -2,6 +2,7 @@ package net.azisaba.vanilife.cooking
 
 import net.azisaba.vanilife.cooking.listener.IngredientHarvestListener
 import net.azisaba.vanilife.cooking.listener.MealBuffListener
+import net.azisaba.vanilife.cooking.listener.PlacedBlockListener
 import net.azisaba.vanilife.cooking.listener.SeasonalDishListener
 import org.bukkit.plugin.Plugin
 import org.bukkit.plugin.java.JavaPlugin
@@ -23,6 +24,7 @@ class Main : JavaPlugin() {
         server.pluginManager.registerEvents(IngredientHarvestListener(), this)
         server.pluginManager.registerEvents(MealBuffListener(), this)
         server.pluginManager.registerEvents(SeasonalDishListener(), this)
+        server.pluginManager.registerEvents(PlacedBlockListener(), this)
     }
 
     override fun onDisable() {

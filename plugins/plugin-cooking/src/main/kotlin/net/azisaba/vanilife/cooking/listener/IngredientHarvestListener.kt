@@ -5,11 +5,13 @@ import io.papermc.paper.registry.RegistryKey
 import io.papermc.paper.registry.TypedKey
 import net.azisaba.vanilife.Season
 import net.azisaba.vanilife.cooking.CookingItems
+import net.azisaba.vanilife.cooking.PlacedBlockMarker
 import net.azisaba.vanilife.event.BlockDropLootEvent
 import net.azisaba.vanilife.item.ServerItem
 import org.bukkit.Material
 import org.bukkit.Tag
 import org.bukkit.block.data.Ageable
+import org.bukkit.block.data.type.Leaves
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.inventory.ItemStack
@@ -20,6 +22,14 @@ internal class IngredientHarvestListener : Listener {
     fun onBlockDropLoot(event: BlockDropLootEvent) {
         val state = event.blockState
         val type = state.type
+
+        // Blocks placed by players can be broken again and again, so they never give bonus ingredients
+        if (type in PlacedBlockMarker.TRACKED && PlacedBlockMarker.isMarked(event.block)) {
+            PlacedBlockMarker.clear(event.block)
+            return
+        }
+        if ((state.blockData as? Leaves)?.isPersistent == true) return
+
         val bonusItem = when {
             type == Material.BAMBOO -> rollItem(listOf(CookingItems.BAMBOO_SHOOT), 0.12)
             type == Material.SHORT_GRASS || type == Material.TALL_GRASS ->
