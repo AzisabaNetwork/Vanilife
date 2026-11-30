@@ -31,6 +31,8 @@ internal class AutoReplantListener(
         if (itemStack.containsEnchantment(enchantment)) {
             plugin.launch(plugin.regionDispatcher(event.block.location)) {
                 delay(50L.milliseconds)
+                // Something may have been placed there in the meantime; never overwrite it
+                if (!event.block.type.isAir) return@launch
                 val blockData = crop.unwrapBlock().createBlockData()
                 event.block.blockData = blockData
                 itemStack.damage(1, event.player)
