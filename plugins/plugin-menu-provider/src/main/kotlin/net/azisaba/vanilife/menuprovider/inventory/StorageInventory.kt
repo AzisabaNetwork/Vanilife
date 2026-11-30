@@ -1,6 +1,7 @@
 package net.azisaba.vanilife.menuprovider.inventory
 
 import com.github.shynixn.mccoroutine.folia.launch
+import kotlinx.coroutines.CoroutineStart
 import net.azisaba.vanilife.island.storage.StorageAccessor
 import net.azisaba.vanilife.menuprovider.MenuProviderFonts
 import net.azisaba.vanilife.menuprovider.MenuProviderTranslations
@@ -19,13 +20,18 @@ internal class StorageInventory(
     override fun getInventory(): Inventory = inventory
 
     init {
-        plugin.launch {
-            storage.applyToInventory(inventory)
-        }
+        // Filled before the inventory is opened, so nothing the player puts in can be overwritten afterwards
+        storage.applyToInventory(inventory)
     }
 
+    /**
+     * Saves the contents when the inventory is closed.
+     *
+     * Started undispatched so the stored copy is updated on the closing thread right away: reopening the storage
+     * before the save is dispatched would otherwise show the old contents and duplicate the items taken out.
+     */
     fun update() {
-        plugin.launch {
+        plugin.launch(start = CoroutineStart.UNDISPATCHED) {
             storage.updateFromInventory(inventory)
         }
     }

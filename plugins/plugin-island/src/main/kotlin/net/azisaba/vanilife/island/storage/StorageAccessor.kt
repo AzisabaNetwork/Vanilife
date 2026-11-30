@@ -1,5 +1,7 @@
 package net.azisaba.vanilife.island.storage
 
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import net.azisaba.vanilife.world.IslandPosition
 import org.bukkit.inventory.Inventory
 import org.bukkit.inventory.ItemStack
@@ -23,6 +25,12 @@ interface StorageAccessor {
 
     fun applyToInventory(inventory: Inventory)
 
+    /**
+     * Saves the contents of [inventory].
+     *
+     * The in-memory copy is updated before the first suspension point, so a caller that starts this coroutine
+     * undispatched sees the new contents right away (e.g. when the storage is reopened before the save finishes).
+     */
     suspend fun updateFromInventory(inventory: Inventory)
 
     @ApiStatus.Internal
@@ -39,24 +47,29 @@ private class StorageAccessorImpl(position: IslandPosition, private val database
 
     private var cacheMap: MutableMap<Int, ItemStack>? = null
 
+    // Writes for the same slot must reach the database in the order they were made
+    private val writeMutex: Mutex = Mutex()
+
     override fun getItem(index: Int): ItemStack? {
         require(index in 0..53) { "Invalid slot: $index" }
-        return checkLoaded()[index]?.clone()
+        return synchronized(this) { checkLoaded()[index]?.clone() }
     }
 
     override suspend fun setItem(index: @Range(from = 0, to = 53) Int, itemStack: ItemStack) {
         require(index in 0..53) { "Invalid slot: $index" }
 
         val cloned = itemStack.clone()
-        checkLoaded()[index] = cloned
-        suspendTransaction(database) {
-            IslandStorageTable.deleteWhere {
-                (IslandStorageTable.position eq positionId) and (IslandStorageTable.index eq index)
-            }
-            IslandStorageTable.insert {
-                it[IslandStorageTable.position] = positionId
-                it[IslandStorageTable.index] = index
-                it[IslandStorageTable.itemStack] = cloned
+        synchronized(this) { checkLoaded()[index] = cloned }
+        writeMutex.withLock {
+            suspendTransaction(database) {
+                IslandStorageTable.deleteWhere {
+                    (IslandStorageTable.position eq positionId) and (IslandStorageTable.index eq index)
+                }
+                IslandStorageTable.insert {
+                    it[IslandStorageTable.position] = positionId
+                    it[IslandStorageTable.index] = index
+                    it[IslandStorageTable.itemStack] = cloned
+                }
             }
         }
     }
@@ -64,59 +77,63 @@ private class StorageAccessorImpl(position: IslandPosition, private val database
     override suspend fun clearItem(index: @Range(from = 0, to = 53) Int) {
         require(index in 0..53) { "Invalid slot: $index" }
 
-        checkLoaded().remove(index)
-        suspendTransaction(database) {
-            IslandStorageTable.deleteWhere {
-                (IslandStorageTable.position eq positionId) and (IslandStorageTable.index eq index)
+        synchronized(this) { checkLoaded().remove(index) }
+        writeMutex.withLock {
+            suspendTransaction(database) {
+                IslandStorageTable.deleteWhere {
+                    (IslandStorageTable.position eq positionId) and (IslandStorageTable.index eq index)
+                }
             }
         }
     }
 
     override fun applyToInventory(inventory: Inventory) {
-        val loaded = checkLoaded()
+        val snapshot = synchronized(this) { checkLoaded().mapValues { it.value.clone() } }
         for (index in 0 until inventory.size) {
-            val itemStack = loaded[index]
-            inventory.setItem(index, itemStack?.clone())
+            inventory.setItem(index, snapshot[index])
         }
     }
 
     override suspend fun updateFromInventory(inventory: Inventory) {
-        val loaded = checkLoaded()
-
         val toInsert = mutableListOf<Pair<Int, ItemStack>>()
         val toDelete = mutableListOf<Int>()
 
-        for (index in 0 until inventory.size) {
-            val newItemStack = inventory.getItem(index)?.clone()
-            val oldItemStack = loaded[index]
+        synchronized(this) {
+            val loaded = checkLoaded()
+            for (index in 0 until inventory.size) {
+                val newItemStack = inventory.getItem(index)?.clone()
+                val oldItemStack = loaded[index]
 
-            when {
-                newItemStack == null && oldItemStack != null -> {
-                    toDelete += index
-                    loaded.remove(index)
-                }
+                when {
+                    newItemStack == null && oldItemStack != null -> {
+                        toDelete += index
+                        loaded.remove(index)
+                    }
 
-                newItemStack != null && oldItemStack == null -> {
-                    toInsert += index to newItemStack
-                    loaded[index] = newItemStack
-                }
+                    newItemStack != null && oldItemStack == null -> {
+                        toInsert += index to newItemStack
+                        loaded[index] = newItemStack
+                    }
 
-                newItemStack != null && oldItemStack != newItemStack -> {
-                    toDelete += index
-                    toInsert += index to newItemStack
-                    loaded[index] = newItemStack
+                    newItemStack != null && oldItemStack != newItemStack -> {
+                        toDelete += index
+                        toInsert += index to newItemStack
+                        loaded[index] = newItemStack
+                    }
                 }
             }
         }
 
-        suspendTransaction(database) {
-            if (toDelete.isNotEmpty()) {
-                IslandStorageTable.deleteWhere {
-                    (IslandStorageTable.position eq positionId) and (IslandStorageTable.index inList toDelete)
-                }
-            }
+        if (toDelete.isEmpty() && toInsert.isEmpty()) return
 
-            if (toInsert.isNotEmpty()) {
+        writeMutex.withLock {
+            suspendTransaction(database) {
+                if (toDelete.isNotEmpty()) {
+                    IslandStorageTable.deleteWhere {
+                        (IslandStorageTable.position eq positionId) and (IslandStorageTable.index inList toDelete)
+                    }
+                }
+
                 toInsert.forEach { (index, itemStack) ->
                     IslandStorageTable.insert {
                         it[IslandStorageTable.position] = positionId
