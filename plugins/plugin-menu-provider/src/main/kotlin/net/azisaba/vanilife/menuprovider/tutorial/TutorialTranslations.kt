@@ -273,7 +273,8 @@ object TutorialTranslations {
                 Translation.literal("Cast your rod and a fish shadow approaches. Once it bites, click repeatedly to reel it in."),
                 Translation.literal("Cook your fish and vegetables in furnaces, smokers and campfires. Check recipes in the recipe book."),
                 Translation.literal("Ingredients have a peak season. Check the season shown in the item description. " +
-                    "Fish you catch are recorded in the Fish Book in the menu."),
+                    "Fish you catch are recorded in the Fish Book in the menu, and every seasonal food you get " +
+                    "fills this season's page of the Seasonal Book."),
             )
         )
         addAll(
@@ -296,7 +297,7 @@ object TutorialTranslations {
                     Translation.literal(" (Quick Actions) or open the pause menu to open the Vanilife Menu."),
                 Translation.literal(
                     "From the menu you can return to your island, travel, see what is in season, use the trash and storage, " +
-                        "view the enchantment encyclopedia and the fish book, change settings and join our Discord."
+                        "view the seasonal book, the enchantment encyclopedia and the fish book, change settings and join our Discord."
                 ),
                 Translation.literal("This guidebook is also available from the pause menu, the tutorial screen and /guide."),
             )
@@ -498,7 +499,7 @@ object TutorialTranslations {
                 Translation.literal("釣り竿を投げると魚の影が近づいてきます。魚がかかったら、クリックを連打して引き寄せましょう。"),
                 Translation.literal("釣った魚や収穫した野菜は、かまど・燻製器・たき火で料理できます。レシピはレシピ本で確認しましょう。"),
                 Translation.literal("食材には旬があります。アイテムの説明に表示される旬の時期をチェックしてみましょう。" +
-                    "釣った魚はメニューの「釣り図鑑」に記録されます。"),
+                    "釣った魚はメニューの「釣り図鑑」に、手に入れた旬の食材は「旬の食材図鑑」のこの季節のページに記録されます。"),
             )
         )
         addAll(
@@ -518,7 +519,7 @@ object TutorialTranslations {
                 "メニューの使い方",
                 Translation.placeholder() +
                     Translation.literal(" キー（クイックアクション）か、Escキーのポーズ画面から「ばにらいふメニュー」を開けます。"),
-                Translation.literal("メニューからは、島に戻る・旅行・いまが旬・ごみ箱・収納・エンチャント図鑑・釣り図鑑・ゲーム設定・Discordが使えます。"),
+                Translation.literal("メニューからは、島に戻る・旅行・いまが旬・旬の食材図鑑・ごみ箱・収納・エンチャント図鑑・釣り図鑑・ゲーム設定・Discordが使えます。"),
                 Translation.literal("このガイドブックは、ポーズ画面・チュートリアル画面・/guide コマンドからも開けます。"),
             )
         )

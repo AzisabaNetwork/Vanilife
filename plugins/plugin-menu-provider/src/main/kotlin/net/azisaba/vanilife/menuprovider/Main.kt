@@ -28,7 +28,7 @@ internal class Main : JavaPlugin() {
             )
         }
 
-        setupEventListeners(tutorialManager)
+        setupEventListeners(tutorialManager, config)
 
         lifecycleManager.registerEventHandler(
             LifecycleEvents.COMMANDS.newHandler { event ->
