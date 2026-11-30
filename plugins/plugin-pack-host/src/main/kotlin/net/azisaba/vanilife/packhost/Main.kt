@@ -1,3 +1,6 @@
+// The resource pack DSL is used extensively throughout this file, so its package is imported as a whole.
+@file:Suppress("ktlint:standard:no-wildcard-imports")
+
 package net.azisaba.vanilife.packhost
 
 import net.azisaba.packed.Packed

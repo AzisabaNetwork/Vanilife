@@ -28,9 +28,9 @@ import net.kyori.adventure.text.format.TextDecoration
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import org.bukkit.plugin.Plugin
+import kotlin.time.Duration.Companion.milliseconds
 import com.github.retrooper.packetevents.protocol.item.ItemStack as PacketItemStack
 import com.github.retrooper.packetevents.protocol.item.type.ItemType as PacketItemType
-import kotlin.time.Duration.Companion.milliseconds
 
 internal class EnchantingRecipeBook(private val candidates: List<Candidate>) {
     fun candidate(index: Int): Candidate? = candidates.firstOrNull { it.index == index }
