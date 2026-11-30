@@ -1,0 +1,116 @@
+package net.azisaba.vanilife.island.taketori
+
+import io.papermc.paper.registry.keys.SoundEventKeys
+import net.azisaba.vanilife.ConfigurationHolder
+import net.azisaba.vanilife.island.IslandTranslations
+import net.azisaba.vanilife.life.PlayerCatchFishEvent
+import net.azisaba.vanilife.world.IslandsWorld
+import net.azisaba.vanilife.world.ResourceWorld
+import net.kyori.adventure.sound.Sound
+import net.kyori.adventure.text.Component
+import org.bukkit.Location
+import org.bukkit.Material
+import org.bukkit.Particle
+import org.bukkit.entity.EnderDragon
+import org.bukkit.entity.Player
+import org.bukkit.event.EventHandler
+import org.bukkit.event.EventPriority
+import org.bukkit.event.Listener
+import org.bukkit.event.block.BlockBreakEvent
+import org.bukkit.event.entity.EntityDeathEvent
+import org.bukkit.event.inventory.FurnaceExtractEvent
+import org.bukkit.inventory.ItemStack
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.ConcurrentMap
+import kotlin.math.pow
+import kotlin.random.Random
+
+/**
+ * Where the five impossible treasures come from, each from a different part of island life:
+ * bamboo (glowing bamboo), mining, cooking fires, the Ender Dragon and fishing.
+ */
+internal class FiveTreasuresListener(
+    private val treasures: FiveTreasures,
+    private val config: ConfigurationHolder<FiveTreasuresConfiguration>,
+) : Listener {
+    /** When each player last found a glowing bamboo (epoch millis). */
+    private val lastGlowingBamboo: ConcurrentMap<UUID, Long> = ConcurrentHashMap()
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    fun onBlockBreak(event: BlockBreakEvent) {
+        val block = event.block
+        val world = block.world
+        val location = block.location.toCenterLocation()
+
+        if (world is IslandsWorld && block.type == Material.BAMBOO) {
+            tryGlowingBamboo(event.player, location)
+        } else if (world is ResourceWorld && block.type in NATURAL_STONE && roll(config.value().stoneBeggingBowlChance)) {
+            treasures.award(event.player, FiveTreasure.STONE_BEGGING_BOWL, location)
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    fun onFurnaceExtract(event: FurnaceExtractEvent) {
+        if (event.itemAmount <= 0) return
+        // At least one robe among everything taken out at once
+        val chance = 1.0 - (1.0 - config.value().fireRatRobeChance).pow(event.itemAmount)
+        if (roll(chance)) {
+            treasures.award(event.player, FiveTreasure.FIRE_RAT_ROBE, event.block.location.toCenterLocation().add(0.0, 0.6, 0.0))
+        }
+    }
+
+    @EventHandler
+    fun onPlayerCatchFish(event: PlayerCatchFishEvent) {
+        if (roll(config.value().swallowCowryChance)) {
+            treasures.award(event.player, FiveTreasure.SWALLOW_COWRY, event.player.location)
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    fun onEntityDeath(event: EntityDeathEvent) {
+        val dragon = event.entity as? EnderDragon ?: return
+        if (dragon.world !is IslandsWorld) return
+        val killer = dragon.killer ?: return
+        treasures.award(killer, FiveTreasure.DRAGON_NECK_JEWEL, dragon.location)
+    }
+
+    private fun tryGlowingBamboo(player: Player, location: Location) {
+        val config = config.value()
+        if (!roll(config.glowingBambooChance)) return
+
+        val now = System.currentTimeMillis()
+        val last = lastGlowingBamboo[player.uniqueId]
+        if (last != null && now - last < config.glowingBambooCooldownSeconds * 1000) return
+        lastGlowingBamboo[player.uniqueId] = now
+
+        location.world.spawnParticle(Particle.END_ROD, location, 40, 0.3, 0.8, 0.3, 0.05)
+        location.world.playSound(
+            Sound.sound(SoundEventKeys.BLOCK_AMETHYST_BLOCK_RESONATE, Sound.Source.BLOCKS, 1.0f, 1.2f),
+            location.x,
+            location.y,
+            location.z,
+        )
+        location.world.dropItemNaturally(location, ItemStack.of(Material.GOLD_NUGGET, Random.nextInt(3, 9)))
+        location.world.dropItemNaturally(location, ItemStack.of(Material.EMERALD, Random.nextInt(1, 3)))
+        player.sendMessage(Component.translatable(IslandTranslations.ISLAND_GLOWING_BAMBOO, FiveTreasures.COLOR))
+        treasures.introduce(player)
+
+        if (roll(config.jeweledBranchChance)) {
+            treasures.award(player, FiveTreasure.JEWELED_BRANCH, location)
+        }
+    }
+
+    private fun roll(chance: Double): Boolean = Random.nextDouble() < chance
+
+    private companion object {
+        val NATURAL_STONE: Set<Material> = setOf(
+            Material.STONE,
+            Material.DEEPSLATE,
+            Material.ANDESITE,
+            Material.DIORITE,
+            Material.GRANITE,
+            Material.TUFF,
+        )
+    }
+}

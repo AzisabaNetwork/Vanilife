@@ -190,6 +190,11 @@ internal class Main : JavaPlugin() {
                 MiningItemModels.FROZEN_REDSTONE to MiningItemModels.frozenRedstone()
 
                 IslandItemModels.TRAVEL_TICKET to IslandItemModels.travelTicket()
+                IslandItemModels.STONE_BEGGING_BOWL to IslandItemModels.stoneBeggingBowl()
+                IslandItemModels.JEWELED_BRANCH to IslandItemModels.jeweledBranch()
+                IslandItemModels.FIRE_RAT_ROBE to IslandItemModels.fireRatRobe()
+                IslandItemModels.DRAGON_NECK_JEWEL to IslandItemModels.dragonNeckJewel()
+                IslandItemModels.SWALLOW_COWRY to IslandItemModels.swallowCowry()
             }
 
             lang {
@@ -314,6 +319,11 @@ internal class Main : JavaPlugin() {
                 MiningModels.FROZEN_REDSTONE to MiningModels.frozenRedstone()
 
                 IslandModels.TRAVEL_TICKET to IslandModels.travelTicket()
+                IslandModels.STONE_BEGGING_BOWL to IslandModels.stoneBeggingBowl()
+                IslandModels.JEWELED_BRANCH to IslandModels.jeweledBranch()
+                IslandModels.FIRE_RAT_ROBE to IslandModels.fireRatRobe()
+                IslandModels.DRAGON_NECK_JEWEL to IslandModels.dragonNeckJewel()
+                IslandModels.SWALLOW_COWRY to IslandModels.swallowCowry()
             }
 
             sounds {
