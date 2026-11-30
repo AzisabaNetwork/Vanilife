@@ -31,6 +31,7 @@ import org.bukkit.entity.Player
 import org.bukkit.plugin.Plugin
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import java.time.Duration
 
 internal object MenuDialog : KoinComponent {
     val TITLE: Component = Component.text()
@@ -93,6 +94,15 @@ internal object MenuDialog : KoinComponent {
         .append(Component.translatable(MenuProviderTranslations.DIALOG_VANILIFE_MENU_DISCORD))
         .build()
 
+    /**
+     * This dialog is registered once at bootstrap, so its callbacks must outlive the server uptime.
+     * With the default lifetime (12 hours) the buttons silently stop working on a long-running server.
+     */
+    private val callbackOptions: ClickCallback.Options = ClickCallback.Options.builder()
+        .uses(ClickCallback.UNLIMITED_USES)
+        .lifetime(Duration.ofDays(36500))
+        .build()
+
     private val plugin: Plugin by inject()
 
     private val tutorialManager: TutorialManager by inject()
@@ -125,9 +135,7 @@ internal object MenuDialog : KoinComponent {
                         .action(
                             DialogAction.customClick(
                                 { _, audience -> audience.closeDialog() },
-                                ClickCallback.Options.builder()
-                                    .uses(ClickCallback.UNLIMITED_USES)
-                                    .build()
+                                callbackOptions
                             )
                         )
                         .build()
@@ -151,9 +159,7 @@ internal object MenuDialog : KoinComponent {
         .action(
             DialogAction.customClick(
                 { _, audience -> (audience as? Player)?.let(tutorialManager::openStatus) },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
+                callbackOptions
             )
         )
         .build()
@@ -167,9 +173,7 @@ internal object MenuDialog : KoinComponent {
                         audience.showDialog(TravelDialog.create(player))
                     }
                 },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
+                callbackOptions
             )
         )
         .build()
@@ -184,9 +188,7 @@ internal object MenuDialog : KoinComponent {
                         audience.showDialog(EnchantmentsDialog.create(island))
                     }
                 },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
+                callbackOptions
             )
         )
         .build()
@@ -200,9 +202,7 @@ internal object MenuDialog : KoinComponent {
                         player.showDialog(FishBookDialog.create(player))
                     }
                 },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
+                callbackOptions
             )
         )
         .build()
@@ -216,9 +216,7 @@ internal object MenuDialog : KoinComponent {
                         .getOrThrow(PortalDialogs.RETURN)
                 )
             },
-            ClickCallback.Options.builder()
-                .uses(ClickCallback.UNLIMITED_USES)
-                .build()
+            callbackOptions
         )
     ).build()
 
@@ -231,9 +229,7 @@ internal object MenuDialog : KoinComponent {
                     }
                 }
             },
-            ClickCallback.Options.builder()
-                .uses(ClickCallback.UNLIMITED_USES)
-                .build()
+            callbackOptions
         )
     ).build()
 
@@ -241,9 +237,7 @@ internal object MenuDialog : KoinComponent {
         .action(
             DialogAction.customClick(
                 { _, audience -> audience.showDialog(InSeasonDialog.create()) },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
+                callbackOptions
             )
         ).build()
 
@@ -251,9 +245,7 @@ internal object MenuDialog : KoinComponent {
         .action(
             DialogAction.customClick(
                 { _, audience -> (audience as? Player)?.openInventory(TrashInventory(plugin).inventory) },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
+                callbackOptions
             )
         ).build()
 
@@ -267,9 +259,7 @@ internal object MenuDialog : KoinComponent {
                         player.openInventory(StorageInventory(island, island.storageSize, plugin).inventory)
                     }
                 },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
+                callbackOptions
             )
         ).build()
 
@@ -277,9 +267,7 @@ internal object MenuDialog : KoinComponent {
         .action(
             DialogAction.customClick(
                 { _, audience -> audience.showDialog(DiscordDialog.create()) },
-                ClickCallback.Options.builder()
-                    .uses(ClickCallback.UNLIMITED_USES)
-                    .build()
+                callbackOptions
             )
         ).build()
 }

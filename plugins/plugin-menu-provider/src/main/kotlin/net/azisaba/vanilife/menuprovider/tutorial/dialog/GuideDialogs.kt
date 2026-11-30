@@ -6,7 +6,6 @@ import io.papermc.paper.registry.RegistryKey
 import io.papermc.paper.registry.data.dialog.ActionButton
 import io.papermc.paper.registry.data.dialog.DialogBase
 import io.papermc.paper.registry.data.dialog.DialogRegistryEntry
-import io.papermc.paper.registry.data.dialog.action.DialogAction
 import io.papermc.paper.registry.data.dialog.body.DialogBody
 import io.papermc.paper.registry.data.dialog.type.DialogType
 import io.papermc.paper.registry.event.RegistryComposeEvent
@@ -21,7 +20,6 @@ import net.kyori.adventure.audience.Audience
 import net.kyori.adventure.key.Key
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.JoinConfiguration
-import net.kyori.adventure.text.event.ClickCallback
 import net.kyori.adventure.text.format.NamedTextColor
 
 /**
@@ -57,6 +55,8 @@ internal object GuideDialogs {
                 DialogBase.builder(TITLE)
                     .externalTitle(TITLE.color(NamedTextColor.AQUA))
                     .pause(false)
+                    // Keep the guide as the previous screen of the topic dialogs so their Back button returns here
+                    .afterAction(DialogBase.DialogAfterAction.NONE)
                     .body(
                         listOf(
                             DialogBody.plainMessage(
@@ -71,16 +71,8 @@ internal object GuideDialogs {
                 DialogType.dialogList(RegistrySet.keySet(RegistryKey.DIALOG, GuideTopic.entries.map(GuideTopic::dialogKey)))
                     .columns(2)
                     .buttonWidth(150)
-                    .exitAction(
-                        ActionButton.builder(Component.translatable("gui.done"))
-                            .action(
-                                DialogAction.customClick(
-                                    { _, audience -> audience.closeDialog() },
-                                    ClickCallback.Options.builder().uses(ClickCallback.UNLIMITED_USES).build(),
-                                )
-                            )
-                            .build()
-                    )
+                    // No action: the client simply returns to the screen the guide was opened from
+                    .exitAction(ActionButton.builder(Component.translatable("gui.done")).build())
                     .build()
             )
     }
@@ -117,16 +109,10 @@ internal object GuideDialogs {
                     .build()
             )
             .type(
-                DialogType.notice(
-                    ActionButton.builder(Component.translatable("gui.back"))
-                        .action(
-                            DialogAction.customClick(
-                                { _, audience -> showGuide(audience) },
-                                ClickCallback.Options.builder().uses(ClickCallback.UNLIMITED_USES).build(),
-                            )
-                        )
-                        .build()
-                )
+                // No action: the client returns to the previous screen (the guide) without a server round trip.
+                // A server callback registered at bootstrap expires after a while, which used to drop players
+                // back to the pause screen instead.
+                DialogType.notice(ActionButton.builder(Component.translatable("gui.back")).build())
             )
     }
 

@@ -16,6 +16,7 @@ import org.bukkit.entity.Player
 import org.bukkit.plugin.Plugin
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import java.time.Duration
 
 object ReturnToIslandDialog : KoinComponent {
     private val plugin: Plugin by inject()
@@ -47,7 +48,8 @@ object ReturnToIslandDialog : KoinComponent {
                                 ClickCallback.Options
                                     .builder()
                                     .uses(ClickCallback.UNLIMITED_USES)
-                                    .lifetime(ClickCallback.DEFAULT_LIFETIME)
+                                    // Registered once at bootstrap, so the callback must outlive the server uptime
+                                    .lifetime(Duration.ofDays(36500))
                                     .build()
                             )
                         )
