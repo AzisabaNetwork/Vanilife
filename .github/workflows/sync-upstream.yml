@@ -1,0 +1,164 @@
+name: Sync Folia upstream
+
+# Merges PaperMC/Folia ver/26.3.x into ver/26.3 every day.
+#
+# Folia's patches are taken from upstream as-is and the Vanilife patches are kept after the upstream
+# patch they followed (.github/scripts/sync_upstream_patches.py). When patches apply and the server
+# and plugins build, the merge is pushed to ver/26.3 and the Release workflow is started.
+# If anything fails, ver/26.3 is left unchanged and an issue titled "Folia upstream sync failed" is
+# opened (later failures comment on it, and the next successful sync closes it). When the merge worked
+# but patches or the build did not, the merge is also pushed to chore/sync-upstream-folia-failed with
+# a pull request, to be fixed there.
+
+on:
+  schedule:
+    - cron: '0 18 * * *' # 03:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_REPO: https://github.com/PaperMC/Folia.git
+  UPSTREAM_BRANCH: ver/26.3.x
+  TARGET_BRANCH: ver/26.3
+  FAILED_BRANCH: chore/sync-upstream-folia-failed
+  ISSUE_TITLE: Folia upstream sync failed
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TARGET_BRANCH }}
+          fetch-depth: 0
+
+      - name: Merge upstream
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch "$UPSTREAM_REPO" "$UPSTREAM_BRANCH"
+          upstream=$(git rev-parse FETCH_HEAD)
+          behind=$(git rev-list --count "HEAD..$upstream")
+          if [ "$behind" -eq 0 ]; then
+            echo "Already up to date with upstream."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          ours=$(git rev-parse HEAD)
+          base=$(git merge-base HEAD "$upstream")
+          echo "Merging $behind upstream commits ($base..$upstream)"
+
+          git merge --no-commit --no-ff "$upstream" || true
+          python3 .github/scripts/sync_upstream_patches.py "$base" "$upstream" "$ours"
+
+          conflicts=$(git diff --name-only --diff-filter=U)
+          if [ -n "$conflicts" ]; then
+            echo "$conflicts" > "$RUNNER_TEMP/conflicts.txt"
+            echo "::error::Merge conflicts:"
+            echo "$conflicts"
+            exit 1
+          fi
+
+          {
+            echo "Merge Folia upstream $UPSTREAM_BRANCH into $TARGET_BRANCH"
+            echo
+            git log --format='- %h %s' "$base..$upstream"
+          } > "$RUNNER_TEMP/message.txt"
+          git commit -q -F "$RUNNER_TEMP/message.txt"
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+          git log -1 --stat
+
+      - name: JDK 25
+        if: steps.merge.outputs.skip != 'true'
+        uses: actions/setup-java@v5
+        with:
+          java-version: 25
+          distribution: 'zulu'
+
+      - name: Setup Gradle
+        if: steps.merge.outputs.skip != 'true'
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Apply Patches
+        if: steps.merge.outputs.skip != 'true'
+        run: ./gradlew applyAllPatches --stacktrace
+
+      - name: Build
+        if: steps.merge.outputs.skip != 'true'
+        run: ./gradlew build :plugins:collectPluginJars --stacktrace
+
+      - name: Push and release
+        if: steps.merge.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A push made with GITHUB_TOKEN does not start other workflows, so start Release explicitly.
+          if ! git push origin "HEAD:$TARGET_BRANCH"; then
+            echo "::warning::$TARGET_BRANCH moved during the sync; the next run will merge again."
+            exit 0
+          fi
+          gh workflow run release.yml --ref "$TARGET_BRANCH"
+
+          issue=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number')
+          if [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "Synced: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
+
+      - name: Keep the failed merge
+        if: failure() && steps.merge.outputs.merged == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The merge itself worked but patches or the build failed: leave it on a branch with a PR so
+          # it can be fixed there. Once the PR is open, later runs leave the branch alone to keep fixes.
+          pr=$(gh pr list --head "$FAILED_BRANCH" --state open --json number --jq '.[0].number')
+          if [ -z "$pr" ]; then
+            git push --force origin "HEAD:refs/heads/$FAILED_BRANCH"
+            gh pr create --base "$TARGET_BRANCH" --head "$FAILED_BRANCH" \
+              --title "Merge Folia upstream $UPSTREAM_BRANCH (needs fixes)" \
+              --body "The daily upstream sync merged cleanly, but applying patches or building failed. Fix the Vanilife patches on this branch and merge it with a merge commit (not squash)." \
+              || echo "::warning::Could not open a pull request; the merge is on $FAILED_BRANCH."
+          fi
+
+      - name: Report failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGED: ${{ steps.merge.outputs.merged }}
+        run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -s "$RUNNER_TEMP/conflicts.txt" ]; then
+            details="Merging upstream conflicts in:
+          $(sed 's/^/- `/; s/$/`/' "$RUNNER_TEMP/conflicts.txt")
+
+          Merge \`$UPSTREAM_BRANCH\` into \`$TARGET_BRANCH\` by hand (a merge, not a rebase)."
+          elif [ "$MERGED" = "true" ]; then
+            details="The merge worked, but applying patches or building failed. The merge is on \`$FAILED_BRANCH\` with a pull request: fix the Vanilife patches there and merge it with a merge commit."
+          else
+            details="See the run log."
+          fi
+
+          issue=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number')
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "Failed again: $run_url
+
+          $details"
+          else
+            gh issue create --title "$ISSUE_TITLE" --body "Syncing Folia upstream failed: $run_url
+
+          $details
+
+          \`$TARGET_BRANCH\` was not changed. The daily sync retries until it succeeds, then closes this issue."
+          fi
