@@ -84,6 +84,18 @@ object IslandFonts {
                 ascent = 8,
                 height = 9,
             ),
+            PackBitmapFontProvider(
+                file = Key.key("item/map.png"),
+                chars = listOf(IslandIcons.ISLAND_INFO.toString()),
+                ascent = 8,
+                height = 9,
+            ),
+            PackBitmapFontProvider(
+                file = Key.key("item/nether_star.png"),
+                chars = listOf(IslandIcons.STAR.toString()),
+                ascent = 8,
+                height = 9,
+            ),
         )
     )
 
@@ -237,6 +249,8 @@ object IslandFonts {
         val SEARCH: Char = nextChar()
         val TRAVEL_TICKET: Char = nextChar()
         val VISITORS: Char = nextChar()
+        val ISLAND_INFO: Char = nextChar()
+        val STAR: Char = nextChar()
     }
 
     object LevelIcons : CharCodeFactory() {
