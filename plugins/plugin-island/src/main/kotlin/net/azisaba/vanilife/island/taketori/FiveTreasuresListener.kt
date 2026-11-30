@@ -86,7 +86,7 @@ internal class FiveTreasuresListener(
 
         location.world.spawnParticle(Particle.END_ROD, location, 40, 0.3, 0.8, 0.3, 0.05)
         location.world.playSound(
-            Sound.sound(SoundEventKeys.BLOCK_AMETHYST_BLOCK_RESONATE, Sound.Source.BLOCKS, 1.0f, 1.2f),
+            Sound.sound(SoundEventKeys.BLOCK_AMETHYST_BLOCK_RESONATE, Sound.Source.BLOCK, 1.0f, 1.2f),
             location.x,
             location.y,
             location.z,
