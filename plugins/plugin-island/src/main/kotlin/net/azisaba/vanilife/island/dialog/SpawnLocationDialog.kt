@@ -1,5 +1,6 @@
 package net.azisaba.vanilife.island.dialog
 
+import com.github.shynixn.mccoroutine.folia.entityDispatcher
 import com.github.shynixn.mccoroutine.folia.launch
 import io.papermc.paper.dialog.Dialog
 import io.papermc.paper.registry.data.dialog.ActionButton
@@ -66,9 +67,10 @@ object SpawnLocationDialog : KoinComponent {
             DialogAction.customClick(
                 { _, audience ->
                     val player = audience as? Player ?: return@customClick
-                    val location = player.location
                     player.closeDialog()
-                    plugin.launch {
+                    // The location must be read on the player's own thread
+                    plugin.launch(plugin.entityDispatcher(player)) {
+                        val location = player.location
                         // The spawn point is stored relative to the island, so it must be on the island itself and
                         // somewhere players can stand; otherwise logins and "Return to Island" end up elsewhere
                         if (!isOnIsland(island, location) || !IslandSpawnPointFinder.isSafe(location)) {

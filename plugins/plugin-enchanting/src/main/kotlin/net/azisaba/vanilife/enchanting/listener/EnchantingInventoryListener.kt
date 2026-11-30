@@ -24,6 +24,11 @@ internal class EnchantingInventoryListener(private val plugin: Plugin) : Listene
 
         if (event.rawSlot == EnchantingInventory.RESULT_SLOT) {
             event.isCancelled = true
+            // The result is handed over on the cursor, which would otherwise replace (and delete) what the player holds
+            if (!player.itemOnCursor.isEmpty) {
+                inventoryHolder.sync(plugin, player)
+                return
+            }
             val result = inventoryHolder.confirmCraft(player) ?: return
             player.setItemOnCursor(result)
             player.updateInventory()
