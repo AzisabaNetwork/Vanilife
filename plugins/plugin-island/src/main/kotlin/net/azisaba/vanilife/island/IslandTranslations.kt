@@ -13,6 +13,19 @@ object IslandTranslations {
     const val DIALOG_VANILIFE_SPAWN_LOCATION_DESCRIPTION: String = "dialog.vanilife.spawn_location.description"
     const val DIALOG_VANILIFE_SPAWN_LOCATION_CHANGED: String = "dialog.vanilife.spawn_location.changed"
     const val DIALOG_VANILIFE_SPAWN_LOCATION_INVALID: String = "dialog.vanilife.spawn_location.invalid"
+    const val DIALOG_VANILIFE_ISLAND_INFO: String = "dialog.vanilife.island_info"
+    const val DIALOG_VANILIFE_ISLAND_INFO_LEVEL: String = "dialog.vanilife.island_info.level"
+    const val DIALOG_VANILIFE_ISLAND_INFO_NEXT_LEVEL: String = "dialog.vanilife.island_info.next_level"
+    const val DIALOG_VANILIFE_ISLAND_INFO_NEXT_STAR: String = "dialog.vanilife.island_info.next_star"
+    const val DIALOG_VANILIFE_ISLAND_INFO_REQUIRED_VISITORS: String = "dialog.vanilife.island_info.required_visitors"
+    const val DIALOG_VANILIFE_ISLAND_INFO_REQUIRED_STAY_TIME: String = "dialog.vanilife.island_info.required_stay_time"
+    const val DIALOG_VANILIFE_ISLAND_INFO_NEXT_FEATURE: String = "dialog.vanilife.island_info.next_feature"
+    const val DIALOG_VANILIFE_ISLAND_INFO_STARS_HINT: String = "dialog.vanilife.island_info.stars_hint"
+    const val DIALOG_VANILIFE_ISLAND_INFO_VISITORS: String = "dialog.vanilife.island_info.visitors"
+    const val DIALOG_VANILIFE_ISLAND_INFO_STAY_TIME: String = "dialog.vanilife.island_info.stay_time"
+    const val DIALOG_VANILIFE_ISLAND_INFO_DURATION: String = "dialog.vanilife.island_info.duration"
+    const val DIALOG_VANILIFE_ISLAND_INFO_SCORE_HINT: String = "dialog.vanilife.island_info.score_hint"
+
     const val DIALOG_VANILIFE_TRAVEL: String = "dialog.vanilife.travel"
     const val DIALOG_VANILIFE_TRAVEL_DESCRIPTION: String = "dialog.vanilife.travel.description"
     const val DIALOG_VANILIFE_TRAVEL_EMPTY: String = "dialog.vanilife.travel.empty"
@@ -45,6 +58,11 @@ object IslandTranslations {
     const val ISLAND_LEVEL_UP: String = "island.level_up"
     const val ISLAND_LEVEL_UP_UNLOCKED_FEATURE: String = "island.level_up.unlocked.feature"
     const val ISLAND_LEVEL_UP_UNLOCKED_WRACK_TYPES: String = "island.level_up.unlocked.wrack_types"
+    const val ISLAND_LEVEL_UP_UNLOCKED_STARS: String = "island.level_up.unlocked.stars"
+
+    const val ISLAND_STAR_UP: String = "island.star_up"
+    const val ISLAND_STAR_UP_REWARD: String = "island.star_up.reward"
+    const val ISLAND_STAR_UP_BROADCAST: String = "island.star_up.broadcast"
 
     fun us(): PackLanguage = mapOf(
         DIALOG_VANILIFE_DISPLAY_NAME to Translation.literal("Change island's name"),
@@ -56,6 +74,29 @@ object IslandTranslations {
         DIALOG_VANILIFE_SPAWN_LOCATION_DESCRIPTION to Translation.literal("Do you want to change your island spawn point to your current location?"),
         DIALOG_VANILIFE_SPAWN_LOCATION_CHANGED to Translation.literal("Your island spawn point has been changed."),
         DIALOG_VANILIFE_SPAWN_LOCATION_INVALID to Translation.literal("Stand on solid ground on your own island to set the spawn point there."),
+        DIALOG_VANILIFE_ISLAND_INFO to Translation.literal("Island Info"),
+        DIALOG_VANILIFE_ISLAND_INFO_LEVEL to Translation.literal("Island Level: ") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_NEXT_LEVEL to Translation.literal("Score to Level ") + Translation.placeholder() +
+            Translation.literal(": ") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_NEXT_STAR to Translation.literal("Score to ") + Translation.placeholder() +
+            Translation.literal(": ") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_REQUIRED_VISITORS to Translation.literal("Visitors needed: ") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_REQUIRED_STAY_TIME to Translation.literal("Visitors' time on the island needed: ") +
+            Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_NEXT_FEATURE to Translation.literal("Next unlock: ") + Translation.placeholder() +
+            Translation.literal(" at Level ") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_STARS_HINT to Translation.literal(
+            "Every feature is unlocked! From now on, each time you collect enough score your island earns a star, " +
+                "and a treasure washes up on the beach."
+        ),
+        DIALOG_VANILIFE_ISLAND_INFO_VISITORS to Translation.literal("Visitors so far: ") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_STAY_TIME to Translation.literal("Visitors' time on the island: ") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_DURATION to Translation.placeholder() + Translation.literal("h ") + Translation.placeholder() +
+            Translation.literal("m"),
+        DIALOG_VANILIFE_ISLAND_INFO_SCORE_HINT to Translation.literal(
+            "Score comes from harvesting, logging, building, fishing, cooking, breeding and visitors. " +
+                "A little of everything earns the most."
+        ),
         DIALOG_VANILIFE_TRAVEL to Translation.literal("Travel to Another Island"),
         DIALOG_VANILIFE_TRAVEL_DESCRIPTION to Translation.literal("Select an island to visit."),
         DIALOG_VANILIFE_TRAVEL_EMPTY to Translation.literal("No other islands are available to visit."),
@@ -84,6 +125,11 @@ object IslandTranslations {
         ISLAND_LEVEL_UP to Translation.literal("Level Up!"),
         ISLAND_LEVEL_UP_UNLOCKED_FEATURE to Translation.placeholder() + Translation.literal(" is now available!"),
         ISLAND_LEVEL_UP_UNLOCKED_WRACK_TYPES to Translation.placeholder() + Translation.literal(" new types of wrack can now appear!"),
+        ISLAND_LEVEL_UP_UNLOCKED_STARS to Translation.literal("From now on, your island earns a star (★) each time you collect enough score!"),
+        ISLAND_STAR_UP to Translation.literal("Your island reached ") + Translation.placeholder() + Translation.literal("!"),
+        ISLAND_STAR_UP_REWARD to Translation.literal("A treasure is drifting toward your beach."),
+        ISLAND_STAR_UP_BROADCAST to Translation.placeholder() + Translation.literal("'s island \"") + Translation.placeholder() +
+            Translation.literal("\" reached ") + Translation.placeholder() + Translation.literal("!"),
     )
 
     fun jp(): PackLanguage = mapOf(
@@ -96,6 +142,25 @@ object IslandTranslations {
         DIALOG_VANILIFE_SPAWN_LOCATION_DESCRIPTION to Translation.literal("島のスポーン地点を現在の位置に変更しますか？"),
         DIALOG_VANILIFE_SPAWN_LOCATION_CHANGED to Translation.literal("島のスポーン地点を変更しました。"),
         DIALOG_VANILIFE_SPAWN_LOCATION_INVALID to Translation.literal("スポーン地点は、自分の島の足場がある場所でしか設定できません。"),
+        DIALOG_VANILIFE_ISLAND_INFO to Translation.literal("島の情報"),
+        DIALOG_VANILIFE_ISLAND_INFO_LEVEL to Translation.literal("島レベル：") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_NEXT_LEVEL to Translation.literal("レベル ") + Translation.placeholder() +
+            Translation.literal(" まで：") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_NEXT_STAR to Translation.placeholder() + Translation.literal(" まで：") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_REQUIRED_VISITORS to Translation.literal("必要な訪問者：") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_REQUIRED_STAY_TIME to Translation.literal("必要な訪問者の滞在時間：") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_NEXT_FEATURE to Translation.literal("次の解放：") + Translation.placeholder() +
+            Translation.literal("（レベル ") + Translation.placeholder() + Translation.literal("）"),
+        DIALOG_VANILIFE_ISLAND_INFO_STARS_HINT to Translation.literal(
+            "すべての機能を解放しました！これからはスコアが貯まるたびに島の星（★）が増え、浜辺にお祝いの宝物が流れ着きます。"
+        ),
+        DIALOG_VANILIFE_ISLAND_INFO_VISITORS to Translation.literal("訪れた人：") + Translation.placeholder() + Translation.literal("人"),
+        DIALOG_VANILIFE_ISLAND_INFO_STAY_TIME to Translation.literal("訪問者の滞在時間：") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_DURATION to Translation.placeholder() + Translation.literal("時間") + Translation.placeholder() +
+            Translation.literal("分"),
+        DIALOG_VANILIFE_ISLAND_INFO_SCORE_HINT to Translation.literal(
+            "スコアは収穫・伐採・建築・釣り・料理・繁殖・訪問者などで貯まります。いろいろな遊びを少しずつ楽しむのがいちばんの近道です。"
+        ),
         DIALOG_VANILIFE_TRAVEL to Translation.literal("他の島へ旅行する"),
         DIALOG_VANILIFE_TRAVEL_DESCRIPTION to Translation.literal("訪問する島を選択してください。"),
         DIALOG_VANILIFE_TRAVEL_EMPTY to Translation.literal("現在訪問できる他の島がありません。"),
@@ -125,5 +190,10 @@ object IslandTranslations {
         ISLAND_LEVEL_UP to Translation.literal("レベルアップ！"),
         ISLAND_LEVEL_UP_UNLOCKED_FEATURE to Translation.placeholder() + Translation.literal("を利用できるようになりました！"),
         ISLAND_LEVEL_UP_UNLOCKED_WRACK_TYPES to Translation.placeholder() + Translation.literal("種類の新しい漂流物を解放しました！"),
+        ISLAND_LEVEL_UP_UNLOCKED_STARS to Translation.literal("これからはスコアが貯まるたびに、島の星（★）が増えていきます！"),
+        ISLAND_STAR_UP to Translation.literal("島が ") + Translation.placeholder() + Translation.literal(" になりました！"),
+        ISLAND_STAR_UP_REWARD to Translation.literal("お祝いの宝物が浜辺に流れ着きます。"),
+        ISLAND_STAR_UP_BROADCAST to Translation.placeholder() + Translation.literal(" さんの島「") + Translation.placeholder() +
+            Translation.literal("」が ") + Translation.placeholder() + Translation.literal(" になりました！"),
     )
 }

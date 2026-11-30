@@ -75,6 +75,11 @@ internal object LevelUpAnimator {
                 )
         }
 
+        if (newLevel == Island.MAX_LEVEL) {
+            componentBuilder.appendNewline()
+                .append(Component.translatable(IslandTranslations.ISLAND_LEVEL_UP_UNLOCKED_STARS, NamedTextColor.GOLD))
+        }
+
         componentBuilder.appendNewline().build()
     }
 

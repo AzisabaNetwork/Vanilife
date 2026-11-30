@@ -8,7 +8,9 @@ import kotlinx.coroutines.isActive
 import net.azisaba.vanilife.ConfigurationHolder
 import net.azisaba.vanilife.island.cache.IslandCacheMap
 import net.azisaba.vanilife.island.dragon.DragonService
+import net.azisaba.vanilife.island.leveling.StarConfiguration
 import net.azisaba.vanilife.island.leveling.requirements.LevelUpRequirementProvider
+import net.azisaba.vanilife.island.leveling.tryAddStars
 import net.azisaba.vanilife.island.leveling.tryLevelUp
 import org.bukkit.Bukkit
 import org.bukkit.plugin.Plugin
@@ -20,6 +22,7 @@ internal class IslandTicker(
     private val cacheMap: IslandCacheMap,
     private val levelUpRequirements: ConfigurationHolder<LevelUpRequirementProvider>,
     private val levelUpCheckIntervalTicks: ConfigurationHolder<Long>,
+    private val starConfig: ConfigurationHolder<StarConfiguration>,
     private val dragonService: DragonService,
 ) : AutoCloseable {
     private val job: Job = plugin.launch {
@@ -74,7 +77,9 @@ internal class IslandTicker(
 
         val levelUpCheckInterval = levelUpCheckIntervalTicks.value().coerceAtLeast(1L)
         if (time % levelUpCheckInterval == 0L && IslandPlayerMap.lookup(owner) === this) {
-            tryLevelUp(levelUpRequirements.value(), plugin)
+            if (!tryLevelUp(levelUpRequirements.value(), plugin)) {
+                tryAddStars(starConfig.value())
+            }
         }
     }
 

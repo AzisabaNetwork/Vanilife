@@ -42,6 +42,7 @@ object TutorialTranslations {
 
     const val DIALOG_VANILIFE_GUIDE: String = "dialog.vanilife.guide"
     const val DIALOG_VANILIFE_GUIDE_DESCRIPTION: String = "dialog.vanilife.guide.description"
+    const val DIALOG_VANILIFE_GUIDE_ISLAND_STARS: String = "dialog.vanilife.guide.island.stars"
 
     const val TUTORIAL_VANILIFE_BOSSBAR: String = "tutorial.vanilife.bossbar"
     const val TUTORIAL_VANILIFE_STEP_CLEAR: String = "tutorial.vanilife.step_clear"
@@ -231,6 +232,12 @@ object TutorialTranslations {
                 Translation.literal("Once you have enough score, your island levels up while you are on it and unlocks new features:"),
             )
         )
+        add(
+            DIALOG_VANILIFE_GUIDE_ISLAND_STARS to Translation.literal(
+                "After Level 50, your island keeps earning stars as you collect score: each star (★) also sends a treasure to your beach. " +
+                    "Check your progress any time with Island Info in the menu."
+            )
+        )
         addAll(
             guide(
                 GuideTopic.WRACK,
@@ -295,7 +302,8 @@ object TutorialTranslations {
                 Translation.literal("Press ") + Translation.placeholder() +
                     Translation.literal(" (Quick Actions) or open the pause menu to open the Vanilife Menu."),
                 Translation.literal(
-                    "From the menu you can return to your island, travel, see what is in season, use the trash and storage, " +
+                    "From the menu you can return to your island, check your island's progress, travel, see what is in season, " +
+                        "use the trash and storage, " +
                         "view the enchantment encyclopedia and the fish book, change settings and join our Discord."
                 ),
                 Translation.literal("This guidebook is also available from the pause menu, the tutorial screen and /guide."),
@@ -461,6 +469,12 @@ object TutorialTranslations {
                 Translation.literal("スコアが貯まると、自分の島にいるときに島レベルが上がり、新しい機能が解放されます："),
             )
         )
+        add(
+            DIALOG_VANILIFE_GUIDE_ISLAND_STARS to Translation.literal(
+                "レベル50のあとも、スコアが貯まるたびに島の星（★）が増え、浜辺にお祝いの宝物が流れ着きます。" +
+                    "進み具合はメニューの「島の情報」でいつでも確認できます。"
+            )
+        )
         addAll(
             guide(
                 GuideTopic.WRACK,
@@ -518,7 +532,7 @@ object TutorialTranslations {
                 "メニューの使い方",
                 Translation.placeholder() +
                     Translation.literal(" キー（クイックアクション）か、Escキーのポーズ画面から「ばにらいふメニュー」を開けます。"),
-                Translation.literal("メニューからは、島に戻る・旅行・いまが旬・ごみ箱・収納・エンチャント図鑑・釣り図鑑・ゲーム設定・Discordが使えます。"),
+                Translation.literal("メニューからは、島に戻る・島の情報・旅行・いまが旬・ごみ箱・収納・エンチャント図鑑・釣り図鑑・ゲーム設定・Discordが使えます。"),
                 Translation.literal("このガイドブックは、ポーズ画面・チュートリアル画面・/guide コマンドからも開けます。"),
             )
         )
