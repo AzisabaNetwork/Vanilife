@@ -10,11 +10,13 @@ import net.azisaba.serialization.EntityTypeSetSerializer
 import net.azisaba.vanilife.DynamicContents
 import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.island.leveling.IslandLevelPredicate
+import net.azisaba.vanilife.registry.data.ServerItemCategory
 import net.kyori.adventure.key.Key
 import org.bukkit.block.BlockState
 import org.bukkit.block.BlockType
 import org.bukkit.entity.Entity
 import org.bukkit.entity.EntityType
+import org.bukkit.inventory.ItemStack
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
@@ -133,6 +135,37 @@ sealed interface ScoreSource {
                 ),
                 targetLevel = IslandLevelPredicate.AtLeast(10),
             ),
+            Key.key(Vanilife.NAMESPACE, "catch_fish") to CatchFish(
+                peakSeasonMultiplier = 1.5,
+                rule = ScoringRule(
+                    baseScore = 25.0,
+                    minMultiplier = 0.2,
+                    decayCount = 16,
+                    recoveryDuration = 4.minutes,
+                ),
+                targetLevel = IslandLevelPredicate.Always,
+            ),
+            Key.key(Vanilife.NAMESPACE, "eat_meals") to ConsumeItem(
+                categories = setOf(ServerItemCategory.FOOD, ServerItemCategory.DRINK, ServerItemCategory.DESSERT),
+                peakSeasonMultiplier = 1.5,
+                rule = ScoringRule(
+                    baseScore = 30.0,
+                    minMultiplier = 0.1,
+                    decayCount = 6,
+                    recoveryDuration = 10.minutes,
+                ),
+                targetLevel = IslandLevelPredicate.Always,
+            ),
+            Key.key(Vanilife.NAMESPACE, "harvest_seasonal_ingredients") to HarvestSeasonalItem(
+                categories = setOf(ServerItemCategory.VEGETABLE, ServerItemCategory.FRUIT),
+                rule = ScoringRule(
+                    baseScore = 20.0,
+                    minMultiplier = 0.2,
+                    decayCount = 16,
+                    recoveryDuration = 4.minutes,
+                ),
+                targetLevel = IslandLevelPredicate.Always,
+            ),
         )
     }
 
@@ -183,4 +216,50 @@ sealed interface ScoreSource {
         override val rule: ScoringRule,
         override val targetLevel: IslandLevelPredicate,
     ) : ScoreSource
+
+    /**
+     * Landing a fish in the fishing mini-game on the island.
+     * Fish in their peak season give [peakSeasonMultiplier] times the score.
+     */
+    @Serializable
+    @SerialName("CatchFish")
+    data class CatchFish(
+        val peakSeasonMultiplier: Double = 1.0,
+        override val rule: ScoringRule,
+        override val targetLevel: IslandLevelPredicate,
+    ) : ScoreSource {
+        fun bonusMultiplier(item: ItemStack): Double = if (item.isInPeakSeason()) peakSeasonMultiplier else 1.0
+    }
+
+    /**
+     * Eating or drinking a server item of one of [categories] (dishes, drinks, desserts) on the island.
+     * Items in their peak season give [peakSeasonMultiplier] times the score.
+     */
+    @Serializable
+    @SerialName("ConsumeItem")
+    data class ConsumeItem(
+        val categories: Set<@Serializable(with = ServerItemCategorySerializer::class) ServerItemCategory>,
+        val peakSeasonMultiplier: Double = 1.0,
+        override val rule: ScoringRule,
+        override val targetLevel: IslandLevelPredicate,
+    ) : ScoreSource {
+        fun containsItem(item: ItemStack): Boolean = item.serverItem()?.category()?.let { it in categories } == true
+
+        fun bonusMultiplier(item: ItemStack): Double = if (item.isInPeakSeason()) peakSeasonMultiplier else 1.0
+    }
+
+    /**
+     * A block on the island dropping a server item of one of [categories] that is in its peak season,
+     * e.g. seasonal vegetables from crops or fruits from leaves.
+     */
+    @Serializable
+    @SerialName("HarvestSeasonalItem")
+    data class HarvestSeasonalItem(
+        val categories: Set<@Serializable(with = ServerItemCategorySerializer::class) ServerItemCategory>,
+        override val rule: ScoringRule,
+        override val targetLevel: IslandLevelPredicate,
+    ) : ScoreSource {
+        fun containsItem(item: ItemStack): Boolean =
+            item.serverItem()?.category()?.let { it in categories } == true && item.isInPeakSeason()
+    }
 }
