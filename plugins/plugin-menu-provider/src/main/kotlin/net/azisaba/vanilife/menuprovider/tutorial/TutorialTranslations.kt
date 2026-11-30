@@ -43,6 +43,7 @@ object TutorialTranslations {
     const val DIALOG_VANILIFE_GUIDE: String = "dialog.vanilife.guide"
     const val DIALOG_VANILIFE_GUIDE_DESCRIPTION: String = "dialog.vanilife.guide.description"
     const val DIALOG_VANILIFE_GUIDE_ISLAND_STARS: String = "dialog.vanilife.guide.island.stars"
+    const val DIALOG_VANILIFE_GUIDE_ISLAND_LIKES: String = "dialog.vanilife.guide.island.likes"
 
     const val TUTORIAL_VANILIFE_BOSSBAR: String = "tutorial.vanilife.bossbar"
     const val TUTORIAL_VANILIFE_STEP_CLEAR: String = "tutorial.vanilife.step_clear"
@@ -236,6 +237,12 @@ object TutorialTranslations {
             DIALOG_VANILIFE_GUIDE_ISLAND_STARS to Translation.literal(
                 "After Level 50, your island keeps earning stars as you collect score: each star (★) also sends a treasure to your beach. " +
                     "Check your progress any time with Island Info in the menu."
+            )
+        )
+        add(
+            DIALOG_VANILIFE_GUIDE_ISLAND_LIKES to Translation.literal(
+                "When you visit someone's island, like it with the [♥ Like] link in the chat or /like (once a day per island). " +
+                    "Liked islands earn score and appear higher in the travel list."
             )
         )
         addAll(
@@ -475,6 +482,12 @@ object TutorialTranslations {
             DIALOG_VANILIFE_GUIDE_ISLAND_STARS to Translation.literal(
                 "レベル50のあとも、スコアが貯まるたびに島の星（★）が増え、浜辺にお祝いの宝物が流れ着きます。" +
                     "進み具合はメニューの「島の情報」でいつでも確認できます。"
+            )
+        )
+        add(
+            DIALOG_VANILIFE_GUIDE_ISLAND_LIKES to Translation.literal(
+                "ほかの人の島に遊びに行ったら、チャットの［♥ いいね］か /like でいいねできます（1つの島に1日1回）。" +
+                    "いいねされた島にはスコアが入り、旅行先の一覧で上のほうに表示されます。"
             )
         )
         addAll(

@@ -22,6 +22,7 @@ object IslandTranslations {
     const val DIALOG_VANILIFE_ISLAND_INFO_NEXT_FEATURE: String = "dialog.vanilife.island_info.next_feature"
     const val DIALOG_VANILIFE_ISLAND_INFO_STARS_HINT: String = "dialog.vanilife.island_info.stars_hint"
     const val DIALOG_VANILIFE_ISLAND_INFO_VISITORS: String = "dialog.vanilife.island_info.visitors"
+    const val DIALOG_VANILIFE_ISLAND_INFO_LIKES: String = "dialog.vanilife.island_info.likes"
     const val DIALOG_VANILIFE_ISLAND_INFO_STAY_TIME: String = "dialog.vanilife.island_info.stay_time"
     const val DIALOG_VANILIFE_ISLAND_INFO_DURATION: String = "dialog.vanilife.island_info.duration"
     const val DIALOG_VANILIFE_ISLAND_INFO_SCORE_HINT: String = "dialog.vanilife.island_info.score_hint"
@@ -40,6 +41,7 @@ object IslandTranslations {
     const val DIALOG_VANILIFE_TRAVEL_TICKET_SEARCH_LEVEL: String = "dialog.vanilife.travel_ticket_search.level"
     const val DIALOG_VANILIFE_TRAVEL_TICKET_SEARCH_OWNER: String = "dialog.vanilife.travel_ticket_search.owner"
     const val DIALOG_VANILIFE_TRAVEL_TICKET_SEARCH_VISITORS: String = "dialog.vanilife.travel_ticket_search.visitors"
+    const val DIALOG_VANILIFE_TRAVEL_TICKET_SEARCH_LIKES: String = "dialog.vanilife.travel_ticket_search.likes"
 
     const val DIALOG_VANILIFE_TRAVEL_TICKET_USE: String = "dialog.vanilife.travel_ticket_use"
     const val DIALOG_VANILIFE_TRAVEL_TICKET_USE_MESSAGE: String = "dialog.vanilife.travel_ticket_use.message"
@@ -59,6 +61,14 @@ object IslandTranslations {
     const val ISLAND_LEVEL_UP_UNLOCKED_FEATURE: String = "island.level_up.unlocked.feature"
     const val ISLAND_LEVEL_UP_UNLOCKED_WRACK_TYPES: String = "island.level_up.unlocked.wrack_types"
     const val ISLAND_LEVEL_UP_UNLOCKED_STARS: String = "island.level_up.unlocked.stars"
+
+    const val ISLAND_LIKE_LINK: String = "island.like.link"
+    const val ISLAND_LIKE_LINK_HOVER: String = "island.like.link.hover"
+    const val ISLAND_LIKE_INVITE: String = "island.like.invite"
+    const val ISLAND_LIKE_SENT: String = "island.like.sent"
+    const val ISLAND_LIKE_ALREADY: String = "island.like.already"
+    const val ISLAND_LIKE_NOT_VISITING: String = "island.like.not_visiting"
+    const val ISLAND_LIKE_RECEIVED: String = "island.like.received"
 
     const val ISLAND_STAR_UP: String = "island.star_up"
     const val ISLAND_STAR_UP_REWARD: String = "island.star_up.reward"
@@ -91,6 +101,7 @@ object IslandTranslations {
         ),
         DIALOG_VANILIFE_ISLAND_INFO_VISITORS to Translation.literal("Visitors so far: ") + Translation.placeholder(),
         DIALOG_VANILIFE_ISLAND_INFO_STAY_TIME to Translation.literal("Visitors' time on the island: ") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_LIKES to Translation.literal("Likes: ") + Translation.placeholder(),
         DIALOG_VANILIFE_ISLAND_INFO_DURATION to Translation.placeholder() + Translation.literal("h ") + Translation.placeholder() +
             Translation.literal("m"),
         DIALOG_VANILIFE_ISLAND_INFO_SCORE_HINT to Translation.literal(
@@ -110,6 +121,7 @@ object IslandTranslations {
         DIALOG_VANILIFE_TRAVEL_TICKET_SEARCH_LEVEL to Translation.literal("Level: ") + Translation.placeholder(),
         DIALOG_VANILIFE_TRAVEL_TICKET_SEARCH_OWNER to Translation.literal("Owner: ") + Translation.placeholder(),
         DIALOG_VANILIFE_TRAVEL_TICKET_SEARCH_VISITORS to Translation.literal("Number of Visitors: ") + Translation.placeholder(),
+        DIALOG_VANILIFE_TRAVEL_TICKET_SEARCH_LIKES to Translation.literal("Likes: ") + Translation.placeholder(),
         DIALOG_VANILIFE_TRAVEL_TICKET_USE to Translation.literal("Confirmation of travel destination"),
         DIALOG_VANILIFE_TRAVEL_TICKET_USE_MESSAGE to Translation.literal("Will you use a Travel Ticket to visit \"") + Translation.placeholder() +
             Translation.literal("\"?"),
@@ -126,6 +138,15 @@ object IslandTranslations {
         ISLAND_LEVEL_UP_UNLOCKED_FEATURE to Translation.placeholder() + Translation.literal(" is now available!"),
         ISLAND_LEVEL_UP_UNLOCKED_WRACK_TYPES to Translation.placeholder() + Translation.literal(" new types of wrack can now appear!"),
         ISLAND_LEVEL_UP_UNLOCKED_STARS to Translation.literal("From now on, your island earns a star (★) each time you collect enough score!"),
+        ISLAND_LIKE_LINK to Translation.literal("[♥ Like]"),
+        ISLAND_LIKE_LINK_HOVER to Translation.literal("Like this island (once a day)"),
+        ISLAND_LIKE_INVITE to Translation.literal("Welcome to \"") + Translation.placeholder() +
+            Translation.literal("\"! If you like it: ") + Translation.placeholder(),
+        ISLAND_LIKE_SENT to Translation.literal("You liked \"") + Translation.placeholder() + Translation.literal("\"!"),
+        ISLAND_LIKE_ALREADY to Translation.literal("You already liked this island today. Come back tomorrow!"),
+        ISLAND_LIKE_NOT_VISITING to Translation.literal("You can like an island while visiting someone else's island."),
+        ISLAND_LIKE_RECEIVED to Translation.placeholder() + Translation.literal(" liked your island! (") +
+            Translation.placeholder() + Translation.literal(")"),
         ISLAND_STAR_UP to Translation.literal("Your island reached ") + Translation.placeholder() + Translation.literal("!"),
         ISLAND_STAR_UP_REWARD to Translation.literal("A treasure is drifting toward your beach."),
         ISLAND_STAR_UP_BROADCAST to Translation.placeholder() + Translation.literal("'s island \"") + Translation.placeholder() +
@@ -156,6 +177,7 @@ object IslandTranslations {
         ),
         DIALOG_VANILIFE_ISLAND_INFO_VISITORS to Translation.literal("訪れた人：") + Translation.placeholder() + Translation.literal("人"),
         DIALOG_VANILIFE_ISLAND_INFO_STAY_TIME to Translation.literal("訪問者の滞在時間：") + Translation.placeholder(),
+        DIALOG_VANILIFE_ISLAND_INFO_LIKES to Translation.literal("いいね：") + Translation.placeholder(),
         DIALOG_VANILIFE_ISLAND_INFO_DURATION to Translation.placeholder() + Translation.literal("時間") + Translation.placeholder() +
             Translation.literal("分"),
         DIALOG_VANILIFE_ISLAND_INFO_SCORE_HINT to Translation.literal(
@@ -175,6 +197,7 @@ object IslandTranslations {
         DIALOG_VANILIFE_TRAVEL_TICKET_SEARCH_OWNER to Translation.literal("島主：") + Translation.placeholder(),
         DIALOG_VANILIFE_TRAVEL_TICKET_SEARCH_VISITORS to Translation.literal("訪れた人：") + Translation.placeholder() +
             Translation.literal("人"),
+        DIALOG_VANILIFE_TRAVEL_TICKET_SEARCH_LIKES to Translation.literal("いいね：") + Translation.placeholder(),
         DIALOG_VANILIFE_TRAVEL_TICKET_USE to Translation.literal("旅行先の確認"),
         DIALOG_VANILIFE_TRAVEL_TICKET_USE_MESSAGE to Translation.literal("旅行券を1枚使って「") + Translation.placeholder() +
             Translation.literal("」を訪問しますか？"),
@@ -191,6 +214,15 @@ object IslandTranslations {
         ISLAND_LEVEL_UP_UNLOCKED_FEATURE to Translation.placeholder() + Translation.literal("を利用できるようになりました！"),
         ISLAND_LEVEL_UP_UNLOCKED_WRACK_TYPES to Translation.placeholder() + Translation.literal("種類の新しい漂流物を解放しました！"),
         ISLAND_LEVEL_UP_UNLOCKED_STARS to Translation.literal("これからはスコアが貯まるたびに、島の星（★）が増えていきます！"),
+        ISLAND_LIKE_LINK to Translation.literal("[♥ いいね]"),
+        ISLAND_LIKE_LINK_HOVER to Translation.literal("この島にいいねする（1日1回）"),
+        ISLAND_LIKE_INVITE to Translation.literal("「") + Translation.placeholder() +
+            Translation.literal("」に遊びに来ました。気に入ったら ") + Translation.placeholder(),
+        ISLAND_LIKE_SENT to Translation.literal("「") + Translation.placeholder() + Translation.literal("」にいいねしました！"),
+        ISLAND_LIKE_ALREADY to Translation.literal("今日はもうこの島にいいねしています。また明日遊びに来てね！"),
+        ISLAND_LIKE_NOT_VISITING to Translation.literal("いいねは、ほかの人の島にいるときにできます。"),
+        ISLAND_LIKE_RECEIVED to Translation.placeholder() + Translation.literal(" さんがあなたの島にいいねしました！（") +
+            Translation.placeholder() + Translation.literal("）"),
         ISLAND_STAR_UP to Translation.literal("島が ") + Translation.placeholder() + Translation.literal(" になりました！"),
         ISLAND_STAR_UP_REWARD to Translation.literal("お祝いの宝物が浜辺に流れ着きます。"),
         ISLAND_STAR_UP_BROADCAST to Translation.placeholder() + Translation.literal(" さんの島「") + Translation.placeholder() +
