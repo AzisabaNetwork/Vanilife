@@ -71,6 +71,8 @@ internal class IslandTicker(
             override suspend fun tick(island: Island, time: Long) {
                 if (IslandPlayerMap.lookup(island.owner) === island) {
                     island.wrackTick(time, island.level, enchantments = island)
+                } else {
+                    island.processWrackActions(time)
                 }
                 island.waveTick(time)
             }

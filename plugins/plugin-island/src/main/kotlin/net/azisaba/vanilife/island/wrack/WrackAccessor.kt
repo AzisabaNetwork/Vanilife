@@ -20,6 +20,15 @@ interface WrackAccessor {
 
     suspend fun wrackTick(time: Long, level: Int, enchantments: EnchantmentAccessor)
 
+    /**
+     * Applies queued viewer changes, spawns and destructions without advancing the wracks.
+     *
+     * The action queue is bounded, so it must keep being drained while [wrackTick] is not called (e.g. while only
+     * visitors are on the island); otherwise it fills up and later actions, such as the owner becoming a viewer,
+     * are dropped.
+     */
+    suspend fun processWrackActions(time: Long)
+
     companion object {
         fun create(
             position: IslandPosition,
@@ -66,6 +75,10 @@ private class WrackAccessorImpl(
             spawnTick(time, level, enchantments)
         }
 
+        processWrackActions(time)
+    }
+
+    override suspend fun processWrackActions(time: Long) {
         while (true) {
             val action = channel.tryReceive().getOrNull() ?: break
             when (action) {
