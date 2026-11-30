@@ -66,6 +66,24 @@ object IslandFonts {
                 ascent = 8,
                 height = 9,
             ),
+            PackBitmapFontProvider(
+                file = Key.key("gui/sprites/icon/search.png"),
+                chars = listOf(IslandIcons.SEARCH.toString()),
+                ascent = 8,
+                height = 9,
+            ),
+            PackBitmapFontProvider(
+                file = Key.key(Vanilife.NAMESPACE, "icon/island/travel_ticket.png"),
+                chars = listOf(IslandIcons.TRAVEL_TICKET.toString()),
+                ascent = 8,
+                height = 9,
+            ),
+            PackBitmapFontProvider(
+                file = Key.key(Vanilife.NAMESPACE, "icon/island/visitors.png"),
+                chars = listOf(IslandIcons.VISITORS.toString()),
+                ascent = 8,
+                height = 9,
+            ),
         )
     )
 
@@ -216,6 +234,9 @@ object IslandFonts {
         val SKY_COLOR: Char = nextChar()
         val SPAWN_LOCATION: Char = nextChar()
         val TRAVEL: Char = nextChar()
+        val SEARCH: Char = nextChar()
+        val TRAVEL_TICKET: Char = nextChar()
+        val VISITORS: Char = nextChar()
     }
 
     object LevelIcons : CharCodeFactory() {

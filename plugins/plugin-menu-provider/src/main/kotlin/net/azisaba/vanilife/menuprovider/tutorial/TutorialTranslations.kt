@@ -218,8 +218,11 @@ object TutorialTranslations {
                 "Your island and island level",
                 Translation.literal("This island is yours. Only you can place or break blocks here."),
                 Translation.literal(
-                    "Harvesting crops, chopping logs and placing building blocks earn island score. " +
-                        "From level 5 breeding animals counts too, and from level 10 visiting other islands."
+                    "Harvesting crops, chopping logs, placing building blocks, fishing and eating meals on your island " +
+                        "earn island score. From level 5 breeding animals counts too, and from level 10 visiting other islands."
+                ),
+                Translation.literal(
+                    "Fish and meals in their peak season earn extra score, and so do seasonal vegetables and fruits you harvest."
                 ),
                 Translation.literal(
                     "Repeating the same action earns less and less score, but it recovers over time. " +
@@ -447,9 +450,10 @@ object TutorialTranslations {
                 "島と島レベル",
                 Translation.literal("この島はあなただけの島です。島のブロックはあなたしか置いたり壊したりできません。"),
                 Translation.literal(
-                    "作物の収穫・原木の伐採・建築ブロックの設置で島スコアが貯まります。" +
+                    "作物の収穫・原木の伐採・建築ブロックの設置・島での釣りや食事で島スコアが貯まります。" +
                         "島レベル5からは動物の繁殖、10からはほかの島の訪問でもスコアが入ります。"
                 ),
+                Translation.literal("旬の魚や料理はスコアが多めにもらえます。旬の野菜や果物を収穫したときもスコアが入ります。"),
                 Translation.literal("同じ行動ばかり続けるとスコアが減っていきますが、時間がたつと回復します。いろいろな遊びを少しずつ楽しむのがコツです。"),
                 Translation.literal("スコアが貯まると島レベルが上がり、新しい機能が解放されます："),
             )

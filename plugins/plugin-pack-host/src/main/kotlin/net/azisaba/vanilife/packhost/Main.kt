@@ -25,6 +25,8 @@ import net.azisaba.vanilife.fishing.FishingModels
 import net.azisaba.vanilife.fishing.FishingTranslations
 import net.azisaba.vanilife.forestry.ForestryTranslations
 import net.azisaba.vanilife.island.IslandFonts
+import net.azisaba.vanilife.island.IslandItemModels
+import net.azisaba.vanilife.island.IslandModels
 import net.azisaba.vanilife.island.IslandSoundEvents
 import net.azisaba.vanilife.island.IslandTranslations
 import net.azisaba.vanilife.island.dragon.DragonTranslations
@@ -183,6 +185,8 @@ internal class Main : JavaPlugin() {
                 MiningItemModels.FROZEN_RAW_GOLD to MiningItemModels.frozenRawGold()
                 MiningItemModels.FROZEN_RAW_IRON to MiningItemModels.frozenRawIron()
                 MiningItemModels.FROZEN_REDSTONE to MiningItemModels.frozenRedstone()
+
+                IslandItemModels.TRAVEL_TICKET to IslandItemModels.travelTicket()
             }
 
             lang {
@@ -305,6 +309,8 @@ internal class Main : JavaPlugin() {
                 MiningModels.FROZEN_RAW_GOLD to MiningModels.frozenRawGold()
                 MiningModels.FROZEN_RAW_IRON to MiningModels.frozenRawIron()
                 MiningModels.FROZEN_REDSTONE to MiningModels.frozenRedstone()
+
+                IslandModels.TRAVEL_TICKET to IslandModels.travelTicket()
             }
 
             sounds {
