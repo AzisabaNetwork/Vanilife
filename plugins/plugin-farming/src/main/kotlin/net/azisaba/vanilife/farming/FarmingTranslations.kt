@@ -32,6 +32,6 @@ object FarmingTranslations {
         ENCHANTMENT_VANILIFE_NO_CROP_TRAMPLE to Translation.literal("畑保護"),
         ENCHANTMENT_VANILIFE_POTATO_AUTO_REPLANT to Translation.literal("収穫（ジャガイモ）"),
         ENCHANTMENT_VANILIFE_WHEAT_AUTO_REPLANT to Translation.literal("収穫（小麦）"),
-        ITEM_VANILIFE_FERTILIZER  to Translation.literal("肥料"),
+        ITEM_VANILIFE_FERTILIZER to Translation.literal("肥料"),
     )
 }

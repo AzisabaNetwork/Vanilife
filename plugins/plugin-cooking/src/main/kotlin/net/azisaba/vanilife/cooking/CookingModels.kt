@@ -226,5 +226,4 @@ object CookingModels {
     fun udon(): PackModel = PackModel.item(Key.key(Vanilife.NAMESPACE, "item/udon"))
 
     fun yakisoba(): PackModel = PackModel.item(Key.key(Vanilife.NAMESPACE, "item/yakisoba"))
-
 }
