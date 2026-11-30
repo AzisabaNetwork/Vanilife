@@ -11,6 +11,8 @@ import net.azisaba.vanilife.island.leveling.LevelingConfiguration
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
 import net.azisaba.vanilife.island.likes.IslandLikes
 import net.azisaba.vanilife.island.moon.MoonViewing
+import net.azisaba.vanilife.island.taketori.FiveTreasures
+import net.azisaba.vanilife.island.taketori.FiveTreasuresListener
 import net.azisaba.vanilife.island.wrack.WrackType
 import net.azisaba.vanilife.reloadableConfig
 import org.bukkit.plugin.Plugin
@@ -44,6 +46,7 @@ internal class Main : JavaPlugin() {
 
         val cacheMap = IslandCacheMap(database, plugin = this, wrackConfig = config.map(Configuration::wrack))
         val dragonService = DragonService(this, cacheMap, database, config.map(Configuration::dragon))
+        val fiveTreasures = FiveTreasures(this, cacheMap)
         val ticker = IslandTicker(
             this,
             cacheMap,
@@ -70,6 +73,7 @@ internal class Main : JavaPlugin() {
         }
 
         setupEventListeners(koinApp.koin)
+        server.pluginManager.registerEvents(FiveTreasuresListener(fiveTreasures, config.map(Configuration::fiveTreasures)), this)
         setupIslandBetterHudPlaceholders()
 
         dragonService.resetIfSeasonChanged()
@@ -77,6 +81,7 @@ internal class Main : JavaPlugin() {
             LifecycleEvents.COMMANDS.newHandler { event ->
                 event.registrar().register(DragonCommand(this, cacheMap, dragonService).create(), "Dragon-Island commands")
                 event.registrar().register(IslandLikes.command(this), "Like the island you are visiting")
+                event.registrar().register(fiveTreasures.command(), "Show the five impossible treasures you found")
             }
         )
     }

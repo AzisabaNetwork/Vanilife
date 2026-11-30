@@ -26,6 +26,7 @@ object IslandTranslations {
     const val DIALOG_VANILIFE_ISLAND_INFO_STAY_TIME: String = "dialog.vanilife.island_info.stay_time"
     const val DIALOG_VANILIFE_ISLAND_INFO_DURATION: String = "dialog.vanilife.island_info.duration"
     const val DIALOG_VANILIFE_ISLAND_INFO_SCORE_HINT: String = "dialog.vanilife.island_info.score_hint"
+    const val DIALOG_VANILIFE_ISLAND_INFO_FIVE_TREASURES: String = "dialog.vanilife.island_info.five_treasures"
 
     const val DIALOG_VANILIFE_TRAVEL: String = "dialog.vanilife.travel"
     const val DIALOG_VANILIFE_TRAVEL_DESCRIPTION: String = "dialog.vanilife.travel.description"
@@ -50,6 +51,13 @@ object IslandTranslations {
     const val DIALOG_VANILIFE_TRAVEL_TICKET_USE_YES: String = "dialog.vanilife.travel_ticket_use.yes"
 
     const val ITEM_VANILIFE_TRAVEL_TICKET: String = "item.vanilife.travel_ticket"
+    const val ITEM_VANILIFE_STONE_BEGGING_BOWL: String = "item.vanilife.stone_begging_bowl"
+    const val ITEM_VANILIFE_JEWELED_BRANCH: String = "item.vanilife.jeweled_branch"
+    const val ITEM_VANILIFE_FIRE_RAT_ROBE: String = "item.vanilife.fire_rat_robe"
+    const val ITEM_VANILIFE_DRAGON_NECK_JEWEL: String = "item.vanilife.dragon_neck_jewel"
+    const val ITEM_VANILIFE_SWALLOW_COWRY: String = "item.vanilife.swallow_cowry"
+    const val ITEM_VANILIFE_FEATHER_ROBE: String = "item.vanilife.feather_robe"
+    const val ITEM_VANILIFE_FEATHER_ROBE_LORE: String = "item.vanilife.feather_robe.lore"
 
     const val ISLAND_FEATURE_VISIT_OTHER_ISLANDS: String = "island.feature.visit_other_islands"
     const val ISLAND_FEATURE_CUSTOM_SPAWN_POINT: String = "island.feature.custom_spawn_point"
@@ -80,6 +88,18 @@ object IslandTranslations {
     const val ISLAND_MOON_VIEWED_ACTION_BAR: String = "island.moon.viewed.action_bar"
     const val ISLAND_MOON_VIEWED: String = "island.moon.viewed"
     const val ISLAND_MOON_GATHERING: String = "island.moon.gathering"
+
+    const val ISLAND_GLOWING_BAMBOO: String = "island.glowing_bamboo"
+    const val ISLAND_FIVE_TREASURES_INTRO: String = "island.five_treasures.intro"
+    const val ISLAND_FIVE_TREASURES_FOUND: String = "island.five_treasures.found"
+    const val ISLAND_FIVE_TREASURES_FOUND_AGAIN: String = "island.five_treasures.found_again"
+    const val ISLAND_FIVE_TREASURES_FOUND_BROADCAST: String = "island.five_treasures.found.broadcast"
+    const val ISLAND_FIVE_TREASURES_COMPLETE: String = "island.five_treasures.complete"
+    const val ISLAND_FIVE_TREASURES_COMPLETE_BROADCAST: String = "island.five_treasures.complete.broadcast"
+    const val ISLAND_FIVE_TREASURES_TITLE: String = "island.five_treasures.title"
+
+    /** Followed by `.<treasure>`; see [net.azisaba.vanilife.island.taketori.FiveTreasure.hintKey]. */
+    const val ISLAND_FIVE_TREASURES_HINT_PREFIX: String = "island.five_treasures.hint"
 
     fun us(): PackLanguage = mapOf(
         DIALOG_VANILIFE_DISPLAY_NAME to Translation.literal("Change island's name"),
@@ -172,6 +192,35 @@ object IslandTranslations {
             Translation.placeholder() + Translation.literal(")"),
         ISLAND_MOON_GATHERING to Translation.literal("☽ ") + Translation.placeholder() +
             Translation.literal(" viewed the moon too. Moon-viewers on this island tonight: ") + Translation.placeholder(),
+        ITEM_VANILIFE_STONE_BEGGING_BOWL to Translation.literal("Stone Begging Bowl"),
+        ITEM_VANILIFE_JEWELED_BRANCH to Translation.literal("Jeweled Branch of Hōrai"),
+        ITEM_VANILIFE_FIRE_RAT_ROBE to Translation.literal("Robe of Fire-Rat Fur"),
+        ITEM_VANILIFE_DRAGON_NECK_JEWEL to Translation.literal("Jewel from a Dragon's Neck"),
+        ITEM_VANILIFE_SWALLOW_COWRY to Translation.literal("Swallow's Cowry Shell"),
+        ITEM_VANILIFE_FEATHER_ROBE to Translation.literal("Feather Robe of Heaven"),
+        ITEM_VANILIFE_FEATHER_ROBE_LORE to Translation.literal("Granted to one who found all five impossible treasures"),
+        DIALOG_VANILIFE_ISLAND_INFO_FIVE_TREASURES to Translation.literal("✦ The owner of this island found all five impossible treasures"),
+        ISLAND_GLOWING_BAMBOO to Translation.literal("The bamboo glowed, and gold spilled out of it!"),
+        ISLAND_FIVE_TREASURES_INTRO to Translation.literal(
+            "Legend tells of five impossible treasures hidden somewhere in this world. Can you find them all? " +
+                "Check your progress with /treasures."
+        ),
+        ISLAND_FIVE_TREASURES_FOUND to Translation.literal("You found the ") + Translation.placeholder() +
+            Translation.literal("! (Five treasures: ") + Translation.placeholder() + Translation.literal("/") +
+            Translation.placeholder() + Translation.literal(")"),
+        ISLAND_FIVE_TREASURES_FOUND_AGAIN to Translation.literal("You found another ") + Translation.placeholder() + Translation.literal("."),
+        ISLAND_FIVE_TREASURES_FOUND_BROADCAST to Translation.placeholder() + Translation.literal(" found the ") +
+            Translation.placeholder() + Translation.literal("!"),
+        ISLAND_FIVE_TREASURES_COMPLETE to Translation.literal("Your island now bears the mark of the five treasures (✦)."),
+        ISLAND_FIVE_TREASURES_COMPLETE_BROADCAST to Translation.placeholder() +
+            Translation.literal(" found all five impossible treasures! A feather robe of heaven drifted down from the sky."),
+        ISLAND_FIVE_TREASURES_TITLE to Translation.literal("Five Impossible Treasures (") + Translation.placeholder() +
+            Translation.literal("/") + Translation.placeholder() + Translation.literal(")"),
+        "$ISLAND_FIVE_TREASURES_HINT_PREFIX.stone_begging_bowl" to Translation.literal("Sleeps deep in the stone of the resource world"),
+        "$ISLAND_FIVE_TREASURES_HINT_PREFIX.jeweled_branch" to Translation.literal("Hidden inside a glowing bamboo"),
+        "$ISLAND_FIVE_TREASURES_HINT_PREFIX.fire_rat_robe" to Translation.literal("Comes out of a furnace fire now and then"),
+        "$ISLAND_FIVE_TREASURES_HINT_PREFIX.dragon_neck_jewel" to Translation.literal("Held by the Ender Dragon defeated on an island"),
+        "$ISLAND_FIVE_TREASURES_HINT_PREFIX.swallow_cowry" to Translation.literal("Rarely caught while fishing"),
     )
 
     fun jp(): PackLanguage = mapOf(
@@ -262,5 +311,34 @@ object IslandTranslations {
             Translation.placeholder() + Translation.literal(" 回）"),
         ISLAND_MOON_GATHERING to Translation.literal("☽ ") + Translation.placeholder() +
             Translation.literal(" さんもお月見をしました。今夜この島で月を見た人：") + Translation.placeholder() + Translation.literal(" 人"),
+        ITEM_VANILIFE_STONE_BEGGING_BOWL to Translation.literal("仏の御石の鉢"),
+        ITEM_VANILIFE_JEWELED_BRANCH to Translation.literal("蓬莱の玉の枝"),
+        ITEM_VANILIFE_FIRE_RAT_ROBE to Translation.literal("火鼠の皮衣"),
+        ITEM_VANILIFE_DRAGON_NECK_JEWEL to Translation.literal("龍の首の珠"),
+        ITEM_VANILIFE_SWALLOW_COWRY to Translation.literal("燕の子安貝"),
+        ITEM_VANILIFE_FEATHER_ROBE to Translation.literal("天の羽衣"),
+        ITEM_VANILIFE_FEATHER_ROBE_LORE to Translation.literal("五つの難題をすべて果たした者に贈られる"),
+        DIALOG_VANILIFE_ISLAND_INFO_FIVE_TREASURES to Translation.literal("✦ この島の主は五つの難題を果たしました"),
+        ISLAND_GLOWING_BAMBOO to Translation.literal("竹が光り、中から黄金がこぼれ出た！"),
+        ISLAND_FIVE_TREASURES_INTRO to Translation.literal(
+            "この世界のどこかに、「五つの難題」と呼ばれる伝説の宝が眠っているらしい。すべて見つけ出せるだろうか？" +
+                "進み具合は /treasures で確認できます。"
+        ),
+        ISLAND_FIVE_TREASURES_FOUND to Translation.literal("「") + Translation.placeholder() +
+            Translation.literal("」を手に入れた！（五つの難題 ") + Translation.placeholder() + Translation.literal("/") +
+            Translation.placeholder() + Translation.literal("）"),
+        ISLAND_FIVE_TREASURES_FOUND_AGAIN to Translation.literal("また「") + Translation.placeholder() + Translation.literal("」を見つけた。"),
+        ISLAND_FIVE_TREASURES_FOUND_BROADCAST to Translation.placeholder() + Translation.literal(" さんが「") +
+            Translation.placeholder() + Translation.literal("」を手に入れました！"),
+        ISLAND_FIVE_TREASURES_COMPLETE to Translation.literal("あなたの島に五宝の印（✦）がつきました。"),
+        ISLAND_FIVE_TREASURES_COMPLETE_BROADCAST to Translation.placeholder() +
+            Translation.literal(" さんが五つの難題をすべて果たしました！天から羽衣が舞い降りました。"),
+        ISLAND_FIVE_TREASURES_TITLE to Translation.literal("五つの難題（") + Translation.placeholder() +
+            Translation.literal("/") + Translation.placeholder() + Translation.literal("）"),
+        "$ISLAND_FIVE_TREASURES_HINT_PREFIX.stone_begging_bowl" to Translation.literal("資源ワールドの石の奥深くに眠っている"),
+        "$ISLAND_FIVE_TREASURES_HINT_PREFIX.jeweled_branch" to Translation.literal("光る竹の中に隠れている"),
+        "$ISLAND_FIVE_TREASURES_HINT_PREFIX.fire_rat_robe" to Translation.literal("かまどの火の中から、ときどき出てくる"),
+        "$ISLAND_FIVE_TREASURES_HINT_PREFIX.dragon_neck_jewel" to Translation.literal("島で倒したエンダードラゴンが持っている"),
+        "$ISLAND_FIVE_TREASURES_HINT_PREFIX.swallow_cowry" to Translation.literal("釣りをしていると、まれにかかる"),
     )
 }

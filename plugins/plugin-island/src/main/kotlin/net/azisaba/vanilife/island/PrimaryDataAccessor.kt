@@ -17,7 +17,13 @@ interface PrimaryDataAccessor {
 
     val displayName: Component
 
+    /** Whether the owner found all five impossible treasures, shown as a mark next to the island's level. */
+    val fiveTreasures: Boolean
+
     suspend fun displayName(displayName: Component)
+
+    /** Marks the island's owner as having found all five impossible treasures. */
+    suspend fun completeFiveTreasures()
 
     @ApiStatus.Internal
     suspend fun bootstrapPrimaryData()
@@ -36,6 +42,9 @@ private class PrimaryDataAccessorImpl(override val position: IslandPosition, pri
     override val displayName: Component
         get() = requireLoaded().displayName
 
+    override val fiveTreasures: Boolean
+        get() = requireLoaded().fiveTreasures
+
     private var cacheData: CacheData? = null
 
     private val positionId: Long = position.toLong()
@@ -48,18 +57,27 @@ private class PrimaryDataAccessorImpl(override val position: IslandPosition, pri
         cacheData = requireLoaded().copy(displayName = displayName)
     }
 
+    override suspend fun completeFiveTreasures() = suspendTransaction(database) {
+        requireLoaded()
+        IslandsTable.update(where = { IslandsTable.id eq positionId }) {
+            it[IslandsTable.fiveTreasures] = true
+        }
+        cacheData = requireLoaded().copy(fiveTreasures = true)
+    }
+
     override suspend fun bootstrapPrimaryData() = suspendTransaction(database) {
-        val row = IslandsTable.select(IslandsTable.owner, IslandsTable.displayName)
+        val row = IslandsTable.select(IslandsTable.owner, IslandsTable.displayName, IslandsTable.fiveTreasures)
             .where { IslandsTable.id eq positionId }
             .single()
         cacheData = CacheData(
             owner = row[IslandsTable.owner],
             displayName = row[IslandsTable.displayName],
+            fiveTreasures = row[IslandsTable.fiveTreasures],
         )
     }
 
     private fun requireLoaded(): CacheData =
         cacheData ?: throw IllegalStateException("Primary data has not yet been loaded")
 
-    private data class CacheData(val owner: UUID, val displayName: Component)
+    private data class CacheData(val owner: UUID, val displayName: Component, val fiveTreasures: Boolean)
 }
