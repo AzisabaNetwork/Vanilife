@@ -193,6 +193,13 @@ object CookingRecipes {
             }
         )
         server.addRecipe(
+            shapeless("tsukimi_dango", ItemStack.of(CookingItems.TSUKIMI_DANGO, 3)) {
+                addIngredient(exact(CookingItems.RICE))
+                addIngredient(exact(CookingItems.RICE))
+                addIngredient(Material.SUGAR)
+            }
+        )
+        server.addRecipe(
             shapeless("sausage", ItemStack.of(CookingItems.SAUSAGE, 2)) {
                 addIngredient(Material.PORKCHOP)
                 addIngredient(exact(CookingItems.CHILI_PEPPER))

@@ -179,6 +179,16 @@ sealed interface ScoreSource {
                 ),
                 targetLevel = IslandLevelPredicate.Always,
             ),
+            Key.key(Vanilife.NAMESPACE, "moon_viewing") to MoonViewing(
+                // Each player can view the moon once per full-moon night, so this only damps very large gatherings
+                rule = ScoringRule(
+                    baseScore = 300.0,
+                    minMultiplier = 0.3,
+                    decayCount = 20,
+                    recoveryDuration = 30.minutes,
+                ),
+                targetLevel = IslandLevelPredicate.Always,
+            ),
         )
     }
 
@@ -282,5 +292,25 @@ sealed interface ScoreSource {
     ) : ScoreSource {
         fun containsItem(item: ItemStack): Boolean =
             item.serverItem()?.category()?.let { it in categories } == true && item.isInPeakSeason()
+    }
+
+    /**
+     * Viewing the moon from the island on a real-world full-moon night, once per player and night.
+     * Each player who already viewed the moon on the same island that night adds [companionBonus] to the multiplier,
+     * up to [maxCompanionBonus], and the harvest moon multiplies the score by [harvestMoonMultiplier].
+     */
+    @Serializable
+    @SerialName("MoonViewing")
+    data class MoonViewing(
+        val companionBonus: Double = 0.5,
+        val maxCompanionBonus: Double = 2.0,
+        val harvestMoonMultiplier: Double = 2.0,
+        override val rule: ScoringRule,
+        override val targetLevel: IslandLevelPredicate,
+    ) : ScoreSource {
+        fun bonusMultiplier(companions: Int, harvestMoon: Boolean): Double {
+            val gathering = 1.0 + (companionBonus * companions).coerceIn(0.0, maxCompanionBonus)
+            return if (harvestMoon) gathering * harvestMoonMultiplier else gathering
+        }
     }
 }

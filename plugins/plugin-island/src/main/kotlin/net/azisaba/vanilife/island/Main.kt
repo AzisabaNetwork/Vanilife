@@ -10,6 +10,7 @@ import net.azisaba.vanilife.island.dragon.DragonService
 import net.azisaba.vanilife.island.leveling.LevelingConfiguration
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
 import net.azisaba.vanilife.island.likes.IslandLikes
+import net.azisaba.vanilife.island.moon.MoonViewing
 import net.azisaba.vanilife.island.wrack.WrackType
 import net.azisaba.vanilife.reloadableConfig
 import org.bukkit.plugin.Plugin
@@ -63,6 +64,7 @@ internal class Main : JavaPlugin() {
                     single<IslandTicker> { ticker } onClose { it?.close() }
                     single<IslandCacheMap> { cacheMap }
                     single<DragonService> { dragonService }
+                    single<MoonViewing> { MoonViewing(this@Main) } onClose { it?.close() }
                 },
             )
         }

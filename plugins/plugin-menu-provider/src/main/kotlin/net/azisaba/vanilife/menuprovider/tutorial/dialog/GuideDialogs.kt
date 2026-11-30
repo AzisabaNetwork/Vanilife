@@ -33,6 +33,7 @@ internal object GuideDialogs {
     private const val BODY_WIDTH: Int = 300
     private val STARS_ICON: Key = Key.key("block/beacon")
     private val LIKES_ICON: Key = Key.key("block/pink_tulip")
+    private val MOON_ICON: Key = Key.key("block/pearlescent_froglight_top")
 
     val TITLE: Component = Component.text()
         .append(sprite(Key.key("block/bookshelf")))
@@ -108,6 +109,12 @@ internal object GuideDialogs {
                 add(
                     DialogBody.plainMessage(
                         paragraph(LIKES_ICON, Component.translatable(TutorialTranslations.DIALOG_VANILIFE_GUIDE_ISLAND_LIKES)),
+                        BODY_WIDTH,
+                    )
+                )
+                add(
+                    DialogBody.plainMessage(
+                        paragraph(MOON_ICON, Component.translatable(TutorialTranslations.DIALOG_VANILIFE_GUIDE_ISLAND_MOON)),
                         BODY_WIDTH,
                     )
                 )
