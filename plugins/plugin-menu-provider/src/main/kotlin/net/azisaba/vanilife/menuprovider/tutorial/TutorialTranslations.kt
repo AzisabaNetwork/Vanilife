@@ -46,6 +46,7 @@ object TutorialTranslations {
     const val DIALOG_VANILIFE_GUIDE_ISLAND_LIKES: String = "dialog.vanilife.guide.island.likes"
     const val DIALOG_VANILIFE_GUIDE_ISLAND_MOON: String = "dialog.vanilife.guide.island.moon"
     const val DIALOG_VANILIFE_GUIDE_ISLAND_FIVE_TREASURES: String = "dialog.vanilife.guide.island.five_treasures"
+    const val DIALOG_VANILIFE_GUIDE_ISLAND_GATHERING: String = "dialog.vanilife.guide.island.gathering"
 
     const val TUTORIAL_VANILIFE_BOSSBAR: String = "tutorial.vanilife.bossbar"
     const val TUTORIAL_VANILIFE_STEP_CLEAR: String = "tutorial.vanilife.step_clear"
@@ -259,6 +260,13 @@ object TutorialTranslations {
                 "Now and then, bamboo you cut on your island glows and spills gold. Legend also tells of five impossible treasures, " +
                     "each found in a different part of island life. Check your progress and hints with /treasures; " +
                     "find all five to mark your island with ✦."
+            )
+        )
+        add(
+            DIALOG_VANILIFE_GUIDE_ISLAND_GATHERING to Translation.literal(
+                "Open a gathering from Gatherings in the menu (or /gathering) to invite everyone to your island for an hour, " +
+                    "whatever their island level; visits and likes score more meanwhile. " +
+                    "To join a friend, ask with /meet <name> and they can welcome you to the island they are on."
             )
         )
         addAll(
@@ -518,6 +526,13 @@ object TutorialTranslations {
                 "島で竹を切っていると、ときどき竹が光って黄金がこぼれ出ます。この世界には「五つの難題」と呼ばれる伝説の宝もあり、" +
                     "それぞれ島の暮らしの別々の場面で見つかります。進み具合とヒントは /treasures で確認でき、" +
                     "五つすべて見つけると島に ✦ の印がつきます。"
+            )
+        )
+        add(
+            DIALOG_VANILIFE_GUIDE_ISLAND_GATHERING to Translation.literal(
+                "メニューの「集い」（または /gathering）で集いを開くと、1時間のあいだ島レベルに関係なくだれでもあなたの島に来られます。" +
+                    "その間は訪問といいねのスコアが増えます。フレンドのいる島へ行きたいときは /meet <名前> でお願いすると、" +
+                    "相手が今いる島に迎えてくれます。"
             )
         )
         addAll(

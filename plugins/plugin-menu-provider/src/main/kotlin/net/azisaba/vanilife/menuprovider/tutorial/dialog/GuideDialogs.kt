@@ -35,6 +35,7 @@ internal object GuideDialogs {
     private val LIKES_ICON: Key = Key.key("block/pink_tulip")
     private val MOON_ICON: Key = Key.key("block/pearlescent_froglight_top")
     private val TREASURES_ICON: Key = Key.key("block/bamboo_stalk")
+    private val GATHERING_ICON: Key = Key.key("block/campfire_log_lit")
 
     val TITLE: Component = Component.text()
         .append(sprite(Key.key("block/bookshelf")))
@@ -122,6 +123,12 @@ internal object GuideDialogs {
                 add(
                     DialogBody.plainMessage(
                         paragraph(TREASURES_ICON, Component.translatable(TutorialTranslations.DIALOG_VANILIFE_GUIDE_ISLAND_FIVE_TREASURES)),
+                        BODY_WIDTH,
+                    )
+                )
+                add(
+                    DialogBody.plainMessage(
+                        paragraph(GATHERING_ICON, Component.translatable(TutorialTranslations.DIALOG_VANILIFE_GUIDE_ISLAND_GATHERING)),
                         BODY_WIDTH,
                     )
                 )
