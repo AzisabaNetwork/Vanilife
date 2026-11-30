@@ -10,6 +10,7 @@ import io.papermc.paper.registry.data.dialog.DialogRegistryEntry
 import io.papermc.paper.registry.data.dialog.action.DialogAction
 import io.papermc.paper.registry.data.dialog.type.DialogType
 import net.azisaba.vanilife.enchanting.dialog.EnchantmentsDialog
+import net.azisaba.vanilife.fishing.book.FishBookDialog
 import net.azisaba.vanilife.island.dialog.TravelDialog
 import net.azisaba.vanilife.island.ownedIsland
 import net.azisaba.vanilife.menuprovider.MenuProviderDialogs
@@ -115,6 +116,7 @@ internal object MenuDialog : KoinComponent {
                         trashButton(),
                         storageButton(),
                         enchantments(),
+                        fishBook(),
                         settingsButton(),
                         discordButton(),
                     )
@@ -180,6 +182,22 @@ internal object MenuDialog : KoinComponent {
                     plugin.launch {
                         val island = player.ownedIsland()
                         audience.showDialog(EnchantmentsDialog.create(island))
+                    }
+                },
+                ClickCallback.Options.builder()
+                    .uses(ClickCallback.UNLIMITED_USES)
+                    .build()
+            )
+        )
+        .build()
+
+    private fun fishBook(): ActionButton = ActionButton.builder(FishBookDialog.TITLE)
+        .action(
+            DialogAction.customClick(
+                { _, audience ->
+                    val player = audience as? Player ?: return@customClick
+                    plugin.launch(plugin.entityDispatcher(player)) {
+                        player.showDialog(FishBookDialog.create(player))
                     }
                 },
                 ClickCallback.Options.builder()

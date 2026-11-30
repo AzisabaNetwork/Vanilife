@@ -4,6 +4,10 @@ import net.azisaba.packed.lang.PackLanguage
 import net.azisaba.packed.lang.Translation
 
 object FishingTranslations {
+    const val DIALOG_VANILIFE_FISH_BOOK: String = "dialog.vanilife.fish_book"
+    const val DIALOG_VANILIFE_FISH_BOOK_SUMMARY: String = "dialog.vanilife.fish_book.summary"
+    const val DIALOG_VANILIFE_FISH_BOOK_RECORD: String = "dialog.vanilife.fish_book.record"
+    const val CHAT_VANILIFE_FISH_BOOK_NEW_ENTRY: String = "chat.vanilife.fish_book.new_entry"
     const val FISH_VANILIFE_CLAM: String = "fish.vanilife.clam"
     const val FISH_VANILIFE_CRUCIAN_CARP: String = "fish.vanilife.crucian_carp"
     const val FISH_VANILIFE_EEL: String = "fish.vanilife.eel"
@@ -42,6 +46,11 @@ object FishingTranslations {
     const val ITEM_VANILIFE_YELLOWTAIL: String = "item.vanilife.yellowtail"
 
     fun us(): PackLanguage = mapOf(
+        DIALOG_VANILIFE_FISH_BOOK to Translation.literal("Fish Book"),
+        DIALOG_VANILIFE_FISH_BOOK_SUMMARY to Translation.literal("Species caught: ") + Translation.placeholder(),
+        DIALOG_VANILIFE_FISH_BOOK_RECORD to Translation.literal("Caught ") + Translation.placeholder() +
+            Translation.literal(" · first on ") + Translation.placeholder(),
+        CHAT_VANILIFE_FISH_BOOK_NEW_ENTRY to Translation.literal("New entry in your Fish Book: ") + Translation.placeholder(),
         FISH_VANILIFE_CLAM to Translation.literal("Clam"),
         FISH_VANILIFE_CRUCIAN_CARP to Translation.literal("Crucian Carp"),
         FISH_VANILIFE_EEL to Translation.literal("Eel"),
@@ -81,6 +90,11 @@ object FishingTranslations {
     )
 
     fun jp(): PackLanguage = mapOf(
+        DIALOG_VANILIFE_FISH_BOOK to Translation.literal("釣り図鑑"),
+        DIALOG_VANILIFE_FISH_BOOK_SUMMARY to Translation.literal("釣った魚：") + Translation.placeholder() + Translation.literal("種"),
+        DIALOG_VANILIFE_FISH_BOOK_RECORD to Translation.literal("釣った数 ") + Translation.placeholder() +
+            Translation.literal("匹・初めて釣った日 ") + Translation.placeholder(),
+        CHAT_VANILIFE_FISH_BOOK_NEW_ENTRY to Translation.literal("釣り図鑑に「") + Translation.placeholder() + Translation.literal("」が登録されました！"),
         FISH_VANILIFE_CLAM to Translation.literal("アサリ"),
         FISH_VANILIFE_CRUCIAN_CARP to Translation.literal("フナ"),
         FISH_VANILIFE_EEL to Translation.literal("うなぎ"),

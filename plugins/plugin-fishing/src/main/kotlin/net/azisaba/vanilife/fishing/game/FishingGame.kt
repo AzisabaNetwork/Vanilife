@@ -1,5 +1,6 @@
 package net.azisaba.vanilife.fishing.game
 
+import com.github.shynixn.mccoroutine.folia.entityDispatcher
 import com.github.shynixn.mccoroutine.folia.launch
 import com.github.shynixn.mccoroutine.folia.regionDispatcher
 import io.github.retrooper.packetevents.util.SpigotConversionUtil
@@ -7,11 +8,15 @@ import io.papermc.paper.registry.keys.SoundEventKeys
 import kotlinx.coroutines.withContext
 import net.azisaba.vanilife.fishing.FishType
 import net.azisaba.vanilife.fishing.FishingContext
+import net.azisaba.vanilife.fishing.FishingTranslations
+import net.azisaba.vanilife.fishing.book.FishingLog
 import net.azisaba.vanilife.fishing.loot
 import net.azisaba.vanilife.fishing.shadow.WrapperFishShadow
+import net.azisaba.vanilife.life.PlayerCatchFishEvent
 import net.kyori.adventure.bossbar.BossBar
 import net.kyori.adventure.sound.Sound
 import net.kyori.adventure.text.Component
+import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.Location
 import org.bukkit.inventory.EquipmentSlot
 import org.bukkit.inventory.ItemStack
@@ -105,6 +110,7 @@ class FishingGame(val plugin: Plugin, val context: FishingContext) {
         val toPlayerVec = context.player.location.toVector().subtract(dropLocation.toVector())
 
         plugin.launch(plugin.regionDispatcher(dropLocation)) {
+            PlayerCatchFishEvent(context.player, reward.clone(), dropLocation.clone()).callEvent()
             dropLocation.world.dropItem(dropLocation, reward) { spawned ->
                 spawned.setCanMobPickup(false)
                 spawned.velocity = if (toPlayerVec.lengthSquared() > 1.0e-6) {
@@ -115,6 +121,18 @@ class FishingGame(val plugin: Plugin, val context: FishingContext) {
 
         plugin.launch(plugin.regionDispatcher(context.fishHook.location)) {
             context.fishHook.retrieve(EquipmentSlot.HAND)
+        }
+
+        plugin.launch(plugin.entityDispatcher(context.player)) {
+            if (FishingLog.record(context.player, fishType)) {
+                context.player.sendMessage(
+                    Component.translatable(
+                        FishingTranslations.CHAT_VANILIFE_FISH_BOOK_NEW_ENTRY,
+                        NamedTextColor.AQUA,
+                        Component.translatable(fishType, NamedTextColor.YELLOW),
+                    )
+                )
+            }
         }
     }
 

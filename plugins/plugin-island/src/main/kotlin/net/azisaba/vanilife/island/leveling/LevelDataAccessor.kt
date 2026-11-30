@@ -23,7 +23,12 @@ interface LevelDataAccessor {
 
     suspend fun score(score: Double)
 
-    suspend fun updateScore(source: ScoreSource)
+    /**
+     * Adds the score of [source] to this island.
+     *
+     * @param bonusMultiplier extra multiplier on top of the source's own rule, e.g. for items in their peak season
+     */
+    suspend fun updateScore(source: ScoreSource, bonusMultiplier: Double = 1.0)
 
     @ApiStatus.Internal
     suspend fun bootstrapLevelData()
@@ -68,8 +73,8 @@ private class LevelDataAccessorImpl(
         cacheData = requireLoaded().copy(score = score)
     }
 
-    override suspend fun updateScore(source: ScoreSource) = scoreMutex.withLock {
-        val give = scoringManager.computeScore(source)
+    override suspend fun updateScore(source: ScoreSource, bonusMultiplier: Double) = scoreMutex.withLock {
+        val give = scoringManager.computeScore(source) * bonusMultiplier
         val newScore = score + give
         score(newScore)
     }

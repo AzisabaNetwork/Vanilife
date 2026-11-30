@@ -1,16 +1,20 @@
 package net.azisaba.vanilife.island.listener
 
 import com.github.shynixn.mccoroutine.folia.launch
+import net.azisaba.vanilife.event.BlockDropLootEvent
 import net.azisaba.vanilife.island.cache.IslandCacheMap
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
+import net.azisaba.vanilife.life.PlayerCatchFishEvent
 import net.azisaba.vanilife.world.IslandPosition
 import net.azisaba.vanilife.world.IslandsWorld
 import org.bukkit.event.EventHandler
+import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.block.BlockBreakEvent
 import org.bukkit.event.block.BlockPlaceEvent
 import org.bukkit.event.entity.EntityBreedEvent
 import org.bukkit.event.player.PlayerHarvestBlockEvent
+import org.bukkit.event.player.PlayerItemConsumeEvent
 import org.bukkit.plugin.Plugin
 
 internal class ScoreSourceListener(private val cacheMap: IslandCacheMap, private val plugin: Plugin) : Listener {
@@ -83,6 +87,66 @@ internal class ScoreSourceListener(private val cacheMap: IslandCacheMap, private
             ScoreSource.byLevel(island.level)
                 .filterIsInstance<ScoreSource.Harvest>()
                 .filter { it.containsCrop(blockState) }
+                .forEach { source ->
+                    island.updateScore(source)
+                }
+        }
+    }
+
+    @EventHandler
+    fun onPlayerCatchFish(event: PlayerCatchFishEvent) {
+        if (event.location.world !is IslandsWorld) return
+
+        val item = event.item
+        val position = IslandPosition.fromPosition(event.location)
+
+        plugin.launch {
+            val island = cacheMap.lookup(position) ?: return@launch
+
+            ScoreSource.byLevel(island.level)
+                .filterIsInstance<ScoreSource.CatchFish>()
+                .forEach { source ->
+                    island.updateScore(source, source.bonusMultiplier(item))
+                }
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    fun onPlayerItemConsume(event: PlayerItemConsumeEvent) {
+        val location = event.player.location
+        if (location.world !is IslandsWorld) return
+
+        val item = event.item.clone()
+        if (item.serverItem() == null) return
+        val position = IslandPosition.fromPosition(location)
+
+        plugin.launch {
+            val island = cacheMap.lookup(position) ?: return@launch
+
+            ScoreSource.byLevel(island.level)
+                .filterIsInstance<ScoreSource.ConsumeItem>()
+                .filter { it.containsItem(item) }
+                .forEach { source ->
+                    island.updateScore(source, source.bonusMultiplier(item))
+                }
+        }
+    }
+
+    // MONITOR so that bonus drops added by other plugins (e.g. seasonal ingredients from cooking) are included
+    @EventHandler(priority = EventPriority.MONITOR)
+    fun onBlockDropLoot(event: BlockDropLootEvent) {
+        if (event.block.world !is IslandsWorld) return
+
+        val drops = event.drops.filter { it.serverItem() != null }.map { it.clone() }
+        if (drops.isEmpty()) return
+        val position = IslandPosition.fromPosition(event.block.location)
+
+        plugin.launch {
+            val island = cacheMap.lookup(position) ?: return@launch
+
+            ScoreSource.byLevel(island.level)
+                .filterIsInstance<ScoreSource.HarvestSeasonalItem>()
+                .filter { source -> drops.any(source::containsItem) }
                 .forEach { source ->
                     island.updateScore(source)
                 }
