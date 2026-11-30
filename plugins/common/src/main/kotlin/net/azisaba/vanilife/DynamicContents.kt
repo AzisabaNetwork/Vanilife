@@ -14,7 +14,6 @@ import kotlin.io.path.isDirectory
 import kotlin.io.path.isRegularFile
 import kotlin.io.path.readText
 import kotlin.io.path.walk
-import kotlin.io.path.writeText
 
 abstract class DynamicContents<T>(
     val name: String, private val lazySerializer: Lazy<KSerializer<T>>, private val yaml: Yaml = DEFAULT_YAML,
@@ -33,16 +32,11 @@ abstract class DynamicContents<T>(
             "Path is not a directory: $contentsRoot"
         }
 
-        val hasExistingFiles = contentsRoot.walk()
-            .any { it.isRegularFile() && it.extension == "yml" }
-
-        if (!hasExistingFiles) {
-            for ((key, entry) in defaultEntries()) {
-                val targetFile = contentsRoot.resolve(key.namespace()).resolve("${key.value()}.yml")
-                targetFile.parent?.createDirectories()
-                targetFile.writeText(yaml.encodeToString(lazySerializer.value, entry))
+        DefaultFiles(contentsRoot).sync(
+            defaultEntries().entries.associate { (key, entry) ->
+                "${key.namespace()}/${key.value()}.yml" to yaml.encodeToString(lazySerializer.value, entry)
             }
-        }
+        )
 
         val newMap = contentsRoot.walk()
             .filter { it.isRegularFile() && it.extension == "yml" }

@@ -1,14 +1,13 @@
 package net.azisaba.vanilife.npc.spawn
 
 import com.charleskorn.kaml.Yaml
+import net.azisaba.vanilife.DefaultFiles
 import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.npc.NpcType
 import net.kyori.adventure.key.Key
 import org.bukkit.plugin.Plugin
-import kotlin.io.path.createDirectories
 import kotlin.io.path.exists
 import kotlin.io.path.readText
-import kotlin.io.path.writeText
 
 internal class NpcSpawnRuleLoader(private val plugin: Plugin) {
     private var map: Map<NpcType, NpcSpawnRule?>? = null
@@ -31,19 +30,22 @@ internal class NpcSpawnRuleLoader(private val plugin: Plugin) {
 
     private fun loadRule(type: NpcType): NpcSpawnRule? {
         val spawnsDirectory = plugin.dataFolder.toPath().resolve(SPAWNS_DIRECTORY)
-        if (!spawnsDirectory.exists()) {
-            spawnsDirectory.createDirectories()
-        }
+        // Every type is synced at once so that the manifest always covers all default rules
+        DefaultFiles(spawnsDirectory, LEGACY_RULE_HASHES).sync(
+            NpcType.entries.mapNotNull { entry ->
+                defaultRuleFor(entry)?.let { rule ->
+                    fileName(entry) to Yaml.default.encodeToString(NpcSpawnRule.serializer(), rule)
+                }
+            }.toMap(),
+            restoreDeleted = true,
+        )
 
-        val rulePath = spawnsDirectory.resolve("${type.key.value()}.$EXTENSION")
-        if (!rulePath.exists()) {
-            val defaultRule = defaultRuleFor(type) ?: return null
-            rulePath.writeText(Yaml.default.encodeToString(NpcSpawnRule.serializer(), defaultRule))
-            return defaultRule
-        }
-
+        val rulePath = spawnsDirectory.resolve(fileName(type))
+        if (!rulePath.exists()) return null
         return Yaml.default.decodeFromString(NpcSpawnRule.serializer(), rulePath.readText())
     }
+
+    private fun fileName(type: NpcType): String = "${type.key.value()}.$EXTENSION"
 
     private fun defaultRuleFor(type: NpcType): NpcSpawnRule? = when (type) {
         NpcType.CAVEMAN -> NpcSpawnRule(
@@ -126,5 +128,13 @@ internal class NpcSpawnRuleLoader(private val plugin: Plugin) {
     private companion object {
         const val EXTENSION: String = "yaml"
         const val SPAWNS_DIRECTORY: String = "spawns"
+
+        // Rules that used to be distributed from plugin-configs/ and lack the Vanilife biomes added since
+        val LEGACY_RULE_HASHES: Map<String, Set<String>> = mapOf(
+            "caveman.yaml" to setOf("ad00670b829bbeee67de128c2116e40806c8967960d5f9b93830162f99525f57"),
+            "creeper.yaml" to setOf("6f1651ac9f36bc3e5b0186886c1ae4d15002d612fcd5136c0b04647ea67c3023"),
+            "ender.yaml" to setOf("87f453a41de7169db3107710f0c8ebd1f89f916dec3e911f99e916ae1520ea44"),
+            "neko.yaml" to setOf("181fcf1461d9f1d36bd1f21d2727d01e1e9813e3ec43b91d5408c3dfb114bd0f"),
+        )
     }
 }

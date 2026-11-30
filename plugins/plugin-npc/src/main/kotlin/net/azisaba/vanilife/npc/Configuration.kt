@@ -2,31 +2,23 @@ package net.azisaba.vanilife.npc
 
 import com.charleskorn.kaml.Yaml
 import kotlinx.serialization.Serializable
+import net.azisaba.vanilife.DefaultFiles
 import net.azisaba.vanilife.npc.spawn.NpcNaturalSpawner
-import java.nio.file.StandardOpenOption
-import kotlin.io.path.createDirectories
-import kotlin.io.path.exists
 import kotlin.io.path.readText
-import kotlin.io.path.writeText
 
 private val defaultYaml: Yaml = Yaml.default
 
 internal fun Main.yamlConfig(yaml: Yaml = defaultYaml): Configuration {
-    val path = dataFolder.toPath().resolve("config.yml")
-    if (!path.exists()) {
-        val content = yaml.encodeToString(Configuration.serializer(), Configuration())
-        path.parent?.createDirectories()
-        path.writeText(
-            content, options = arrayOf(
-                StandardOpenOption.CREATE,
-                StandardOpenOption.TRUNCATE_EXISTING,
-                StandardOpenOption.WRITE,
-            )
-        )
-    }
-    val pathContent = path.readText()
+    val dataFolder = dataFolder.toPath()
+    DefaultFiles(dataFolder).sync(
+        mapOf(CONFIG_FILE_NAME to yaml.encodeToString(Configuration.serializer(), Configuration())),
+        restoreDeleted = true,
+    )
+    val pathContent = dataFolder.resolve(CONFIG_FILE_NAME).readText()
     return yaml.decodeFromString(Configuration.serializer(), pathContent)
 }
+
+private const val CONFIG_FILE_NAME: String = "config.yml"
 
 @Serializable
 internal data class Configuration(

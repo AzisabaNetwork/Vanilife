@@ -5,13 +5,8 @@ import com.charleskorn.kaml.Yaml
 import com.charleskorn.kaml.YamlConfiguration
 import kotlinx.serialization.KSerializer
 import org.bukkit.plugin.Plugin
-import java.nio.file.Path
-import java.nio.file.StandardOpenOption
 import java.util.concurrent.atomic.AtomicReference
-import kotlin.io.path.createDirectories
-import kotlin.io.path.exists
 import kotlin.io.path.readText
-import kotlin.io.path.writeText
 
 const val DEFAULT_CONFIG_FILE_NAME: String = "config.yml"
 
@@ -40,18 +35,12 @@ class ReloadableConfiguration<T : Any>(
         ?: throw IllegalStateException("You are trying to access configuration too early")
 
     fun bootstrap(plugin: Plugin) {
-        val path = plugin.dataFolder.toPath().resolve(name)
-        if (!path.exists()) {
-            val content = yaml.encodeToString(serializer, default)
-            path.parent?.let(Path::createDirectories)
-            path.writeText(
-                content, options = arrayOf(
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.TRUNCATE_EXISTING,
-                    StandardOpenOption.WRITE
-                )
-            )
-        }
+        val dataFolder = plugin.dataFolder.toPath()
+        DefaultFiles(dataFolder).sync(
+            mapOf(name to yaml.encodeToString(serializer, default)),
+            restoreDeleted = true,
+        )
+        val path = dataFolder.resolve(name)
 
         val pathContent = path.readText()
         val config = yaml.decodeFromString(serializer, pathContent)
