@@ -4,6 +4,7 @@ import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents
 import net.azisaba.vanilife.ReloadableConfiguration
 import net.azisaba.vanilife.menuprovider.tutorial.TutorialCommands
 import net.azisaba.vanilife.menuprovider.tutorial.TutorialManager
+import net.azisaba.vanilife.menuprovider.wardrobe.Wardrobe
 import net.azisaba.vanilife.reloadableConfig
 import org.bukkit.plugin.Plugin
 import org.bukkit.plugin.java.JavaPlugin
@@ -34,6 +35,8 @@ internal class Main : JavaPlugin() {
             LifecycleEvents.COMMANDS.newHandler { event ->
                 event.registrar().register(TutorialCommands.tutorial(tutorialManager), "Open the tutorial")
                 event.registrar().register(TutorialCommands.guide(), "Open the guidebook")
+                event.registrar().register(Wardrobe.wardrobeCommand(), "Open the wardrobe")
+                event.registrar().register(Wardrobe.hatCommand(), "Wear the item in your main hand as a hat")
             }
         )
     }
