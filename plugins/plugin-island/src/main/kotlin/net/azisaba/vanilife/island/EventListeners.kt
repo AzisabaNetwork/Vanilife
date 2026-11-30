@@ -7,6 +7,7 @@ import net.azisaba.vanilife.island.listener.PlayerListener
 import net.azisaba.vanilife.island.listener.ProtectionListener
 import net.azisaba.vanilife.island.listener.ScoreSourceListener
 import net.azisaba.vanilife.island.listener.SpawnLocationListener
+import net.azisaba.vanilife.island.listener.TravelTicketListener
 import org.koin.core.Koin
 
 internal fun Main.setupEventListeners(koin: Koin) {
@@ -15,6 +16,7 @@ internal fun Main.setupEventListeners(koin: Koin) {
     server.pluginManager.registerEvents(ProtectionListener(koin.get()), this)
     server.pluginManager.registerEvents(ScoreSourceListener(koin.get(), koin.get()), this)
     server.pluginManager.registerEvents(SpawnLocationListener(koin.get(), koin.get()), this)
+    server.pluginManager.registerEvents(TravelTicketListener(this), this)
     server.pluginManager.registerEvents(DragonKillListener(koin.get(), koin.get(), koin.get()), this)
     server.pluginManager.registerEvents(DefaultDragonBuffProvider, this)
 }
