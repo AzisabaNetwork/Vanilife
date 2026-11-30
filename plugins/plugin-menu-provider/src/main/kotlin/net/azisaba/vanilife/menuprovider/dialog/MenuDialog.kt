@@ -24,6 +24,7 @@ import net.azisaba.vanilife.menuprovider.inventory.TrashInventory
 import net.azisaba.vanilife.menuprovider.seasonbook.SeasonBookDialog
 import net.azisaba.vanilife.menuprovider.tutorial.TutorialManager
 import net.azisaba.vanilife.menuprovider.tutorial.dialog.TutorialDialogs
+import net.azisaba.vanilife.menuprovider.wardrobe.WardrobeDialog
 import net.azisaba.vanilife.portal.PortalDialogs
 import net.azisaba.vanilife.portal.dialog.ReturnToIslandDialog
 import net.kyori.adventure.key.Key
@@ -137,6 +138,9 @@ internal object MenuDialog : KoinComponent {
         actionKey("fish_book") to { player ->
             plugin.launch(plugin.entityDispatcher(player)) { player.showDialog(FishBookDialog.create(player)) }
         },
+        actionKey("wardrobe") to { player ->
+            plugin.launch(plugin.entityDispatcher(player)) { player.showDialog(WardrobeDialog.create(player)) }
+        },
         actionKey("settings") to { player -> plugin.launch { player.showDialog(SettingsDialog.create(player)) } },
         actionKey("discord") to { player -> player.showDialog(DiscordDialog.create()) },
     )
@@ -164,6 +168,7 @@ internal object MenuDialog : KoinComponent {
                         button(STORAGE, "storage"),
                         button(EnchantmentsDialog.TITLE, "enchantments"),
                         button(FishBookDialog.TITLE, "fish_book"),
+                        button(WardrobeDialog.TITLE, "wardrobe"),
                         button(SETTINGS, "settings"),
                         button(DISCORD, "discord"),
                     )
