@@ -8,6 +8,8 @@ dependencies:
   bootstrap:
     AzisabaNetwork.Vanilife.Enchanting:
       load: BEFORE
+    AzisabaNetwork.Vanilife.Fishing:
+      load: BEFORE
     AzisabaNetwork.Vanilife.Island:
       load: BEFORE
     AzisabaNetwork.Vanilife.Portal:
@@ -16,6 +18,8 @@ dependencies:
       load: BEFORE
   server:
     AzisabaNetwork.Vanilife.Enchanting:
+      load: BEFORE
+    AzisabaNetwork.Vanilife.Fishing:
       load: BEFORE
     AzisabaNetwork.Vanilife.Island:
       load: BEFORE
