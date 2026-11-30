@@ -10,8 +10,8 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerRe
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerRecipeBookSettings
 import com.github.shynixn.mccoroutine.folia.entityDispatcher
 import com.github.shynixn.mccoroutine.folia.launch
-import net.azisaba.vanilife.enchanting.inventory.EnchantingInventory
 import net.azisaba.vanilife.enchanting.EnchantingRecipe
+import net.azisaba.vanilife.enchanting.inventory.EnchantingInventory
 import net.azisaba.vanilife.enchanting.recipebook.RecipeBookStates
 import org.bukkit.entity.Player
 import org.bukkit.plugin.Plugin

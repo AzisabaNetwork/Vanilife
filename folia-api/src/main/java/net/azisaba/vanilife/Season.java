@@ -17,7 +17,16 @@ public enum Season implements Translatable {
     WINTER(TextColor.color(143, 163, 191), Month.DECEMBER, Month.JANUARY, Month.FEBRUARY);
 
     public static Season now() {
-        final Month month = LocalDate.now().getMonth();
+        return of(LocalDate.now().getMonth());
+    }
+
+    /**
+     * Returns the season that contains the given month.
+     *
+     * @param month the month to look up
+     * @return the season containing that month
+     */
+    public static Season of(final Month month) {
         return Arrays.stream(Season.values())
                 .filter(season -> season.months().contains(month))
                 .findFirst()
@@ -57,10 +66,20 @@ public enum Season implements Translatable {
      * @return the resource world key for the current date
      */
     public static Key currentResourceWorldKey() {
-        final LocalDate today = LocalDate.now();
-        final Season season = now();
-        final boolean winterCarryover = season == WINTER && today.getMonth() != Month.DECEMBER;
-        return season.resourceWorldKey(winterCarryover ? today.getYear() - 1 : today.getYear());
+        return resourceWorldKeyAt(LocalDate.now());
+    }
+
+    /**
+     * Returns the resource world key for the season containing the given date. Winter is attributed to the year it
+     * starts in, so January 2027 belongs to {@code vanilife:2026/winter}.
+     *
+     * @param date the date to look up
+     * @return the resource world key for that date
+     */
+    public static Key resourceWorldKeyAt(final LocalDate date) {
+        final Season season = of(date.getMonth());
+        final boolean winterCarryover = season == WINTER && date.getMonth() != Month.DECEMBER;
+        return season.resourceWorldKey(winterCarryover ? date.getYear() - 1 : date.getYear());
     }
 
     /**
@@ -119,7 +138,17 @@ public enum Season implements Translatable {
 
     public record Sub(Season season, Stage stage) implements Comparable<Sub>, Translatable {
         public static Sub now() {
-            return new Sub(Season.now(), Stage.now());
+            return of(LocalDate.now().getMonth());
+        }
+
+        /**
+         * Returns the sub-season that contains the given month.
+         *
+         * @param month the month to look up
+         * @return the sub-season containing that month
+         */
+        public static Sub of(final Month month) {
+            return new Sub(Season.of(month), Stage.of(month));
         }
 
         public Sub next() {
@@ -163,8 +192,17 @@ public enum Season implements Translatable {
         EARLY, MID, LATE;
 
         public static Stage now() {
-            final Season season = Season.now();
-            final Month month = LocalDate.now().getMonth();
+            return of(LocalDate.now().getMonth());
+        }
+
+        /**
+         * Returns the stage of the given month within its season.
+         *
+         * @param month the month to look up
+         * @return the stage of that month
+         */
+        public static Stage of(final Month month) {
+            final Season season = Season.of(month);
             if (season.months().getFirst() == month) {
                 return EARLY;
             } else if (season.months().get(1) == month) {

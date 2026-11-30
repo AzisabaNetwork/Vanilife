@@ -65,8 +65,8 @@ sealed interface TreeFinder {
             blockState.type == trunk && isWithinBounds(source, blockState)
 
         fun isLeavesBlock(source: BlockState, blockState: BlockState): Boolean = blockState.type == leaves &&
-                (blockState.blockData as? Leaves)?.isPersistent != true &&
-                isWithinBounds(source, blockState)
+            (blockState.blockData as? Leaves)?.isPersistent != true &&
+            isWithinBounds(source, blockState)
 
         fun isWithinBounds(source: BlockState, block: BlockState): Boolean =
             abs(block.x - source.x) <= maxDeltaXZ && abs(block.z - source.z) <= maxDeltaXZ

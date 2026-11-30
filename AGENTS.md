@@ -7,7 +7,7 @@
 - Quick commands
   - Build everything: `./gradlew build` (use `--parallel` for faster builds where appropriate)
   - Run checks only: `./gradlew check`
-  - Run tests for a specific subproject: `./gradlew :plugins:plugin-islands:test`
+  - Run tests for a specific subproject: `./gradlew :plugins:plugin-island:test`
   - Skip tests while building: `./gradlew build -x test`
   - Run a development server (Folia): `./gradlew :folia-server:runDevServer`
   - Run an assembled server: `./gradlew :folia-server:runServer`
@@ -18,18 +18,18 @@
   - Run a single test class in a subproject (Gradle + JUnit 5):
 
     ```bash
-    ./gradlew :plugins:plugin-islands:test --tests "net.azisaba.vanilife.islands.portal.HologramSpawnerTest"
+    ./gradlew :plugins:plugin-island:test --tests "net.azisaba.vanilife.island.leveling.score.ScoringRuleTest"
     ```
 
   - Run a single test method:
 
     ```bash
-    ./gradlew :plugins:plugin-islands:test --tests "net.azisaba.vanilife.islands.portal.HologramSpawnerTest.testSpawnHologram"
+    ./gradlew :plugins:plugin-island:test --tests "net.azisaba.vanilife.island.leveling.score.ScoringRuleTest.multiplierRecoversLinearlyOverTime"
     ```
 
   - Notes:
     - Use the fully qualified class name. Surround the `--tests` pattern with quotes to avoid shell expansion.
-    - Gradle's `--tests` supports patterns/wildcards (e.g. `*Hologram*`).
+    - Gradle's `--tests` supports patterns/wildcards (e.g. `*Scoring*`).
     - Some projects (notably `:folia-server`) configure `useJUnitPlatform { excludeTags("Slow") }` in their `test` task. By default slow tests will be skipped there.
     - If a test task adds JVM agents (mockito agent for Java 21) or other `jvmArgumentProviders`, the task configuration will inject them automatically — prefer the Gradle task above over running tests with raw `java`.
     - For example, `:folia-server` and `:folia-api` register a `mockitoAgent` configuration and use a `MockitoAgentProvider` added to `tasks.test`'s `jvmArgumentProviders`, so `-javaagent:` arguments are injected automatically (see `folia-server/build.gradle.kts` and `folia-api/build.gradle.kts`).
@@ -39,9 +39,13 @@
   - IDE: use IntelliJ's Run gutter for quick single-test execution and debugging.
 
 - Lint & formatting
-  - There is no enforced ktlint/detekt/spotless configuration in repository root. The project uses Kotlin and Java; prefer the Kotlin official style and IntelliJ formatter.
-  - Note: there is no enforced ktlint/detekt/spotless Gradle configuration, but an IDE ktlint configuration file exists at `.idea/ktlint-plugin.xml` (IDE-level only; not enforced by the build).
-  - Recommended (not yet configured): add `ktlint` and `detekt` and wire them into `./gradlew check`.
+  - ktlint (via `org.jlleitschuh.gradle.ktlint`) is applied to every project under `plugins/` and runs as part of `./gradlew check` (and therefore `./gradlew build` and CI).
+  - Rules live in the root `.editorconfig` (`ktlint_code_style = intellij_idea`). Purely layout-related wrapping/trailing-comma rules and `max-line-length` are disabled there because the existing code does not follow them; re-enable them once the code is cleaned up.
+  - Commands:
+    - Lint all plugins: `./gradlew :plugins:ktlintCheck` (or a single plugin: `./gradlew :plugins:plugin-island:ktlintCheck`)
+    - Auto-fix: `./gradlew :plugins:ktlintFormat`
+  - Java code (server/API) is checked by Paper's checkstyle setup instead; `net/azisaba/vanilife/**` in `:folia-api` is excluded from checkstyle.
+  - detekt is not configured yet.
   - Import rules: avoid wildcard imports (`*`), group and order imports sensibly (standard library -> third party -> project), and keep imports alphabetized inside groups.
 
 - Code Style Guidelines (applies to Kotlin & Java plugin code)
@@ -105,7 +109,7 @@
   - Root build: `build.gradle.kts`
   - Version catalog: `gradle/libs.versions.toml`
   - Folia/server project: `:folia-server` (tasks: `runServer`, `runDevServer`, `test`)
-  - Plugins live under `plugins/` (e.g. `:plugins:plugin-islands`, `:plugins:plugin-npc`)
+  - Plugins live under `plugins/` (e.g. `:plugins:plugin-island`, `:plugins:plugin-npc`)
 
 - Cursor/Copilot rules
   - Cursor rules (.cursor/rules/ or .cursorrules): none found in repo.
@@ -120,11 +124,16 @@
   1. Add the tool (ktlint/detekt/spotless) to the Gradle build and wire into `check`.
   2. Update this `AGENTS.md` with the exact commands for CI and local runs.
 
+- Existing unit tests (examples to follow)
+  - `:folia-api` — `net.azisaba.vanilife.SeasonTest` (season / sub-season detection, resource world keys). Date-dependent logic takes a `Month`/`LocalDate` (`Season.of`, `Season.Stage.of`, `Season.Sub.of`, `Season.resourceWorldKeyAt`) so it can be tested without the system clock.
+  - `:plugins:plugin-island` — `IslandLevelPredicateTest`, `LevelUpRequirementProviderTest`, `ScoringRuleTest` (island level conditions, level-up requirement curves, score decay/recovery).
+  - Plugin modules get JUnit 5, `kotlin("test")`, `:folia-api` and kotlinx coroutines/serialization on their test classpath from `plugins/build.gradle.kts`; add tests under `src/test/kotlin` and run them with `./gradlew :plugins:<module>:test`.
+
 Appendix: Example single-test invocations (copy/paste)
 
   - Class
-    `./gradlew :plugins:plugin-islands:test --tests "net.azisaba.vanilife.islands.portal.HologramSpawnerTest"`
+    `./gradlew :plugins:plugin-island:test --tests "net.azisaba.vanilife.island.leveling.score.ScoringRuleTest"`
   - Method
-    `./gradlew :plugins:plugin-islands:test --tests "net.azisaba.vanilife.islands.portal.HologramSpawnerTest.testSpawnHologram"`
+    `./gradlew :plugins:plugin-island:test --tests "net.azisaba.vanilife.island.leveling.score.ScoringRuleTest.multiplierRecoversLinearlyOverTime"`
 
 If anything in this document is unclear or you need a change to tooling (add ktlint/detekt, configure CI linting, or add a recommended gradle task), update this file and add a short PR explaining why.

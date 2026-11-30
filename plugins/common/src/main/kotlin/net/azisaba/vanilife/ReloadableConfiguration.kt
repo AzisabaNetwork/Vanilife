@@ -13,7 +13,7 @@ import kotlin.io.path.exists
 import kotlin.io.path.readText
 import kotlin.io.path.writeText
 
-const val defaultName: String = "config.yml"
+const val DEFAULT_CONFIG_FILE_NAME: String = "config.yml"
 
 val defaultYaml: Yaml = Yaml(
     configuration = YamlConfiguration(
@@ -23,7 +23,7 @@ val defaultYaml: Yaml = Yaml(
 )
 
 fun <T : Any> Plugin.reloadableConfig(default: T, serializer: KSerializer<T>): ReloadableConfiguration<T> {
-    val reloadableConfig = ReloadableConfiguration(defaultName, defaultYaml, default, serializer)
+    val reloadableConfig = ReloadableConfiguration(DEFAULT_CONFIG_FILE_NAME, defaultYaml, default, serializer)
     reloadableConfig.bootstrap(this)
     return reloadableConfig
 }
