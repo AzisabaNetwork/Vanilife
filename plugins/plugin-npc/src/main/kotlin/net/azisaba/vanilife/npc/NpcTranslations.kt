@@ -26,7 +26,7 @@ object NpcTranslations {
     const val NPC_TYPE_NEKO: String = "npc.type.neko"
 
     fun us(): PackLanguage = mapOf(
-        COMMANDS_VANILIFE_NPC_RELOAD_CONFIG to Translation.literal("Reloaded config.yaml"),
+        COMMANDS_VANILIFE_NPC_RELOAD_CONFIG to Translation.literal("Reloaded config.yml"),
         COMMANDS_VANILIFE_NPC_RELOAD_OFFERS_ALL to Translation.literal("Reloaded all NPC offers"),
         COMMANDS_VANILIFE_NPC_RELOAD_SPAWN_RULES_ALL to Translation.literal("Reloaded all NPC spawn rules"),
         COMMANDS_VANILIFE_NPC_RELOAD_OFFERS_ONE to Translation.literal("Reloaded offers for ") + Translation.placeholder(),
@@ -49,7 +49,7 @@ object NpcTranslations {
     )
 
     fun jp(): PackLanguage = mapOf(
-        COMMANDS_VANILIFE_NPC_RELOAD_CONFIG to Translation.literal("config.yamlを再読み込みしました"),
+        COMMANDS_VANILIFE_NPC_RELOAD_CONFIG to Translation.literal("config.ymlを再読み込みしました"),
         COMMANDS_VANILIFE_NPC_RELOAD_OFFERS_ALL to Translation.literal("すべての種類のNPCのオファーを再読み込みしました"),
         COMMANDS_VANILIFE_NPC_RELOAD_SPAWN_RULES_ALL to Translation.literal("すべての種類のNPCのスポーンルールを再読み込みしました"),
         COMMANDS_VANILIFE_NPC_RELOAD_OFFERS_ONE to Translation.placeholder() + Translation.literal("のオファーを再読み込みしました"),

@@ -4,6 +4,7 @@ import com.charleskorn.kaml.PolymorphismStyle
 import com.charleskorn.kaml.Yaml
 import com.charleskorn.kaml.YamlConfiguration
 import net.azisaba.serialization.IntProvider
+import net.azisaba.vanilife.DefaultFiles
 import net.azisaba.vanilife.ItemStackProvider
 import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.npc.NpcType
@@ -12,13 +13,10 @@ import net.kyori.adventure.key.Key
 import org.bukkit.plugin.Plugin
 import java.nio.file.Files
 import java.nio.file.Path
-import kotlin.io.path.createDirectories
-import kotlin.io.path.exists
 import kotlin.io.path.extension
 import kotlin.io.path.isRegularFile
 import kotlin.io.path.name
 import kotlin.io.path.readText
-import kotlin.io.path.writeText
 
 internal class NpcOffersLoader(private val plugin: Plugin) {
     private var map: Map<NpcType, NpcOffers>? = null
@@ -46,22 +44,11 @@ internal class NpcOffersLoader(private val plugin: Plugin) {
             .resolve("offers")
             .resolve(type.key.value())
 
-        if (!offersDirectory.exists()) {
-            offersDirectory.createDirectories()
-        }
-
-        val existingFiles = Files.list(offersDirectory).use { paths ->
-            paths.filter(Path::isRegularFile)
-                .filter { it.extension == EXTENSION }
-                .toList()
-        }
-
-        if (existingFiles.isEmpty()) {
-            for ((fileName, offer) in defaultOffersFor(type)) {
-                offersDirectory.resolve("$fileName.$EXTENSION")
-                    .writeText(yaml.encodeToString(NpcOffer.serializer(), offer))
+        DefaultFiles(offersDirectory).sync(
+            defaultOffersFor(type).entries.associate { (fileName, offer) ->
+                "$fileName.$EXTENSION" to yaml.encodeToString(NpcOffer.serializer(), offer)
             }
-        }
+        )
 
         val offers = Files.list(offersDirectory).use { paths ->
             paths.filter(Path::isRegularFile)
