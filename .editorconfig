@@ -1,0 +1,31 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+
+[*.{kt,kts}]
+max_line_length = 120
+ktlint_code_style = intellij_idea
+# The existing code base wraps arguments, parameters, signatures and expressions freely and is not consistent about
+# trailing commas, so these purely layout-related rules are disabled to keep ktlint focused on real problems.
+ktlint_standard_argument-list-wrapping = disabled
+ktlint_standard_parameter-list-wrapping = disabled
+ktlint_standard_binary-expression-wrapping = disabled
+ktlint_standard_class-signature = disabled
+ktlint_standard_function-signature = disabled
+ktlint_standard_function-expression-body = disabled
+ktlint_standard_property-wrapping = disabled
+ktlint_standard_chain-wrapping = disabled
+ktlint_standard_wrapping = disabled
+ktlint_standard_multiline-if-else = disabled
+ktlint_standard_blank-line-between-when-conditions = disabled
+ktlint_standard_trailing-comma-on-call-site = disabled
+ktlint_standard_trailing-comma-on-declaration-site = disabled
+# Type-use annotations such as `index: @Range(...) Int` are written inline and should stay that way.
+ktlint_standard_annotation = disabled
+# Long string literals (translations, recipes) are common; re-enable once the existing long lines are wrapped.
+ktlint_standard_max-line-length = disabled

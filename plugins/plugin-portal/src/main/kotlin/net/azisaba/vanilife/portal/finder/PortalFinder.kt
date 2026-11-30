@@ -167,9 +167,9 @@ class PortalFinder(val frame: Material, val allowedInnerWidth: IntRange, val all
                     val yMin = minBound.blockY() + 1
                     val yMaxExcl = minBound.blockY() + innerHeight + 1
                     (pos.blockY() == minBound.blockY() && pos.blockX() in xMin until xMaxExcl) ||
-                            (pos.blockY() == minBound.blockY() + innerHeight + 1 && pos.blockX() in xMin until xMaxExcl) ||
-                            (pos.blockX() == minBound.blockX() && pos.blockY() in yMin until yMaxExcl) ||
-                            (pos.blockX() == minBound.blockX() + innerWidth + 1 && pos.blockY() in yMin until yMaxExcl)
+                        (pos.blockY() == minBound.blockY() + innerHeight + 1 && pos.blockX() in xMin until xMaxExcl) ||
+                        (pos.blockX() == minBound.blockX() && pos.blockY() in yMin until yMaxExcl) ||
+                        (pos.blockX() == minBound.blockX() + innerWidth + 1 && pos.blockY() in yMin until yMaxExcl)
                 }
 
                 DetectedPortal.Orientation.ZY -> {
@@ -179,9 +179,9 @@ class PortalFinder(val frame: Material, val allowedInnerWidth: IntRange, val all
                     val yMin = minBound.blockY() + 1
                     val yMaxExcl = minBound.blockY() + innerHeight + 1
                     (pos.blockY() == minBound.blockY() && pos.blockZ() in zMin until zMaxExcl) ||
-                            (pos.blockY() == minBound.blockY() + innerHeight + 1 && pos.blockZ() in zMin until zMaxExcl) ||
-                            (pos.blockZ() == minBound.blockZ() && pos.blockY() in yMin until yMaxExcl) ||
-                            (pos.blockZ() == minBound.blockZ() + innerWidth + 1 && pos.blockY() in yMin until yMaxExcl)
+                        (pos.blockY() == minBound.blockY() + innerHeight + 1 && pos.blockZ() in zMin until zMaxExcl) ||
+                        (pos.blockZ() == minBound.blockZ() && pos.blockY() in yMin until yMaxExcl) ||
+                        (pos.blockZ() == minBound.blockZ() + innerWidth + 1 && pos.blockY() in yMin until yMaxExcl)
                 }
             }
 

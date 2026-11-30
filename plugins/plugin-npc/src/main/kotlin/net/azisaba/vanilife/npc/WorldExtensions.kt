@@ -60,4 +60,3 @@ fun Chunk.collectNPCs(): Collection<NpcWrapper> = entities.filterIsInstance<Chic
     .mapNotNull(npcWrapperMap()::byDelegate)
 
 private fun npcWrapperMap(): NpcWrapperMap = GlobalContext.get().get<NpcWrapperMap>()
-

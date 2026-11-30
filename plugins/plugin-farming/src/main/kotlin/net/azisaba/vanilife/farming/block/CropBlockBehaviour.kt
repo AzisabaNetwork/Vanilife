@@ -8,12 +8,12 @@ import net.azisaba.vanilife.farming.Crop
 import net.kyori.adventure.sound.Sound
 import org.bukkit.Particle
 import org.bukkit.block.Block
-import org.bukkit.block.BlockState
 import org.bukkit.block.BlockFace
+import org.bukkit.block.BlockState
 import org.bukkit.block.data.Ageable
 import org.bukkit.block.data.type.Farmland
-import org.bukkit.inventory.ItemStack
 import org.bukkit.entity.Player
+import org.bukkit.inventory.ItemStack
 import org.bukkit.plugin.Plugin
 import kotlin.math.floor
 import kotlin.random.Random
@@ -132,9 +132,9 @@ internal open class CropBlockBehaviour {
             speed /= 2.0f
         } else {
             val sameDiagonal = west.getRelative(BlockFace.NORTH).type == block.type
-                    || east.getRelative(BlockFace.NORTH).type == block.type
-                    || east.getRelative(BlockFace.SOUTH).type == block.type
-                    || west.getRelative(BlockFace.SOUTH).type == block.type
+                || east.getRelative(BlockFace.NORTH).type == block.type
+                || east.getRelative(BlockFace.SOUTH).type == block.type
+                || west.getRelative(BlockFace.SOUTH).type == block.type
             if (sameDiagonal) {
                 speed /= 2.0f
             }

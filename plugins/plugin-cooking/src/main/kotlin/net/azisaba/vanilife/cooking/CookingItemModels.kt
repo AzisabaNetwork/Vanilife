@@ -226,5 +226,4 @@ object CookingItemModels {
     fun udonItem(): PackItemModel = PackItemModel(PackModelItemModelProperties(CookingModels.UDON))
 
     fun yakisobaItem(): PackItemModel = PackItemModel(PackModelItemModelProperties(CookingModels.YAKISOBA))
-
 }

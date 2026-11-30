@@ -14,7 +14,12 @@ import io.papermc.paper.command.brigadier.Commands
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes
 import io.papermc.paper.command.brigadier.argument.resolvers.FinePositionResolver
 import io.papermc.paper.math.Position
-import net.azisaba.vanilife.npc.*
+import net.azisaba.vanilife.npc.Configuration
+import net.azisaba.vanilife.npc.Main
+import net.azisaba.vanilife.npc.NpcFonts
+import net.azisaba.vanilife.npc.NpcTranslations
+import net.azisaba.vanilife.npc.NpcType
+import net.azisaba.vanilife.npc.spawn
 import net.azisaba.vanilife.npc.spawn.NpcNaturalSpawner
 import net.azisaba.vanilife.npc.spawn.NpcSpawnRuleLoader
 import net.azisaba.vanilife.npc.trading.NpcOffersLoader

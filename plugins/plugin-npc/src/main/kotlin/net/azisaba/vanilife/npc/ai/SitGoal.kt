@@ -15,8 +15,8 @@ internal class SitGoal(private val npcWrapper: NpcWrapper) : Goal<Chicken> {
     override fun getTypes(): EnumSet<GoalType> = EnumSet.of(GoalType.MOVE, GoalType.JUMP)
 
     override fun shouldActivate(): Boolean = npcWrapper.mode == NpcMode.SIT
-            && npcWrapper.delegate.isOnGround
-            && !npcWrapper.delegate.isInWater
+        && npcWrapper.delegate.isOnGround
+        && !npcWrapper.delegate.isInWater
 
     override fun shouldStayActive(): Boolean = shouldActivate()
 
