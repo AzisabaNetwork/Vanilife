@@ -61,15 +61,18 @@ fun interface Miner {
             .contains(block.type.asBlockType()!!.key())
 
         internal fun breakBlockWithCheck(block: Block, context: Context) {
-            if (!isMinable(block)) return
+            if (!isMinable(block) || context.isToolBroken) return
             if (context.pickaxe != null) {
-                context.pickaxe.damage(1, context.player)
                 block.breakNaturally(context.pickaxe, true, true)
+                context.pickaxe.damage(1, context.player)
             } else {
                 block.type = Material.AIR
             }
         }
     }
 
-    data class Context(val player: Player, val source: Block, val pickaxe: ItemStack?)
+    data class Context(val player: Player, val source: Block, val pickaxe: ItemStack?) {
+        val isToolBroken: Boolean
+            get() = pickaxe != null && pickaxe.isEmpty
+    }
 }
