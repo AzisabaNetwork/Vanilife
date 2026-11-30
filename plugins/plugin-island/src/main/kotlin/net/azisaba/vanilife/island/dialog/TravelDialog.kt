@@ -14,6 +14,7 @@ import net.azisaba.vanilife.island.IslandFonts
 import net.azisaba.vanilife.island.IslandPlayerMap
 import net.azisaba.vanilife.island.IslandTranslations
 import net.azisaba.vanilife.island.cache.IslandCacheMap
+import net.azisaba.vanilife.island.gathering.IslandGatherings
 import net.azisaba.vanilife.island.likes.IslandLikes
 import net.azisaba.vanilife.island.ownedIsland
 import net.azisaba.vanilife.island.teleport
@@ -123,7 +124,7 @@ object TravelDialog : KoinComponent {
         }
     }
 
-    /** Other islands, the most crowded first, then the most liked. */
+    /** Other islands: those with an open gathering first, then the most crowded, then the most liked. */
     private suspend fun candidates(ownIsland: Island): List<Island> {
         val islands = LinkedHashMap<IslandPosition, Island>()
         cacheMap.listIslands().forEach { islands[it.position] = it }
@@ -132,7 +133,8 @@ object TravelDialog : KoinComponent {
         return islands.values
             .filter { it.position != ownIsland.position }
             .sortedWith(
-                compareByDescending<Island> { IslandPlayerMap.collect(it).size }
+                compareByDescending<Island> { IslandGatherings.isOpen(it.position) }
+                    .thenByDescending { IslandPlayerMap.collect(it).size }
                     .thenByDescending(Island::likes)
                     .thenByDescending(Island::level)
                     .thenByDescending(Island::stars)
@@ -215,6 +217,11 @@ object TravelDialog : KoinComponent {
             .also { builder ->
                 if (island.likes > 0) {
                     builder.appendSpace().append(IslandLikes.likes(island.likes))
+                }
+                if (IslandGatherings.isOpen(island.position)) {
+                    builder.appendSpace().append(
+                        Component.translatable(IslandTranslations.DIALOG_VANILIFE_TRAVEL_GATHERING, IslandGatherings.COLOR)
+                    )
                 }
             }
             .build()

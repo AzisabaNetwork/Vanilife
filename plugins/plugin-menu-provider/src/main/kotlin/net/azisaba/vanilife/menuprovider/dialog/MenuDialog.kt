@@ -14,6 +14,7 @@ import net.azisaba.vanilife.enchanting.dialog.EnchantmentsDialog
 import net.azisaba.vanilife.fishing.book.FishBookDialog
 import net.azisaba.vanilife.island.dialog.IslandInfoDialog
 import net.azisaba.vanilife.island.dialog.TravelDialog
+import net.azisaba.vanilife.island.gathering.GatheringDialog
 import net.azisaba.vanilife.island.ownedIsland
 import net.azisaba.vanilife.menuprovider.MenuProviderDialogs
 import net.azisaba.vanilife.menuprovider.MenuProviderFonts
@@ -119,6 +120,7 @@ internal object MenuDialog : KoinComponent {
             plugin.launch { player.showDialog(IslandInfoDialog.create(player.ownedIsland())) }
         },
         actionKey("travel") to { player -> plugin.launch { player.showDialog(TravelDialog.create(player)) } },
+        actionKey("gathering") to { player -> plugin.launch { player.showDialog(GatheringDialog.create(player)) } },
         actionKey("in_season") to { player -> player.showDialog(InSeasonDialog.create()) },
         actionKey("season_book") to { player ->
             plugin.launch(plugin.entityDispatcher(player)) { player.showDialog(SeasonBookDialog.create(player)) }
@@ -159,6 +161,7 @@ internal object MenuDialog : KoinComponent {
                         button(RETURN_TO_ISLAND, "return_to_island"),
                         button(IslandInfoDialog.TITLE, "island_info"),
                         button(TravelDialog.TITLE, "travel"),
+                        button(GatheringDialog.TITLE, "gathering"),
                         button(InSeasonDialog.TITLE, "in_season"),
                         button(SeasonBookDialog.TITLE, "season_book"),
                         button(TRASH, "trash"),
