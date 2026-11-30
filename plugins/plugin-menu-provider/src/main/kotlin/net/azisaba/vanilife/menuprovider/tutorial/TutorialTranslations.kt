@@ -219,7 +219,7 @@ object TutorialTranslations {
                 Translation.literal("This island is yours. Only you can place or break blocks here."),
                 Translation.literal(
                     "Harvesting crops, chopping logs, placing building blocks, fishing and eating meals on your island " +
-                        "earn island score. From level 5 breeding animals counts too, and from level 10 visiting other islands."
+                        "earn island score. From level 5 breeding animals counts too, and from level 10 other players visiting your island."
                 ),
                 Translation.literal(
                     "Fish and meals in their peak season earn extra score, and so do seasonal vegetables and fruits you harvest."
@@ -228,7 +228,7 @@ object TutorialTranslations {
                     "Repeating the same action earns less and less score, but it recovers over time. " +
                         "Enjoying a little of everything is the trick."
                 ),
-                Translation.literal("Once you have enough score your island levels up and unlocks new features:"),
+                Translation.literal("Once you have enough score, your island levels up while you are on it and unlocks new features:"),
             )
         )
         addAll(
@@ -238,7 +238,7 @@ object TutorialTranslations {
                 Translation.literal("While you are on your island, bottles and other drift wash ashore. Right-click them to open."),
                 Translation.literal("Besides items, drift may contain new enchantments. Found enchantments are recorded on your island."),
                 Translation.literal(
-                    "The enchanting table only works on your island. Spend experience to apply enchantments recorded on your island."
+                    "The enchanting table only works on islands. Spend experience to apply enchantments recorded on the island you are on."
                 ),
                 Translation.literal(
                     "Check which enchantments exist in the \"Enchantment Encyclopedia\" in the menu. " +
@@ -454,11 +454,11 @@ object TutorialTranslations {
                 Translation.literal("この島はあなただけの島です。島のブロックはあなたしか置いたり壊したりできません。"),
                 Translation.literal(
                     "作物の収穫・原木の伐採・建築ブロックの設置・島での釣りや食事で島スコアが貯まります。" +
-                        "島レベル5からは動物の繁殖、10からはほかの島の訪問でもスコアが入ります。"
+                        "島レベル5からは動物の繁殖、10からはほかのプレイヤーが島に遊びに来てくれたときにもスコアが入ります。"
                 ),
                 Translation.literal("旬の魚や料理はスコアが多めにもらえます。旬の野菜や果物を収穫したときもスコアが入ります。"),
                 Translation.literal("同じ行動ばかり続けるとスコアが減っていきますが、時間がたつと回復します。いろいろな遊びを少しずつ楽しむのがコツです。"),
-                Translation.literal("スコアが貯まると島レベルが上がり、新しい機能が解放されます："),
+                Translation.literal("スコアが貯まると、自分の島にいるときに島レベルが上がり、新しい機能が解放されます："),
             )
         )
         addAll(
@@ -467,7 +467,7 @@ object TutorialTranslations {
                 "漂流物とエンチャント",
                 Translation.literal("島で過ごしていると、浜辺にボトルなどの漂流物が流れ着きます。右クリックで開けましょう。"),
                 Translation.literal("漂流物からは、アイテムのほかに新しいエンチャントが見つかることがあります。見つけたエンチャントは島に記録されます。"),
-                Translation.literal("エンチャント作業台は自分の島でだけ使えます。島に記録されたエンチャントを、経験値を払って道具に付けられます。"),
+                Translation.literal("エンチャント作業台は島の上でだけ使えます。その島に記録されたエンチャントを、経験値を払って道具に付けられます。"),
                 Translation.literal("どんなエンチャントがあるかは、メニューの「エンチャント図鑑」で確認できます。島レベルが上がるほど、珍しい漂流物が流れ着くようになります。"),
             )
         )

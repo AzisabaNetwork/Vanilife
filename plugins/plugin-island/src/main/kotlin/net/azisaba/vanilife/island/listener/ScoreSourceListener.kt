@@ -7,6 +7,9 @@ import net.azisaba.vanilife.island.leveling.score.ScoreSource
 import net.azisaba.vanilife.life.PlayerCatchFishEvent
 import net.azisaba.vanilife.world.IslandPosition
 import net.azisaba.vanilife.world.IslandsWorld
+import org.bukkit.Tag
+import org.bukkit.block.BlockState
+import org.bukkit.block.data.Ageable
 import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
@@ -24,16 +27,27 @@ internal class ScoreSourceListener(private val cacheMap: IslandCacheMap, private
 
         val blockState = event.block.state
         val position = IslandPosition.fromPosition(blockState.location)
+        val harvestable = isHarvestable(blockState)
 
         plugin.launch {
             val island = cacheMap.lookup(position) ?: return@launch
 
-            ScoreSource.byLevel(island.level)
-                .filterIsInstance<ScoreSource.BreakBlock>()
+            val sources = ScoreSource.byLevel(island.level)
+            sources.filterIsInstance<ScoreSource.BreakBlock>()
                 .filter { it.containsBlock(blockState) }
                 .forEach { source ->
                     island.updateScore(source)
                 }
+
+            // Crops are harvested by breaking them; PlayerHarvestBlockEvent only covers right-click harvests
+            // such as berries, so it never fires for wheat, carrots, melons and the like
+            if (harvestable) {
+                sources.filterIsInstance<ScoreSource.Harvest>()
+                    .filter { it.containsCrop(blockState) }
+                    .forEach { source ->
+                        island.updateScore(source)
+                    }
+            }
         }
     }
 
@@ -130,6 +144,13 @@ internal class ScoreSourceListener(private val cacheMap: IslandCacheMap, private
                     island.updateScore(source, source.bonusMultiplier(item))
                 }
         }
+    }
+
+    /** Growing crops only count once fully grown; melons, pumpkins, sugar cane and bamboo count whenever broken. */
+    private fun isHarvestable(blockState: BlockState): Boolean {
+        val ageable = blockState.blockData as? Ageable ?: return true
+        if (!Tag.CROPS.isTagged(blockState.type)) return true
+        return ageable.age >= ageable.maximumAge
     }
 
     // MONITOR so that bonus drops added by other plugins (e.g. seasonal ingredients from cooking) are included
