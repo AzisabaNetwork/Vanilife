@@ -12,6 +12,19 @@ object MenuProviderTranslations {
     const val DIALOG_VANILIFE_IN_SEASON_SUMMARY: String = "dialog.vanilife.in_season.summary"
     const val DIALOG_VANILIFE_IN_SEASON_NONE: String = "dialog.vanilife.in_season.none"
 
+    const val DIALOG_VANILIFE_SEASON_BOOK: String = "dialog.vanilife.season_book"
+    const val DIALOG_VANILIFE_SEASON_BOOK_SUMMARY: String = "dialog.vanilife.season_book.summary"
+    const val DIALOG_VANILIFE_SEASON_BOOK_HINT: String = "dialog.vanilife.season_book.hint"
+    const val DIALOG_VANILIFE_SEASON_BOOK_COMPLETED_PAGES: String = "dialog.vanilife.season_book.completed_pages"
+    const val DIALOG_VANILIFE_SEASON_BOOK_RECORDED: String = "dialog.vanilife.season_book.recorded"
+    const val DIALOG_VANILIFE_SEASON_BOOK_MISSING: String = "dialog.vanilife.season_book.missing"
+
+    const val SEASON_BOOK_PAGE: String = "season_book.vanilife.page"
+    const val SEASON_BOOK_RECORDED: String = "season_book.vanilife.recorded"
+    const val SEASON_BOOK_COMPLETED: String = "season_book.vanilife.completed"
+    const val SEASON_BOOK_COMPLETED_REWARD: String = "season_book.vanilife.completed.reward"
+    const val SEASON_BOOK_COMPLETED_BROADCAST: String = "season_book.vanilife.completed.broadcast"
+
     const val DIALOG_VANILIFE_MENU: String = "dialog.vanilife.menu"
     const val DIALOG_VANILIFE_MENU_DISCORD: String = "dialog.vanilife.menu.discord"
     const val DIALOG_VANILIFE_MENU_RETURN_TO_ISLAND: String = "dialog.vanilife.menu.return_to_island"
@@ -29,6 +42,24 @@ object MenuProviderTranslations {
         DIALOG_VANILIFE_IN_SEASON_SUMMARY to Translation.literal("It is ") + Translation.placeholder() +
             Translation.literal(". These are at their best now. Dishes cooked with them glitter and their boosts last longer."),
         DIALOG_VANILIFE_IN_SEASON_NONE to Translation.literal("Nothing is in season right now."),
+        DIALOG_VANILIFE_SEASON_BOOK to Translation.literal("Seasonal Book"),
+        DIALOG_VANILIFE_SEASON_BOOK_SUMMARY to Translation.literal("Page: ") + Translation.placeholder() +
+            Translation.literal("  Recorded: ") + Translation.placeholder(),
+        DIALOG_VANILIFE_SEASON_BOOK_HINT to Translation.literal(
+            "Get foods that are in season this season, by harvesting, fishing, cooking or trading, to record them. " +
+                "Fill the page for a reward. A new page starts every season, so you can fill the same season again next year."
+        ),
+        DIALOG_VANILIFE_SEASON_BOOK_COMPLETED_PAGES to Translation.literal("Pages completed so far: ") + Translation.placeholder(),
+        DIALOG_VANILIFE_SEASON_BOOK_RECORDED to Translation.literal("✔ Recorded"),
+        DIALOG_VANILIFE_SEASON_BOOK_MISSING to Translation.literal("Not found yet"),
+        SEASON_BOOK_PAGE to Translation.placeholder() + Translation.literal(" ") + Translation.placeholder(),
+        SEASON_BOOK_RECORDED to Translation.literal("Recorded ") + Translation.placeholder() +
+            Translation.literal(" in the Seasonal Book (") + Translation.placeholder() + Translation.literal(")"),
+        SEASON_BOOK_COMPLETED to Translation.literal("You completed the ") + Translation.placeholder() +
+            Translation.literal(" page of the Seasonal Book!"),
+        SEASON_BOOK_COMPLETED_REWARD to Translation.literal("Your reward has been put in your inventory."),
+        SEASON_BOOK_COMPLETED_BROADCAST to Translation.placeholder() + Translation.literal(" completed the ") +
+            Translation.placeholder() + Translation.literal(" page of the Seasonal Book!"),
         DIALOG_VANILIFE_MENU to Translation.literal("Vanilife Menu"),
         DIALOG_VANILIFE_MENU_DISCORD to Translation.literal("Discord"),
         DIALOG_VANILIFE_MENU_RETURN_TO_ISLAND to Translation.literal("Return to Island"),
@@ -46,6 +77,24 @@ object MenuProviderTranslations {
         DIALOG_VANILIFE_IN_SEASON_SUMMARY to Translation.literal("いまは") + Translation.placeholder() +
             Translation.literal("。旬の食材を使った料理はキラキラ光り、食べたときの効果が長持ちします。"),
         DIALOG_VANILIFE_IN_SEASON_NONE to Translation.literal("いまが旬のものはありません。"),
+        DIALOG_VANILIFE_SEASON_BOOK to Translation.literal("旬の食材図鑑"),
+        DIALOG_VANILIFE_SEASON_BOOK_SUMMARY to Translation.placeholder() + Translation.literal(" のページ　記録：") +
+            Translation.placeholder(),
+        DIALOG_VANILIFE_SEASON_BOOK_HINT to Translation.literal(
+            "この季節が旬の食材を、収穫・釣り・料理・取引などで手に入れると記録されます。ページを埋めるとごほうびがもらえます。" +
+                "季節が変わると新しいページになるので、来年の同じ季節にはまた一から集められます。"
+        ),
+        DIALOG_VANILIFE_SEASON_BOOK_COMPLETED_PAGES to Translation.literal("これまでに完成したページ：") + Translation.placeholder(),
+        DIALOG_VANILIFE_SEASON_BOOK_RECORDED to Translation.literal("✔ 記録済み"),
+        DIALOG_VANILIFE_SEASON_BOOK_MISSING to Translation.literal("まだ見つけていません"),
+        SEASON_BOOK_PAGE to Translation.placeholder() + Translation.literal("年 ") + Translation.placeholder(),
+        SEASON_BOOK_RECORDED to Translation.literal("旬の食材図鑑に ") + Translation.placeholder() +
+            Translation.literal(" を記録しました（") + Translation.placeholder() + Translation.literal("）"),
+        SEASON_BOOK_COMPLETED to Translation.literal("旬の食材図鑑「") + Translation.placeholder() +
+            Translation.literal("」のページが完成しました！"),
+        SEASON_BOOK_COMPLETED_REWARD to Translation.literal("ごほうびをインベントリに入れました。"),
+        SEASON_BOOK_COMPLETED_BROADCAST to Translation.placeholder() + Translation.literal(" さんが旬の食材図鑑「") +
+            Translation.placeholder() + Translation.literal("」のページを完成させました！"),
         DIALOG_VANILIFE_MENU to Translation.literal("ばにらいふメニュー"),
         DIALOG_VANILIFE_MENU_DISCORD to Translation.literal("Discord"),
         DIALOG_VANILIFE_MENU_RETURN_TO_ISLAND to Translation.literal("島に戻る"),
