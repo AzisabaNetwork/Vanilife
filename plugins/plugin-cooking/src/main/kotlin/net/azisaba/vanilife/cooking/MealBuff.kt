@@ -52,16 +52,25 @@ enum class MealBuff(private val english: String, private val japanese: String) {
         /** Action bar shown after eating: "<buff>: effect granted!" */
         const val MESSAGE_KEY: String = "cooking.vanilife.buff_granted"
 
+        /** Action bar shown after eating a dish cooked from in-season ingredients. */
+        const val SEASONAL_MESSAGE_KEY: String = "cooking.vanilife.buff_granted.seasonal"
+
         fun us(): PackLanguage = entries.associate { it.translationKey to Translation.literal(it.english) } +
-            (MESSAGE_KEY to Translation.placeholder() + Translation.literal(" boost!"))
+            (MESSAGE_KEY to Translation.placeholder() + Translation.literal(" boost!")) +
+            (SEASONAL_MESSAGE_KEY to Translation.literal("Seasonal flavor! ") + Translation.placeholder() + Translation.literal(" boost lasts longer!"))
 
         fun jp(): PackLanguage = entries.associate { it.translationKey to Translation.literal(it.japanese) } +
-            (MESSAGE_KEY to Translation.literal("「") + Translation.placeholder() + Translation.literal("」の効果がついた！"))
+            (MESSAGE_KEY to Translation.literal("「") + Translation.placeholder() + Translation.literal("」の効果がついた！")) +
+            (SEASONAL_MESSAGE_KEY to Translation.literal("旬の味！「") + Translation.placeholder() + Translation.literal("」の効果が長持ち！"))
     }
 }
 
 /** A dish's buff and the potion effects it grants. Effect values are taken from PR #5 as-is. */
-class MealEffects(val buff: MealBuff, val effects: List<PotionEffect>)
+class MealEffects(val buff: MealBuff, val effects: List<PotionEffect>) {
+    /** The same buff with every effect lasting [multiplier] times longer. */
+    fun extended(multiplier: Double): MealEffects =
+        MealEffects(buff, effects.map { it.withDuration((it.duration * multiplier).toInt()) })
+}
 
 object MealEffectTable {
     private fun meal(buff: MealBuff, vararg effects: Triple<PotionEffectType, Int, Int>) =
