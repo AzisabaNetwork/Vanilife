@@ -44,6 +44,8 @@ object TutorialTranslations {
     const val DIALOG_VANILIFE_GUIDE_DESCRIPTION: String = "dialog.vanilife.guide.description"
     const val DIALOG_VANILIFE_GUIDE_ISLAND_STARS: String = "dialog.vanilife.guide.island.stars"
     const val DIALOG_VANILIFE_GUIDE_ISLAND_LIKES: String = "dialog.vanilife.guide.island.likes"
+    const val DIALOG_VANILIFE_GUIDE_ISLAND_MOON: String = "dialog.vanilife.guide.island.moon"
+    const val DIALOG_VANILIFE_GUIDE_ISLAND_FIVE_TREASURES: String = "dialog.vanilife.guide.island.five_treasures"
     const val DIALOG_VANILIFE_GUIDE_ISLAND_GATHERING: String = "dialog.vanilife.guide.island.gathering"
 
     const val TUTORIAL_VANILIFE_BOSSBAR: String = "tutorial.vanilife.bossbar"
@@ -244,6 +246,20 @@ object TutorialTranslations {
             DIALOG_VANILIFE_GUIDE_ISLAND_LIKES to Translation.literal(
                 "When you visit someone's island, like it with the [♥ Like] link in the chat or /like (once a day per island). " +
                     "Liked islands earn score and appear higher in the travel list."
+            )
+        )
+        add(
+            DIALOG_VANILIFE_GUIDE_ISLAND_MOON to Translation.literal(
+                "On real full-moon nights (6 PM to 5 AM, Japan time), look up at the moon from an island under the open sky " +
+                    "for a few seconds to enjoy moon-viewing (once a night). The island earns score, more when friends view " +
+                    "the moon there together, and the harvest moon in autumn counts extra. Tsukimi dango eaten that night lasts longer."
+            )
+        )
+        add(
+            DIALOG_VANILIFE_GUIDE_ISLAND_FIVE_TREASURES to Translation.literal(
+                "Now and then, bamboo you cut on your island glows and spills gold. Legend also tells of five impossible treasures, " +
+                    "each found in a different part of island life. Check your progress and hints with /treasures; " +
+                    "find all five to mark your island with ✦."
             )
         )
         add(
@@ -496,6 +512,20 @@ object TutorialTranslations {
             DIALOG_VANILIFE_GUIDE_ISLAND_LIKES to Translation.literal(
                 "ほかの人の島に遊びに行ったら、チャットの［♥ いいね］か /like でいいねできます（1つの島に1日1回）。" +
                     "いいねされた島にはスコアが入り、旅行先の一覧で上のほうに表示されます。"
+            )
+        )
+        add(
+            DIALOG_VANILIFE_GUIDE_ISLAND_MOON to Translation.literal(
+                "現実の満月の夜（日本時間の18時〜翌5時）は、島で空の見える場所から夜空の月を数秒見上げるとお月見ができます（1晩に1回）。" +
+                    "お月見した島にはスコアが入り、同じ島でみんなで見るほど多くなります。秋の名月はさらにお得。" +
+                    "その夜に食べた月見団子は効果が長持ちします。"
+            )
+        )
+        add(
+            DIALOG_VANILIFE_GUIDE_ISLAND_FIVE_TREASURES to Translation.literal(
+                "島で竹を切っていると、ときどき竹が光って黄金がこぼれ出ます。この世界には「五つの難題」と呼ばれる伝説の宝もあり、" +
+                    "それぞれ島の暮らしの別々の場面で見つかります。進み具合とヒントは /treasures で確認でき、" +
+                    "五つすべて見つけると島に ✦ の印がつきます。"
             )
         )
         add(

@@ -10,6 +10,7 @@ import net.azisaba.vanilife.island.listener.ProtectionListener
 import net.azisaba.vanilife.island.listener.ScoreSourceListener
 import net.azisaba.vanilife.island.listener.SpawnLocationListener
 import net.azisaba.vanilife.island.listener.TravelTicketListener
+import net.azisaba.vanilife.island.moon.MoonViewing
 import org.koin.core.Koin
 
 internal fun Main.setupEventListeners(koin: Koin) {
@@ -22,5 +23,6 @@ internal fun Main.setupEventListeners(koin: Koin) {
     server.pluginManager.registerEvents(DragonKillListener(koin.get(), koin.get(), koin.get()), this)
     server.pluginManager.registerEvents(DefaultDragonBuffProvider, this)
     server.pluginManager.registerEvents(IslandLikeListener(this), this)
+    server.pluginManager.registerEvents(koin.get<MoonViewing>(), this)
     server.pluginManager.registerEvents(koin.get<GatheringListener>(), this)
 }

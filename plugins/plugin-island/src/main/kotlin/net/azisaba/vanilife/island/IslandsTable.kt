@@ -21,6 +21,9 @@ object IslandsTable : LongIdTable("islands", "position") {
     // Total likes received; see likes/LikeAccessor
     val likes: Column<Int> = integer("likes").default(0)
 
+    // Whether the owner found all five impossible treasures; see taketori/FiveTreasures
+    val fiveTreasures: Column<Boolean> = bool("five_treasures").default(false)
+
     // A SQL DEFAULT would be rendered as the JSON string "Untitled", which PostgreSQL parses as a column reference
     val displayName: Column<Component> = component("display_name").clientDefault { Component.text("Untitled") }
 

@@ -74,6 +74,7 @@ object CookingTranslations {
     const val ITEM_VANILIFE_TERIYAKI_YELLOWTAIL: String = "item.vanilife.teriyaki_yellowtail"
     const val ITEM_VANILIFE_TOMATO: String = "item.vanilife.tomato"
     const val ITEM_VANILIFE_TONKATSU: String = "item.vanilife.tonkatsu"
+    const val ITEM_VANILIFE_TSUKIMI_DANGO: String = "item.vanilife.tsukimi_dango"
     const val ITEM_VANILIFE_TUNA_SUSHI: String = "item.vanilife.tuna_sushi"
     const val ITEM_VANILIFE_UDON: String = "item.vanilife.udon"
     const val ITEM_VANILIFE_YAKISOBA: String = "item.vanilife.yakisoba"
@@ -149,6 +150,7 @@ object CookingTranslations {
         ITEM_VANILIFE_TERIYAKI_YELLOWTAIL to Translation.literal("Teriyaki Yellowtail"),
         ITEM_VANILIFE_TOMATO to Translation.literal("Tomato"),
         ITEM_VANILIFE_TONKATSU to Translation.literal("Tonkatsu"),
+        ITEM_VANILIFE_TSUKIMI_DANGO to Translation.literal("Tsukimi Dango"),
         ITEM_VANILIFE_TUNA_SUSHI to Translation.literal("Tuna Sushi"),
         ITEM_VANILIFE_UDON to Translation.literal("Udon"),
         ITEM_VANILIFE_YAKISOBA to Translation.literal("Yakisoba"),
@@ -225,6 +227,7 @@ object CookingTranslations {
         ITEM_VANILIFE_TERIYAKI_YELLOWTAIL to Translation.literal("ぶりの照り焼き"),
         ITEM_VANILIFE_TOMATO to Translation.literal("トマト"),
         ITEM_VANILIFE_TONKATSU to Translation.literal("とんかつ"),
+        ITEM_VANILIFE_TSUKIMI_DANGO to Translation.literal("月見団子"),
         ITEM_VANILIFE_TUNA_SUSHI to Translation.literal("マグロ寿司"),
         ITEM_VANILIFE_UDON to Translation.literal("うどん"),
         ITEM_VANILIFE_YAKISOBA to Translation.literal("焼きそば"),

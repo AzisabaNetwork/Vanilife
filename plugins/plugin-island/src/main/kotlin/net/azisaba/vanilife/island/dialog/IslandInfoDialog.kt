@@ -11,6 +11,7 @@ import net.azisaba.vanilife.island.IslandFeature
 import net.azisaba.vanilife.island.IslandFonts
 import net.azisaba.vanilife.island.IslandTranslations
 import net.azisaba.vanilife.island.likes.IslandLikes
+import net.azisaba.vanilife.island.taketori.FiveTreasures
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
 import net.kyori.adventure.text.format.ShadowColor
@@ -140,6 +141,9 @@ object IslandInfoDialog : KoinComponent {
                         .build()
                 )
             )
+            if (island.fiveTreasures) {
+                add(message(Component.translatable(IslandTranslations.DIALOG_VANILIFE_ISLAND_INFO_FIVE_TREASURES, FiveTreasures.COLOR)))
+            }
             add(message(Component.translatable(IslandTranslations.DIALOG_VANILIFE_ISLAND_INFO_SCORE_HINT, NamedTextColor.GRAY)))
         }
 
@@ -155,7 +159,7 @@ object IslandInfoDialog : KoinComponent {
         }
     }
 
-    /** The island's level with its level icon, followed by its stars once it has any. */
+    /** The island's level with its level icon, followed by its stars and the five-treasures mark once it has them. */
     fun level(island: Island): Component = Component.text()
         .color(NamedTextColor.WHITE)
         .append(
@@ -167,6 +171,9 @@ object IslandInfoDialog : KoinComponent {
         .also { builder ->
             if (island.stars > 0) {
                 builder.appendSpace().append(stars(island.stars))
+            }
+            if (island.fiveTreasures) {
+                builder.appendSpace().append(Component.text("✦", FiveTreasures.COLOR))
             }
         }
         .build()

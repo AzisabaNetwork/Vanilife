@@ -5,6 +5,7 @@ import net.azisaba.vanilife.DatabaseConfiguration
 import net.azisaba.vanilife.island.dragon.DragonConfiguration
 import net.azisaba.vanilife.island.gathering.GatheringConfiguration
 import net.azisaba.vanilife.island.leveling.LevelingConfiguration
+import net.azisaba.vanilife.island.taketori.FiveTreasuresConfiguration
 import net.azisaba.vanilife.island.wrack.WrackConfiguration
 
 @Serializable
@@ -13,5 +14,6 @@ internal data class Configuration(
     val leveling: LevelingConfiguration = LevelingConfiguration(),
     val wrack: WrackConfiguration = WrackConfiguration(),
     val dragon: DragonConfiguration = DragonConfiguration(),
+    val fiveTreasures: FiveTreasuresConfiguration = FiveTreasuresConfiguration(),
     val gathering: GatheringConfiguration = GatheringConfiguration(),
 )

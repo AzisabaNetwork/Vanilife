@@ -84,6 +84,7 @@ object CookingItems {
     val TERIYAKI_YELLOWTAIL: TypedKey<ServerItem> = RegistryKey.SERVER_ITEM.typedKey(Key.key(Vanilife.NAMESPACE, "teriyaki_yellowtail"))
     val TOMATO: TypedKey<ServerItem> = RegistryKey.SERVER_ITEM.typedKey(Key.key(Vanilife.NAMESPACE, "tomato"))
     val TONKATSU: TypedKey<ServerItem> = RegistryKey.SERVER_ITEM.typedKey(Key.key(Vanilife.NAMESPACE, "tonkatsu"))
+    val TSUKIMI_DANGO: TypedKey<ServerItem> = RegistryKey.SERVER_ITEM.typedKey(Key.key(Vanilife.NAMESPACE, "tsukimi_dango"))
     val TUNA_SUSHI: TypedKey<ServerItem> = RegistryKey.SERVER_ITEM.typedKey(Key.key(Vanilife.NAMESPACE, "tuna_sushi"))
     val UDON: TypedKey<ServerItem> = RegistryKey.SERVER_ITEM.typedKey(Key.key(Vanilife.NAMESPACE, "udon"))
     val YAKISOBA: TypedKey<ServerItem> = RegistryKey.SERVER_ITEM.typedKey(Key.key(Vanilife.NAMESPACE, "yakisoba"))
@@ -162,6 +163,7 @@ object CookingItems {
         event.registry().register(TERIYAKI_YELLOWTAIL, ::teriyakiYellowtail)
         event.registry().register(TOMATO, ::tomato)
         event.registry().register(TONKATSU, ::tonkatsu)
+        event.registry().register(TSUKIMI_DANGO, ::tsukimiDango)
         event.registry().register(TUNA_SUSHI, ::tunaSushi)
         event.registry().register(UDON, ::udon)
         event.registry().register(YAKISOBA, ::yakisoba)
@@ -704,6 +706,14 @@ object CookingItems {
             .category(ServerItemCategory.FOOD)
             .itemModel(CookingItemModels.TONKATSU_ITEM)
             .food(FoodProperties.food().nutrition(8).saturation(0.8f).build())
+    }
+
+    private fun tsukimiDango(builder: ServerItemRegistryEntry.Builder) {
+        builder.translationKey(CookingTranslations.ITEM_VANILIFE_TSUKIMI_DANGO)
+            .category(ServerItemCategory.DESSERT)
+            .peakSeason(*Season.FALL.subSeasons())
+            .itemModel(CookingItemModels.TSUKIMI_DANGO_ITEM)
+            .food(FoodProperties.food().nutrition(4).saturation(0.4f).build())
     }
 
     private fun tunaSushi(builder: ServerItemRegistryEntry.Builder) {
