@@ -40,3 +40,6 @@ permissions:
   vanilife.dragon.redeem:
     description: Allows redeeming dragon legacy tickets
     default: true
+  vanilife.festival.donate:
+    description: Allows /festival donate, which records a donation to the support gauge
+    default: op
