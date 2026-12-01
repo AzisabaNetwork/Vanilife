@@ -26,3 +26,8 @@ dependencies {
     compileOnlyApi(libs.packetevents)
     api(libs.postgresql)
 }
+
+// common's jar and shadowJar write the same file, which the test classpath reads
+tasks.named("test") {
+    dependsOn(":plugins:common:shadowJar")
+}
