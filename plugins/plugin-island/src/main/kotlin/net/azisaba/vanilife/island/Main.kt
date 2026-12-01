@@ -4,6 +4,9 @@ import com.github.retrooper.packetevents.PacketEvents
 import io.github.retrooper.packetevents.factory.spigot.SpigotPacketEventsBuilder
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents
 import net.azisaba.vanilife.ReloadableConfiguration
+import net.azisaba.vanilife.island.boost.DropBoostCommand
+import net.azisaba.vanilife.island.boost.DropBoostListener
+import net.azisaba.vanilife.island.boost.DropBoostService
 import net.azisaba.vanilife.island.cache.IslandCacheMap
 import net.azisaba.vanilife.island.dragon.DragonCommand
 import net.azisaba.vanilife.island.dragon.DragonService
@@ -47,6 +50,7 @@ internal class Main : JavaPlugin() {
 
         val cacheMap = IslandCacheMap(database, plugin = this, wrackConfig = config.map(Configuration::wrack))
         val dragonService = DragonService(this, cacheMap, database, config.map(Configuration::dragon))
+        val dropBoostService = DropBoostService(this, database, config.map(Configuration::dropBoost))
         val fiveTreasures = FiveTreasures(this, cacheMap)
         val ticker = IslandTicker(
             this,
@@ -68,6 +72,7 @@ internal class Main : JavaPlugin() {
                     single<IslandTicker> { ticker } onClose { it?.close() }
                     single<IslandCacheMap> { cacheMap }
                     single<DragonService> { dragonService }
+                    single<DropBoostService> { dropBoostService } onClose { it?.close() }
                     single<MoonViewing> { MoonViewing(this@Main) } onClose { it?.close() }
                     single<GatheringListener> { GatheringListener(this@Main) } onClose { it?.close() }
                 },
@@ -75,6 +80,8 @@ internal class Main : JavaPlugin() {
         }
 
         setupEventListeners(koinApp.koin)
+        server.pluginManager.registerEvents(dropBoostService, this)
+        server.pluginManager.registerEvents(DropBoostListener(this, dropBoostService, config.map(Configuration::dropBoost)), this)
         server.pluginManager.registerEvents(FiveTreasuresListener(fiveTreasures, config.map(Configuration::fiveTreasures)), this)
         setupIslandBetterHudPlaceholders()
 
@@ -82,6 +89,7 @@ internal class Main : JavaPlugin() {
         lifecycleManager.registerEventHandler(
             LifecycleEvents.COMMANDS.newHandler { event ->
                 event.registrar().register(DragonCommand(this, cacheMap, dragonService).create(), "Dragon-Island commands")
+                event.registrar().register(DropBoostCommand(this, dropBoostService).create(), "Show or start server-wide drop boosts")
                 event.registrar().register(IslandLikes.command(this), "Like the island you are visiting")
                 event.registrar().register(fiveTreasures.command(), "Show the five impossible treasures you found")
                 event.registrar().register(koinApp.koin.get<GatheringListener>().gatheringCommand(), "Open or join gatherings")

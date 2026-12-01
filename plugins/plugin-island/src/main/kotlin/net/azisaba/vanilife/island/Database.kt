@@ -1,5 +1,6 @@
 package net.azisaba.vanilife.island
 
+import net.azisaba.vanilife.island.boost.DropBoostsTable
 import net.azisaba.vanilife.island.enchantment.IslandEnchantmentsTable
 import net.azisaba.vanilife.island.likes.IslandLikesTable
 import net.azisaba.vanilife.island.storage.IslandStorageTable
@@ -12,6 +13,7 @@ internal fun Database.setupTables(): Database = transaction(this) {
     SchemaUtils.create(
         IslandsTable,
         IslandEnchantmentsTable,
+        DropBoostsTable,
         IslandStorageTable,
         IslandVisitorsTable,
         IslandLikesTable,
@@ -19,6 +21,7 @@ internal fun Database.setupTables(): Database = transaction(this) {
     SchemaUtils.addMissingColumnsStatements(
         IslandsTable,
         IslandEnchantmentsTable,
+        DropBoostsTable,
         IslandStorageTable,
         IslandVisitorsTable,
         IslandLikesTable,
