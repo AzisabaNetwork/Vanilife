@@ -101,7 +101,7 @@ internal class IslandFestival(
 
                 val now = System.currentTimeMillis()
                 FestivalDonationsTable.insert {
-                    it[FestivalDonationsTable.source] = donation.source
+                    it[FestivalDonationsTable.origin] = donation.source
                     it[FestivalDonationsTable.externalId] = donation.externalId
                     it[FestivalDonationsTable.supporterName] = donation.supporterName
                     it[FestivalDonationsTable.amount] = donation.amount
@@ -162,7 +162,7 @@ internal class IslandFestival(
 
     private fun isRecorded(donation: FestivalDonation): Boolean = FestivalDonationsTable
         .select(FestivalDonationsTable.id)
-        .where { (FestivalDonationsTable.source eq donation.source) and (FestivalDonationsTable.externalId eq donation.externalId) }
+        .where { (FestivalDonationsTable.origin eq donation.source) and (FestivalDonationsTable.externalId eq donation.externalId) }
         .any()
 
     private fun announce(donation: FestivalDonation, filled: FestivalGauge.Filled, config: FestivalConfiguration) {

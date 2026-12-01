@@ -8,7 +8,7 @@ internal object FestivalDonationsTable : Table("festival_donations") {
     val id: Column<Long> = long("id").autoIncrement()
 
     /** Where the donation came from, e.g. `stripe` or `command`. */
-    val source: Column<String> = varchar("source", 16)
+    val origin: Column<String> = varchar("source", 16)
 
     /** Id given by the payment service, so a retried notification is only counted once. */
     val externalId: Column<String?> = varchar("external_id", 128).nullable()
@@ -23,7 +23,7 @@ internal object FestivalDonationsTable : Table("festival_donations") {
     override val primaryKey: PrimaryKey = PrimaryKey(id)
 
     init {
-        uniqueIndex(source, externalId)
+        uniqueIndex(origin, externalId)
     }
 }
 
