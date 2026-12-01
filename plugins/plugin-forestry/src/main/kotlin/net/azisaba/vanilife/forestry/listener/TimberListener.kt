@@ -36,7 +36,9 @@ internal class TimberListener(
             animator.animate(context)
 
             if (!event.player.gameMode.isInvulnerable) {
-                detected.dropItems(itemStack, event.player, plugin)
+                // The listener suspends before the tree is found, so the server has already broken and dropped the
+                // block the player broke by then
+                detected.dropItems(itemStack, event.player, plugin, brokenBlock = blockState)
             }
 
             val autoSaplingEnchantment = RegistryAccess.registryAccess()
