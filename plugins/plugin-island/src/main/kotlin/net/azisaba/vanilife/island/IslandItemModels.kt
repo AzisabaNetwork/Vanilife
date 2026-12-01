@@ -13,6 +13,7 @@ object IslandItemModels {
     val FIRE_RAT_ROBE: PackedKey<PackItemModel> = PackedKey.itemModel(Vanilife.NAMESPACE, "fire_rat_robe")
     val DRAGON_NECK_JEWEL: PackedKey<PackItemModel> = PackedKey.itemModel(Vanilife.NAMESPACE, "dragon_neck_jewel")
     val SWALLOW_COWRY: PackedKey<PackItemModel> = PackedKey.itemModel(Vanilife.NAMESPACE, "swallow_cowry")
+    val DROP_BOOST_SCROLL: PackedKey<PackItemModel> = PackedKey.itemModel(Vanilife.NAMESPACE, "drop_boost_scroll")
 
     fun travelTicket(): PackItemModel = PackItemModel(PackModelItemModelProperties(IslandModels.TRAVEL_TICKET))
 
@@ -25,4 +26,6 @@ object IslandItemModels {
     fun dragonNeckJewel(): PackItemModel = PackItemModel(PackModelItemModelProperties(IslandModels.DRAGON_NECK_JEWEL))
 
     fun swallowCowry(): PackItemModel = PackItemModel(PackModelItemModelProperties(IslandModels.SWALLOW_COWRY))
+
+    fun dropBoostScroll(): PackItemModel = PackItemModel(PackModelItemModelProperties(IslandModels.DROP_BOOST_SCROLL))
 }

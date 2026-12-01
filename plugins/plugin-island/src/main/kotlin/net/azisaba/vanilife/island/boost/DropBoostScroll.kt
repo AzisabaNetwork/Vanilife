@@ -3,6 +3,7 @@ package net.azisaba.vanilife.island.boost
 import io.papermc.paper.datacomponent.DataComponentTypes
 import io.papermc.paper.datacomponent.item.ItemLore
 import net.azisaba.vanilife.Vanilife
+import net.azisaba.vanilife.island.IslandItemModels
 import net.azisaba.vanilife.island.IslandTranslations
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
@@ -49,6 +50,7 @@ internal object DropBoostScroll {
                 ).map { it.decoration(TextDecoration.ITALIC, false) }
             ),
         )
+        setData(DataComponentTypes.ITEM_MODEL, IslandItemModels.DROP_BOOST_SCROLL)
         setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, true)
         setData(DataComponentTypes.MAX_STACK_SIZE, 1)
         editPersistentDataContainer {
