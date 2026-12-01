@@ -3,6 +3,7 @@ package net.azisaba.vanilife.menuprovider.tutorial
 import io.papermc.paper.registry.keys.SoundEventKeys
 import net.azisaba.vanilife.ConfigurationHolder
 import net.azisaba.vanilife.Vanilife
+import net.azisaba.vanilife.menuprovider.tutorial.dialog.OnboardingDialogs
 import net.azisaba.vanilife.menuprovider.tutorial.dialog.TutorialDialogs
 import net.azisaba.vanilife.world.IslandsWorld
 import net.azisaba.vanilife.world.ResourceWorld
@@ -34,6 +35,8 @@ internal class TutorialManager(
 ) {
     private val bossBars: MutableMap<UUID, BossBar> = ConcurrentHashMap()
 
+    val rewards: TutorialRewards = TutorialRewards(plugin, config)
+
     val isEnabled: Boolean
         get() = config.value().enabled
 
@@ -50,7 +53,15 @@ internal class TutorialManager(
                     } else {
                         player.scheduler.runDelayed(
                             plugin,
-                            { player.showDialog(TutorialDialogs.welcome(player)) },
+                            {
+                                player.showDialog(
+                                    if (config.value().showOnboarding) {
+                                        OnboardingDialogs.page(OnboardingPage.FIRST, greeted = player)
+                                    } else {
+                                        TutorialDialogs.welcome(player)
+                                    }
+                                )
+                            },
                             null,
                             config.value().welcomeDelayTicks.coerceAtLeast(1L),
                         )
@@ -82,26 +93,51 @@ internal class TutorialManager(
         when (identifier) {
             START_KEY -> onPlayerThread(player) {
                 when (val status = TutorialStorage.read(player)) {
-                    is TutorialStatus.InProgress -> player.showDialog(TutorialDialogs.step(status.step, status.progress))
-                    TutorialStatus.Completed -> player.showDialog(TutorialDialogs.status(status))
+                    is TutorialStatus.InProgress -> player.showDialog(TutorialDialogs.step(player, status.step, status.progress))
+                    TutorialStatus.Completed -> player.showDialog(TutorialDialogs.status(player, status))
                     else -> startNow(player)
                 }
             }
             LATER_KEY -> onPlayerThread(player) {
                 when (val status = TutorialStorage.read(player)) {
                     TutorialStatus.NotStarted, TutorialStatus.Pending -> player.showDialog(TutorialDialogs.skipConfirmation())
-                    else -> player.showDialog(TutorialDialogs.status(status))
+                    else -> player.showDialog(TutorialDialogs.status(player, status))
                 }
             }
-            OPEN_STEP_KEY -> onPlayerThread(player) {
-                when (val status = TutorialStorage.read(player)) {
-                    is TutorialStatus.InProgress -> player.showDialog(TutorialDialogs.step(status.step, status.progress))
-                    else -> player.showDialog(TutorialDialogs.status(status))
-                }
+            OPEN_STEP_KEY -> openCurrentStep(player)
+            OnboardingDialogs.START_KEY -> startFromOnboarding(player)
+            OnboardingDialogs.CLOSE_KEY -> closeOnboarding(player)
+            else -> {
+                val page = OnboardingPage.byClickKey(identifier) ?: return false
+                onPlayerThread(player) { player.showDialog(OnboardingDialogs.page(page)) }
             }
-            else -> return false
         }
         return true
+    }
+
+    /** "Start the tutorial" on the last onboarding page: picks up wherever the player currently is. */
+    fun startFromOnboarding(player: Player) {
+        onPlayerThread(player) {
+            if (!isEnabled) {
+                player.closeDialog()
+                return@onPlayerThread
+            }
+            when (val status = TutorialStorage.read(player)) {
+                TutorialStatus.NotStarted, TutorialStatus.Pending, TutorialStatus.Skipped -> startNow(player)
+                is TutorialStatus.InProgress -> player.showDialog(TutorialDialogs.step(player, status.step, status.progress))
+                TutorialStatus.Completed -> player.showDialog(TutorialDialogs.status(player, status))
+            }
+        }
+    }
+
+    /** "Close" (or Esc) on the onboarding popup. Players who have not started yet get the usual reminder. */
+    fun closeOnboarding(player: Player) {
+        onPlayerThread(player) {
+            player.closeDialog()
+            if (isEnabled && TutorialStorage.read(player) == TutorialStatus.Pending) {
+                sendReminder(player, TutorialTranslations.CHAT_VANILIFE_TUTORIAL_REMINDER)
+            }
+        }
     }
 
     private fun startNow(player: Player) {
@@ -109,8 +145,18 @@ internal class TutorialManager(
         TutorialStorage.write(player, status)
         updateBossBar(player, status)
         player.playSound(Sound.sound(SoundEventKeys.BLOCK_NOTE_BLOCK_CHIME, Sound.Source.MASTER, 0.6f, 1.4f))
-        player.showDialog(TutorialDialogs.step(status.step, status.progress))
+        player.showDialog(TutorialDialogs.step(player, status.step, status.progress))
         checkWorldSteps(player, status)
+    }
+
+    /** Opens the current step, or the overview when no step is in progress. */
+    fun openCurrentStep(player: Player) {
+        onPlayerThread(player) {
+            when (val status = TutorialStorage.read(player)) {
+                is TutorialStatus.InProgress -> player.showDialog(TutorialDialogs.step(player, status.step, status.progress))
+                else -> player.showDialog(TutorialDialogs.status(player, status))
+            }
+        }
     }
 
     fun skip(player: Player) {
@@ -123,7 +169,7 @@ internal class TutorialManager(
 
     fun openStatus(player: Player) {
         onPlayerThread(player) {
-            player.showDialog(TutorialDialogs.status(TutorialStorage.read(player)))
+            player.showDialog(TutorialDialogs.status(player, TutorialStorage.read(player)))
         }
     }
 
@@ -191,6 +237,9 @@ internal class TutorialManager(
     }
 
     private fun completeStep(player: Player, step: TutorialStep) {
+        // Hand out the reward before the next step shows up, so it is already in the inventory when needed
+        rewards.grantStep(player, step)
+
         val next = step.next()
         if (next == null) {
             finish(player)
@@ -212,7 +261,7 @@ internal class TutorialManager(
 
         if (config.value().autoOpenStepDialog) {
             // Give the title a moment before the next explanation shows up
-            player.scheduler.runDelayed(plugin, { player.showDialog(TutorialDialogs.step(next, 0)) }, null, 30L)
+            player.scheduler.runDelayed(plugin, { player.showDialog(TutorialDialogs.step(player, next, 0)) }, null, 30L)
         } else {
             sendNextStep(player, next)
         }
@@ -224,6 +273,7 @@ internal class TutorialManager(
     private fun finish(player: Player) {
         TutorialStorage.write(player, TutorialStatus.Completed)
         hideBossBar(player)
+        rewards.grantCompletion(player)
 
         player.showTitle(
             Title.title(

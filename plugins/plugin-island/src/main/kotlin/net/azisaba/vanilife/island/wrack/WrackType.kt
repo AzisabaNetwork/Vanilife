@@ -116,6 +116,12 @@ sealed interface WrackType {
             putItem("fertilizer", Key.key(Vanilife.NAMESPACE, "fertilizer"), 2, 4, weight = 15, minLevel = 1)
             putItem("iron_ingot", Key.key("minecraft", "iron_ingot"), 1, 3, weight = 12, minLevel = 5)
             putItem("emerald", Key.key("minecraft", "emerald"), 1, 2, weight = 10, minLevel = 5)
+            // Lights the island portal for players who skipped the tutorial or rebuilt the frame
+            putItem("flint_and_steel", Key.key("minecraft", "flint_and_steel"), 1, 1, weight = 4, minLevel = 1)
+            // Early food: islands have no animals and little to eat at first
+            putItem("bread", Key.key("minecraft", "bread"), 1, 3, weight = 14, minLevel = 1)
+            putItem("cooked_cod", Key.key("minecraft", "cooked_cod"), 1, 2, weight = 10, minLevel = 1)
+            putItem("sweet_berries", Key.key("minecraft", "sweet_berries"), 2, 4, weight = 12, minLevel = 1)
         }
     }
 

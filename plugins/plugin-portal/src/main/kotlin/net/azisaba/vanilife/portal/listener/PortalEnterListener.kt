@@ -15,6 +15,8 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.entity.EntityPortalEnterEvent
 import org.bukkit.plugin.Plugin
+import org.bukkit.potion.PotionEffect
+import org.bukkit.potion.PotionEffectType
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.logging.Level
@@ -60,9 +62,18 @@ internal class PortalEnterListener(private val forcer: ExitForcer, private val p
             null
         }
 
-        val destination = anchorDestination ?: forcer.findSafeLocation(island.position, plugin)
-        if (player.teleportAsync(destination).await()) {
+        val exit = anchorDestination?.let { ExitForcer.Exit(it, isSafe = true) }
+            ?: forcer.findSafeLocation(island.position, plugin)
+        if (player.teleportAsync(exit.location).await()) {
             IslandPlayerMap.remove(player)
+            if (!exit.isSafe) {
+                // No safe ground nearby: let the player float down instead of risking a fall
+                player.scheduler.run(plugin, { player.addPotionEffect(SLOW_FALLING) }, null)
+            }
         }
+    }
+
+    private companion object {
+        val SLOW_FALLING: PotionEffect = PotionEffect(PotionEffectType.SLOW_FALLING, 10 * 20, 0)
     }
 }

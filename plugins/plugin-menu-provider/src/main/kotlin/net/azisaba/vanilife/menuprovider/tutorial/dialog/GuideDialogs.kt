@@ -47,6 +47,7 @@ internal object GuideDialogs {
         GuideTopic.entries.forEach { topic ->
             event.registry().register(topic.dialogKey) { builder -> topic(builder, topic) }
         }
+        event.registry().register(OnboardingDialogs.GUIDE_KEY, OnboardingDialogs::bootstrap)
         event.registry().register(GuideTopic.GUIDE) { builder -> guide(builder) }
     }
 
@@ -73,7 +74,10 @@ internal object GuideDialogs {
                     .build()
             )
             .type(
-                DialogType.dialogList(RegistrySet.keySet(RegistryKey.DIALOG, GuideTopic.entries.map(GuideTopic::dialogKey)))
+                DialogType.dialogList(
+                    // The onboarding popup comes first ("Getting started") so it can be read again at any time
+                    RegistrySet.keySet(RegistryKey.DIALOG, listOf(OnboardingDialogs.GUIDE_KEY) + GuideTopic.entries.map(GuideTopic::dialogKey)),
+                )
                     .columns(2)
                     .buttonWidth(150)
                     // No action: the client simply returns to the screen the guide was opened from

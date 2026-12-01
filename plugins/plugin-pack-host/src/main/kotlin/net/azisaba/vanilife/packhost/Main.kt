@@ -76,6 +76,7 @@ internal class Main : JavaPlugin() {
                 IslandFonts.LEVEL_ICONS to IslandFonts.levelIcons()
                 IslandFonts.WAVES to IslandFonts.waves()
                 MenuProviderFonts.MENU_ICONS to MenuProviderFonts.menuIcons()
+                MenuProviderFonts.ONBOARDING to MenuProviderFonts.onboarding()
                 NpcFonts.NPC_ICONS to NpcFonts.npcIcons()
                 GeneralFonts.DEFAULT to GeneralFonts.default()
             }

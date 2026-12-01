@@ -4,6 +4,7 @@ import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.portal.exits.ExitForcer
 import net.azisaba.vanilife.portal.finder.PortalFinder
 import net.azisaba.vanilife.portal.reset.SeasonalRestart
+import net.azisaba.vanilife.reloadableConfig
 import org.bukkit.Material
 import org.bukkit.plugin.Plugin
 import org.bukkit.plugin.java.JavaPlugin
@@ -16,6 +17,8 @@ class Main : JavaPlugin() {
     private var seasonalRestart: SeasonalRestart? = null
 
     override fun onEnable() {
+        val config = reloadableConfig(Configuration(), Configuration.serializer())
+
         koinApp = startKoin {
             modules(
                 module {
@@ -33,7 +36,7 @@ class Main : JavaPlugin() {
                             baseRadius = 8,
                             radiusVariance = 56,
                             resourceCellSpacing = 128,
-                            safeSearchRadius = 8,
+                            safeSearchRadius = config.map(Configuration::exitSearchRadius),
                         )
                     }
                 }

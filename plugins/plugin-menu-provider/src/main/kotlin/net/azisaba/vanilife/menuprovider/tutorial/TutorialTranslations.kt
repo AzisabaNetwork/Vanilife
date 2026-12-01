@@ -14,6 +14,11 @@ object TutorialTranslations {
     const val DIALOG_VANILIFE_TUTORIAL_WELCOME_START_TOOLTIP: String = "dialog.vanilife.tutorial.welcome.start.tooltip"
     const val DIALOG_VANILIFE_TUTORIAL_WELCOME_LATER: String = "dialog.vanilife.tutorial.welcome.later"
 
+    const val DIALOG_VANILIFE_ONBOARDING: String = "dialog.vanilife.onboarding"
+    const val DIALOG_VANILIFE_ONBOARDING_BACK: String = "dialog.vanilife.onboarding.back"
+    const val DIALOG_VANILIFE_ONBOARDING_NEXT: String = "dialog.vanilife.onboarding.next"
+    const val DIALOG_VANILIFE_ONBOARDING_CLOSE: String = "dialog.vanilife.onboarding.close"
+
     const val DIALOG_VANILIFE_TUTORIAL_SKIP: String = "dialog.vanilife.tutorial.skip"
     const val DIALOG_VANILIFE_TUTORIAL_SKIP_BODY: String = "dialog.vanilife.tutorial.skip.body"
     const val DIALOG_VANILIFE_TUTORIAL_SKIP_YES: String = "dialog.vanilife.tutorial.skip.yes"
@@ -22,6 +27,9 @@ object TutorialTranslations {
     const val DIALOG_VANILIFE_TUTORIAL_STEP: String = "dialog.vanilife.tutorial.step"
     const val DIALOG_VANILIFE_TUTORIAL_STEP_PROGRESS: String = "dialog.vanilife.tutorial.step.progress"
     const val DIALOG_VANILIFE_TUTORIAL_STEP_OK: String = "dialog.vanilife.tutorial.step.ok"
+    const val DIALOG_VANILIFE_TUTORIAL_STEP_REWARD: String = "dialog.vanilife.tutorial.step.reward"
+    const val DIALOG_VANILIFE_TUTORIAL_COMPLETION_REWARD: String = "dialog.vanilife.tutorial.completion_reward"
+    const val DIALOG_VANILIFE_TUTORIAL_REWARD_CLAIMED: String = "dialog.vanilife.tutorial.reward.claimed"
 
     const val DIALOG_VANILIFE_TUTORIAL_STATUS: String = "dialog.vanilife.tutorial.status"
     const val DIALOG_VANILIFE_TUTORIAL_STATUS_CURRENT: String = "dialog.vanilife.tutorial.status.current"
@@ -60,11 +68,18 @@ object TutorialTranslations {
     const val CHAT_VANILIFE_TUTORIAL_NEXT_STEP: String = "chat.vanilife.tutorial.next_step"
     const val CHAT_VANILIFE_TUTORIAL_OPEN: String = "chat.vanilife.tutorial.open"
     const val CHAT_VANILIFE_TUTORIAL_SKIPPED: String = "chat.vanilife.tutorial.skipped"
+    const val CHAT_VANILIFE_TUTORIAL_REWARD: String = "chat.vanilife.tutorial.reward"
+    const val CHAT_VANILIFE_TUTORIAL_REWARD_SEPARATOR: String = "chat.vanilife.tutorial.reward.separator"
 
     private fun step(step: TutorialStep, objective: String, description: Translation, hint: String): List<Pair<String, Translation>> = listOf(
         step.objectiveKey to Translation.literal(objective),
         step.descriptionKey to description,
         step.hintKey to Translation.literal(hint),
+    )
+
+    private fun onboarding(page: OnboardingPage, title: String, body: String): List<Pair<String, Translation>> = listOf(
+        page.titleKey to Translation.literal(title),
+        page.bodyKey to Translation.literal(body),
     )
 
     private fun guide(topic: GuideTopic, title: String, vararg paragraphs: Translation): List<Pair<String, Translation>> =
@@ -92,6 +107,39 @@ object TutorialTranslations {
         add(DIALOG_VANILIFE_TUTORIAL_WELCOME_START_TOOLTIP to Translation.literal("Learn the basics through 6 short goals"))
         add(DIALOG_VANILIFE_TUTORIAL_WELCOME_LATER to Translation.literal("Maybe later"))
 
+        add(DIALOG_VANILIFE_ONBOARDING to Translation.literal("Getting started"))
+        add(DIALOG_VANILIFE_ONBOARDING_BACK to Translation.literal("← Back"))
+        add(DIALOG_VANILIFE_ONBOARDING_NEXT to Translation.literal("Next →"))
+        add(DIALOG_VANILIFE_ONBOARDING_CLOSE to Translation.literal("Close"))
+        addAll(
+            onboarding(
+                OnboardingPage.WELCOME,
+                "Welcome to Vanilife!",
+                "This island is all yours. Grow it and make your own island life.",
+            )
+        )
+        addAll(
+            onboarding(
+                OnboardingPage.GROW,
+                "Grow your island",
+                "Chop trees, grow crops and build. Everything you do on your island raises its level and unlocks new features.",
+            )
+        )
+        addAll(
+            onboarding(
+                OnboardingPage.WRACK,
+                "Collect drifting bottles",
+                "Bottles wash up from the sea. Open them for saplings, bone meal and enchantments that make island life easier.",
+            )
+        )
+        addAll(
+            onboarding(
+                OnboardingPage.PORTAL,
+                "Off to the resource world",
+                "Light a fire inside the prismarine frame on your island to open a portal. Gather ores and materials in the resource world.",
+            )
+        )
+
         add(DIALOG_VANILIFE_TUTORIAL_SKIP to Translation.literal("Skip the tutorial?"))
         add(DIALOG_VANILIFE_TUTORIAL_SKIP_BODY to Translation.literal("You can restart it any time from \"Tutorial\" in the menu or with /tutorial."))
         add(DIALOG_VANILIFE_TUTORIAL_SKIP_YES to Translation.literal("Skip"))
@@ -103,6 +151,11 @@ object TutorialTranslations {
                 Translation.literal("  ") + Translation.placeholder() + Translation.literal(" / ") + Translation.placeholder()
         )
         add(DIALOG_VANILIFE_TUTORIAL_STEP_OK to Translation.literal("Let's go!"))
+        add(DIALOG_VANILIFE_TUTORIAL_STEP_REWARD to Translation.literal("Reward for clearing this step"))
+        add(DIALOG_VANILIFE_TUTORIAL_COMPLETION_REWARD to Translation.literal("Reward for finishing the tutorial"))
+        add(DIALOG_VANILIFE_TUTORIAL_REWARD_CLAIMED to Translation.literal(" (already received)"))
+        add(CHAT_VANILIFE_TUTORIAL_REWARD to Translation.literal("Reward: ") + Translation.placeholder())
+        add(CHAT_VANILIFE_TUTORIAL_REWARD_SEPARATOR to Translation.literal(", "))
 
         add(DIALOG_VANILIFE_TUTORIAL_STATUS to Translation.literal("Tutorial"))
         add(DIALOG_VANILIFE_TUTORIAL_STATUS_CURRENT to Translation.literal("Current goal:"))
@@ -204,7 +257,7 @@ object TutorialTranslations {
                     "Light a fire inside the prismarine frame on your island to open a portal. " +
                         "Step into it to visit the resource world, where you can gather ores and materials."
                 ),
-                "Hint: Use flint and steel to light the fire. Frozen ores can be found in icy caves.",
+                "Hint: Use flint and steel to light the fire. You get one for clearing step 4, and drift sometimes brings one too.",
             )
         )
         addAll(
@@ -292,6 +345,7 @@ object TutorialTranslations {
                 Translation.literal("In the resource world you can gather ores, wood and other materials."),
                 Translation.literal("Caves in cold regions sometimes hold frozen ores."),
                 Translation.literal("To go home, choose \"Return to Island\" in the menu."),
+                Translation.literal("Sleep in a bed in the resource world, and the portal will bring you out at that bed from then on."),
             )
         )
         addAll(
@@ -363,6 +417,39 @@ object TutorialTranslations {
         add(DIALOG_VANILIFE_TUTORIAL_WELCOME_START_TOOLTIP to Translation.literal("6つのかんたんな目標で遊び方を覚えよう"))
         add(DIALOG_VANILIFE_TUTORIAL_WELCOME_LATER to Translation.literal("あとで"))
 
+        add(DIALOG_VANILIFE_ONBOARDING to Translation.literal("はじめに"))
+        add(DIALOG_VANILIFE_ONBOARDING_BACK to Translation.literal("← 戻る"))
+        add(DIALOG_VANILIFE_ONBOARDING_NEXT to Translation.literal("次へ →"))
+        add(DIALOG_VANILIFE_ONBOARDING_CLOSE to Translation.literal("閉じる"))
+        addAll(
+            onboarding(
+                OnboardingPage.WELCOME,
+                "ばにらいふへようこそ！",
+                "ここはあなただけの島です。島を育てて、自分だけの暮らしをつくりましょう。",
+            )
+        )
+        addAll(
+            onboarding(
+                OnboardingPage.GROW,
+                "島を育てよう",
+                "木を切る、作物を育てる、建築する。島で何かをするたびに島レベルが上がり、新しい機能が解放されていきます。",
+            )
+        )
+        addAll(
+            onboarding(
+                OnboardingPage.WRACK,
+                "漂流物を拾おう",
+                "海からビンが流れ着きます。開けると苗木や骨粉、島の暮らしを便利にするエンチャントが手に入ります。",
+            )
+        )
+        addAll(
+            onboarding(
+                OnboardingPage.PORTAL,
+                "資源ワールドへ",
+                "島にあるプリズマリンの枠の内側に火をつけるとポータルが開きます。鉱石や素材は資源ワールドで集めましょう。",
+            )
+        )
+
         add(DIALOG_VANILIFE_TUTORIAL_SKIP to Translation.literal("チュートリアルをスキップしますか？"))
         add(DIALOG_VANILIFE_TUTORIAL_SKIP_BODY to Translation.literal("メニューの「チュートリアル」か /tutorial で、いつでも再開できます。"))
         add(DIALOG_VANILIFE_TUTORIAL_SKIP_YES to Translation.literal("スキップする"))
@@ -374,6 +461,11 @@ object TutorialTranslations {
                 Translation.literal("　") + Translation.placeholder() + Translation.literal(" / ") + Translation.placeholder()
         )
         add(DIALOG_VANILIFE_TUTORIAL_STEP_OK to Translation.literal("やってみる！"))
+        add(DIALOG_VANILIFE_TUTORIAL_STEP_REWARD to Translation.literal("このステップのクリア報酬"))
+        add(DIALOG_VANILIFE_TUTORIAL_COMPLETION_REWARD to Translation.literal("チュートリアル完了の報酬"))
+        add(DIALOG_VANILIFE_TUTORIAL_REWARD_CLAIMED to Translation.literal("（受け取り済み）"))
+        add(CHAT_VANILIFE_TUTORIAL_REWARD to Translation.literal("報酬: ") + Translation.placeholder())
+        add(CHAT_VANILIFE_TUTORIAL_REWARD_SEPARATOR to Translation.literal("、"))
 
         add(DIALOG_VANILIFE_TUTORIAL_STATUS to Translation.literal("チュートリアル"))
         add(DIALOG_VANILIFE_TUTORIAL_STATUS_CURRENT to Translation.literal("現在の目標："))
@@ -475,7 +567,7 @@ object TutorialTranslations {
                     "島にあるプリズマリンの枠の内側に火をつけると、ポータルが開きます。" +
                         "ポータルに入ると、鉱石や素材を集められる資源ワールドへ行けます。"
                 ),
-                "ヒント：火は火打石と打ち金でつけられます。寒い洞窟では凍った鉱石が見つかることも。",
+                "ヒント：火は火打石と打ち金でつけます。ステップ4のクリア報酬でもらえるほか、漂流物からもまれに出ます。",
             )
         )
         addAll(
@@ -553,6 +645,7 @@ object TutorialTranslations {
                 Translation.literal("資源ワールドでは、鉱石や木材などの素材を集められます。"),
                 Translation.literal("寒い地域の洞窟では、凍った鉱石が手に入ることがあります。"),
                 Translation.literal("島へ帰るときは、メニューの「島に戻る」を選びましょう。"),
+                Translation.literal("資源ワールドでベッドに寝ると、次からはポータルを通るとそのベッドのところに出られます。"),
             )
         )
         addAll(
