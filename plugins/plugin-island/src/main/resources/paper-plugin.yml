@@ -18,6 +18,9 @@ dependencies:
     packetevents:
       load: BEFORE
 permissions:
+  vanilife.boost.admin:
+    description: Allows /boost give and /boost start, which hand out drop boost scrolls and start drop boosts
+    default: op
   vanilife.dragon.admin.*:
     description: Allows all Dragon-Island admin operations
     default: op

@@ -28,6 +28,25 @@ object IslandTranslations {
     const val DIALOG_VANILIFE_ISLAND_INFO_SCORE_HINT: String = "dialog.vanilife.island_info.score_hint"
     const val DIALOG_VANILIFE_ISLAND_INFO_FIVE_TREASURES: String = "dialog.vanilife.island_info.five_treasures"
 
+    const val ITEM_VANILIFE_DROP_BOOST_SCROLL: String = "item.vanilife.drop_boost_scroll"
+    const val ITEM_VANILIFE_DROP_BOOST_SCROLL_EFFECT: String = "item.vanilife.drop_boost_scroll.effect"
+    const val ITEM_VANILIFE_DROP_BOOST_SCROLL_USE: String = "item.vanilife.drop_boost_scroll.use"
+    const val ITEM_VANILIFE_DROP_BOOST_SCROLL_OWNER: String = "item.vanilife.drop_boost_scroll.owner"
+    const val ISLAND_DROP_BOOST_USED: String = "island.drop_boost.used"
+    const val ISLAND_DROP_BOOST_STARTED: String = "island.drop_boost.started"
+    const val ISLAND_DROP_BOOST_EXPIRED: String = "island.drop_boost.expired"
+    const val ISLAND_DROP_BOOST_ONGOING: String = "island.drop_boost.ongoing"
+    const val ISLAND_DROP_BOOST_OVER_CAP: String = "island.drop_boost.over_cap"
+    const val ISLAND_DROP_BOOST_NOT_OWNER: String = "island.drop_boost.not_owner"
+    const val ISLAND_DROP_BOOST_ALREADY_USED: String = "island.drop_boost.already_used"
+    const val ISLAND_DROP_BOOST_FAILED: String = "island.drop_boost.failed"
+    const val ISLAND_DROP_BOOST_RECEIVED: String = "island.drop_boost.received"
+    const val ISLAND_DROP_BOOST_STATUS: String = "island.drop_boost.status"
+    const val ISLAND_DROP_BOOST_STATUS_NONE: String = "island.drop_boost.status.none"
+    const val ISLAND_DROP_BOOST_ENTRY: String = "island.drop_boost.entry"
+    const val ISLAND_DROP_BOOST_TIME: String = "island.drop_boost.time"
+    const val ISLAND_DROP_BOOST_DESCRIPTION: String = "island.drop_boost.description"
+
     const val DIALOG_VANILIFE_TRAVEL: String = "dialog.vanilife.travel"
     const val DIALOG_VANILIFE_TRAVEL_DESCRIPTION: String = "dialog.vanilife.travel.description"
     const val DIALOG_VANILIFE_TRAVEL_EMPTY: String = "dialog.vanilife.travel.empty"
@@ -224,6 +243,30 @@ object IslandTranslations {
         ISLAND_STAR_UP_REWARD to Translation.literal("A treasure is drifting toward your beach."),
         ISLAND_STAR_UP_BROADCAST to Translation.placeholder() + Translation.literal("'s island \"") + Translation.placeholder() +
             Translation.literal("\" reached ") + Translation.placeholder() + Translation.literal("!"),
+        ITEM_VANILIFE_DROP_BOOST_SCROLL to Translation.literal("Drop Boost Scroll"),
+        ITEM_VANILIFE_DROP_BOOST_SCROLL_EFFECT to Translation.literal("Everyone's drops ×") + Translation.placeholder() +
+            Translation.literal(" (") + Translation.placeholder() + Translation.literal(") for ") + Translation.placeholder() +
+            Translation.literal(" min"),
+        ITEM_VANILIFE_DROP_BOOST_SCROLL_USE to Translation.literal("Right-click to start the boost"),
+        ITEM_VANILIFE_DROP_BOOST_SCROLL_OWNER to Translation.literal("Only ") + Translation.placeholder() + Translation.literal(" can use this"),
+        ISLAND_DROP_BOOST_USED to Translation.literal("✦ ") + Translation.placeholder() + Translation.literal(" started a ") + Translation.placeholder() + Translation.literal(" drop boost for ") + Translation.placeholder() +
+            Translation.literal(" min! Drops are now ×") + Translation.placeholder(),
+        ISLAND_DROP_BOOST_STARTED to Translation.literal("✦ A ") + Translation.placeholder() + Translation.literal(" drop boost started for ") + Translation.placeholder() +
+            Translation.literal(" min! Drops are now ×") + Translation.placeholder(),
+        ISLAND_DROP_BOOST_EXPIRED to Translation.literal("✦ A ") + Translation.placeholder() + Translation.literal(" drop boost ended. Drops are now ×") + Translation.placeholder(),
+        ISLAND_DROP_BOOST_ONGOING to Translation.literal("✦ A drop boost is running! Drops are ×") + Translation.placeholder() + Translation.literal(" (/boost)"),
+        ISLAND_DROP_BOOST_OVER_CAP to Translation.literal("Using this would raise drops above ×") + Translation.placeholder() +
+            Translation.literal(". Please wait until a boost ends."),
+        ISLAND_DROP_BOOST_NOT_OWNER to Translation.literal("This scroll belongs to ") + Translation.placeholder() + Translation.literal("."),
+        ISLAND_DROP_BOOST_ALREADY_USED to Translation.literal("This scroll has already been used."),
+        ISLAND_DROP_BOOST_FAILED to Translation.literal("Could not use the scroll. Please try again later."),
+        ISLAND_DROP_BOOST_RECEIVED to Translation.literal("You received ") + Translation.placeholder() +
+            Translation.literal(" Drop Boost Scroll(s)! Right-click one to boost everyone's drops."),
+        ISLAND_DROP_BOOST_STATUS to Translation.literal("✦ Drop rate: ×") + Translation.placeholder(),
+        ISLAND_DROP_BOOST_STATUS_NONE to Translation.literal("✦ No drop boost is running."),
+        ISLAND_DROP_BOOST_ENTRY to Translation.literal(" ") + Translation.placeholder() + Translation.literal(": ") + Translation.placeholder() + Translation.literal(" left"),
+        ISLAND_DROP_BOOST_TIME to Translation.placeholder() + Translation.literal("h ") + Translation.placeholder() + Translation.literal("m"),
+        ISLAND_DROP_BOOST_DESCRIPTION to Translation.literal("Boosts drops of mobs killed by players, ores and fully grown crops."),
         ISLAND_MOON_NIGHT to Translation.literal(
             "☽ Tonight is a full moon. Look up at the moon from an island for a while to enjoy moon-viewing. " +
                 "The more people view it together on one island, the more the island grows!"
@@ -406,6 +449,31 @@ object IslandTranslations {
         ISLAND_STAR_UP_REWARD to Translation.literal("お祝いの宝物が浜辺に流れ着きます。"),
         ISLAND_STAR_UP_BROADCAST to Translation.placeholder() + Translation.literal(" さんの島「") + Translation.placeholder() +
             Translation.literal("」が ") + Translation.placeholder() + Translation.literal(" になりました！"),
+        ITEM_VANILIFE_DROP_BOOST_SCROLL to Translation.literal("ドロップ率上昇の巻物"),
+        ITEM_VANILIFE_DROP_BOOST_SCROLL_EFFECT to Translation.literal("サーバー全体のドロップ ") + Translation.placeholder() +
+            Translation.literal(" 倍（") + Translation.placeholder() + Translation.literal("）・") + Translation.placeholder() +
+            Translation.literal(" 分間"),
+        ITEM_VANILIFE_DROP_BOOST_SCROLL_USE to Translation.literal("右クリックでブーストを始める"),
+        ITEM_VANILIFE_DROP_BOOST_SCROLL_OWNER to Translation.placeholder() + Translation.literal(" さん専用"),
+        ISLAND_DROP_BOOST_USED to Translation.literal("✦ ") + Translation.placeholder() + Translation.literal(" さんがドロップ率 ") + Translation.placeholder() + Translation.literal(" のブーストを使いました！（") +
+            Translation.placeholder() + Translation.literal(" 分間）いまのドロップ率は ") + Translation.placeholder() + Translation.literal(" 倍です"),
+        ISLAND_DROP_BOOST_STARTED to Translation.literal("✦ ドロップ率 ") + Translation.placeholder() + Translation.literal(" のブーストが始まりました！（") + Translation.placeholder() +
+            Translation.literal(" 分間）いまのドロップ率は ") + Translation.placeholder() + Translation.literal(" 倍です"),
+        ISLAND_DROP_BOOST_EXPIRED to Translation.literal("✦ ドロップ率 ") + Translation.placeholder() + Translation.literal(" のブーストが終わりました。いまのドロップ率は ") + Translation.placeholder() +
+            Translation.literal(" 倍です"),
+        ISLAND_DROP_BOOST_ONGOING to Translation.literal("✦ ドロップ率ブースト中！いまのドロップ率は ") + Translation.placeholder() + Translation.literal(" 倍です（/boost）"),
+        ISLAND_DROP_BOOST_OVER_CAP to Translation.literal("使うとドロップ率が ") + Translation.placeholder() +
+            Translation.literal(" 倍を超えるため、今は使えません。ほかのブーストが終わるまで待ってください。"),
+        ISLAND_DROP_BOOST_NOT_OWNER to Translation.literal("この巻物は ") + Translation.placeholder() + Translation.literal(" さん専用です。"),
+        ISLAND_DROP_BOOST_ALREADY_USED to Translation.literal("この巻物はすでに使われています。"),
+        ISLAND_DROP_BOOST_FAILED to Translation.literal("巻物を使えませんでした。しばらくしてからもう一度試してください。"),
+        ISLAND_DROP_BOOST_RECEIVED to Translation.literal("ドロップ率上昇の巻物を ") + Translation.placeholder() +
+            Translation.literal(" 枚受け取りました！右クリックで使うと、サーバー全体のドロップが増えます。"),
+        ISLAND_DROP_BOOST_STATUS to Translation.literal("✦ いまのドロップ率：") + Translation.placeholder() + Translation.literal(" 倍"),
+        ISLAND_DROP_BOOST_STATUS_NONE to Translation.literal("✦ いまはドロップ率ブーストはありません。"),
+        ISLAND_DROP_BOOST_ENTRY to Translation.literal(" ") + Translation.placeholder() + Translation.literal("：あと ") + Translation.placeholder(),
+        ISLAND_DROP_BOOST_TIME to Translation.placeholder() + Translation.literal(" 時間 ") + Translation.placeholder() + Translation.literal(" 分"),
+        ISLAND_DROP_BOOST_DESCRIPTION to Translation.literal("対象：プレイヤーが倒したモブ、鉱石、育ちきった作物のドロップ"),
         ISLAND_MOON_NIGHT to Translation.literal(
             "☽ 今夜は満月です。島で夜空の月をしばらく見上げると、お月見ができます。" +
                 "同じ島でみんなで見るほど、島が大きく育ちます！"

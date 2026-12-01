@@ -196,6 +196,7 @@ internal class Main : JavaPlugin() {
                 IslandItemModels.FIRE_RAT_ROBE to IslandItemModels.fireRatRobe()
                 IslandItemModels.DRAGON_NECK_JEWEL to IslandItemModels.dragonNeckJewel()
                 IslandItemModels.SWALLOW_COWRY to IslandItemModels.swallowCowry()
+                IslandItemModels.DROP_BOOST_SCROLL to IslandItemModels.dropBoostScroll()
             }
 
             lang {
@@ -326,6 +327,7 @@ internal class Main : JavaPlugin() {
                 IslandModels.FIRE_RAT_ROBE to IslandModels.fireRatRobe()
                 IslandModels.DRAGON_NECK_JEWEL to IslandModels.dragonNeckJewel()
                 IslandModels.SWALLOW_COWRY to IslandModels.swallowCowry()
+                IslandModels.DROP_BOOST_SCROLL to IslandModels.dropBoostScroll()
             }
 
             sounds {
