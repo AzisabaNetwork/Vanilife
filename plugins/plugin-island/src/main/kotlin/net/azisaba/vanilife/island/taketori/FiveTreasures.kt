@@ -37,6 +37,23 @@ internal class FiveTreasures(private val plugin: Plugin, private val cacheMap: I
         player.scheduler.run(plugin, { record(player, treasure) }, null)
     }
 
+    /**
+     * Gives [treasure] straight to [player] and records it, for finds that are not at a block next to the player
+     * (a fish surfaces far out on the water). Safe to call from any thread: it runs on the player's region thread.
+     */
+    fun give(player: Player, treasure: FiveTreasure) {
+        player.scheduler.run(
+            plugin,
+            {
+                player.inventory.addItem(ItemStack.of(treasure.item)).values.forEach { rest ->
+                    player.world.dropItemNaturally(player.location, rest)
+                }
+                record(player, treasure)
+            },
+            null,
+        )
+    }
+
     /** Shows the legend of the five treasures once, the first time [player] meets a glowing bamboo. */
     fun introduce(player: Player) {
         if (player.persistentDataContainer.has(INTRODUCED_KEY, PersistentDataType.BYTE)) return
