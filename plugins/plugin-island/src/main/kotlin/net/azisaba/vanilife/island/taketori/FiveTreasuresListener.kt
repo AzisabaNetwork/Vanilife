@@ -63,7 +63,9 @@ internal class FiveTreasuresListener(
     @EventHandler
     fun onPlayerCatchFish(event: PlayerCatchFishEvent) {
         if (roll(config.value().swallowCowryChance)) {
-            treasures.award(event.player, FiveTreasure.SWALLOW_COWRY, event.player.location)
+            // The event runs on the region of the spot where the fish surfaced, not necessarily the player's, and
+            // an item dropped there would float far out on the water
+            treasures.give(event.player, FiveTreasure.SWALLOW_COWRY)
         }
     }
 
