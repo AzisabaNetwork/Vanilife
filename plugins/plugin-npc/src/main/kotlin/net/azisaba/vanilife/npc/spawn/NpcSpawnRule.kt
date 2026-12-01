@@ -1,7 +1,7 @@
 package net.azisaba.vanilife.npc.spawn
 
-import kotlinx.serialization.Serializable
 import io.papermc.paper.math.Position
+import kotlinx.serialization.Serializable
 import net.azisaba.serialization.KeySerializer
 import net.kyori.adventure.key.Key
 import org.bukkit.block.Biome
