@@ -15,6 +15,7 @@ import net.azisaba.vanilife.island.festival.FestivalConfiguration
 import net.azisaba.vanilife.island.festival.IslandFestival
 import net.azisaba.vanilife.island.festival.StripeWebhook
 import net.azisaba.vanilife.island.gathering.GatheringListener
+import net.azisaba.vanilife.island.hunger.IslandHungerListener
 import net.azisaba.vanilife.island.leveling.LevelingConfiguration
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
 import net.azisaba.vanilife.island.likes.IslandLikes
@@ -94,6 +95,7 @@ internal class Main : JavaPlugin() {
         server.pluginManager.registerEvents(DropBoostListener(this, dropBoostService, config.map(Configuration::dropBoost)), this)
         server.pluginManager.registerEvents(FiveTreasuresListener(fiveTreasures, config.map(Configuration::fiveTreasures)), this)
         server.pluginManager.registerEvents(festival, this)
+        server.pluginManager.registerEvents(IslandHungerListener(config.map(Configuration::hunger)), this)
         val testCommand = TestCommand(this, cacheMap, config, fiveTreasures)
         server.pluginManager.registerEvents(testCommand, this)
         stripeWebhook = StripeWebhook.start(this, festival, festivalConfig.map(FestivalConfiguration::stripe))

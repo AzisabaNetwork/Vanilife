@@ -6,6 +6,7 @@ import net.azisaba.vanilife.island.boost.DropBoostConfiguration
 import net.azisaba.vanilife.island.dragon.DragonConfiguration
 import net.azisaba.vanilife.island.festival.FestivalConfiguration
 import net.azisaba.vanilife.island.gathering.GatheringConfiguration
+import net.azisaba.vanilife.island.hunger.HungerConfiguration
 import net.azisaba.vanilife.island.leveling.LevelingConfiguration
 import net.azisaba.vanilife.island.taketori.FiveTreasuresConfiguration
 import net.azisaba.vanilife.island.wrack.WrackConfiguration
@@ -20,4 +21,5 @@ internal data class Configuration(
     val fiveTreasures: FiveTreasuresConfiguration = FiveTreasuresConfiguration(),
     val gathering: GatheringConfiguration = GatheringConfiguration(),
     val festival: FestivalConfiguration = FestivalConfiguration(),
+    val hunger: HungerConfiguration = HungerConfiguration(),
 )
