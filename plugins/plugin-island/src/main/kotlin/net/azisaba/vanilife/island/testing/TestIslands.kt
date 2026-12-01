@@ -13,7 +13,7 @@ import java.util.concurrent.ConcurrentMap
  * there at any time. The operator who made it acts as its owner (level-ups, wracks), but test islands are left out
  * of everything players can see or compare: the travel list, likes, announcements and enchantment unlock rates.
  *
- * Test settings (a festival, a drop boost or a full moon) are kept in memory per operator and only change what that
+ * Test settings (a festival, a drop boost, a full moon, snow or a first sunrise) are kept in memory per operator and only change what that
  * operator or their test islands get; they end when the operator leaves.
  */
 object TestIslands {
@@ -63,6 +63,12 @@ object TestIslands {
         val moon: TestMoon? = null,
         /** Whether the operator viewed the test moon; kept here so their real moon-viewing record is untouched. */
         val moonViewed: Boolean = false,
+        /** Whether snow falls on the operator's test islands (snow festival). */
+        val snow: Boolean = false,
+        /** Whether the operator has a first sunrise of their own to watch. */
+        val sunrise: Boolean = false,
+        /** Whether the operator watched the test sunrise; kept here so their real record is untouched. */
+        val sunriseSeen: Boolean = false,
     ) {
         companion object {
             val NONE: Session = Session()

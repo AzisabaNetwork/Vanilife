@@ -14,6 +14,7 @@ import net.azisaba.vanilife.island.leveling.LevelDataAccessor
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
 import net.azisaba.vanilife.island.likes.IslandLikes
 import net.azisaba.vanilife.island.likes.LikeAccessor
+import net.azisaba.vanilife.island.seasonal.SnowSculptureContest
 import net.azisaba.vanilife.island.storage.StorageAccessor
 import net.azisaba.vanilife.island.visitors.VisitorsAccessor
 import net.azisaba.vanilife.island.waves.WaveAccessor
@@ -125,6 +126,7 @@ class Island internal constructor(
 
         beginVisit(player)
         IslandLikes.invite(player, this)
+        SnowSculptureContest.invite(player, this)
         addWaveViewer(player.uniqueId)
         addWrackViewer(player)
     }

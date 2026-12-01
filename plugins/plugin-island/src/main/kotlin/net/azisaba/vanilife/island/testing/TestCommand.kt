@@ -23,9 +23,13 @@ import net.azisaba.vanilife.island.boost.DropBoost
 import net.azisaba.vanilife.island.cache.IslandCacheMap
 import net.azisaba.vanilife.island.festival.FestivalDonation
 import net.azisaba.vanilife.island.leveling.LevelUpAnimator
+import net.azisaba.vanilife.island.seasonal.NewYear
+import net.azisaba.vanilife.island.seasonal.SeasonalCalendarDialog
+import net.azisaba.vanilife.island.seasonal.SnowSculptureContest
 import net.azisaba.vanilife.island.taketori.FiveTreasure
 import net.azisaba.vanilife.island.taketori.FiveTreasures
 import net.azisaba.vanilife.island.wrack.WrackType
+import net.azisaba.vanilife.life.SeasonalEvent
 import net.kyori.adventure.key.Key
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
@@ -38,6 +42,7 @@ import org.bukkit.event.player.PlayerQuitEvent
 import org.bukkit.inventory.ItemStack
 import org.bukkit.plugin.Plugin
 import java.time.Duration
+import java.time.LocalDate
 import java.util.Locale
 import java.util.concurrent.CompletableFuture
 import java.util.logging.Level
@@ -53,6 +58,9 @@ import kotlin.random.Random
  *   boost on your own drops, or a full-moon night for yourself only
  * - `season <season> <stage> [minutes]`, `season reset`: pretend it is another sub-season, for every player
  * - `treasure <treasure>`, `treasures reset`: get a treasure item, or forget the treasures you found
+ * - `snow on|off`, `snow results`: snow on your test islands whatever the date, or the contest standings for you only
+ * - `newyear`, `sunrise on|off`: the New Year countdown for you only, or a first sunrise of your own
+ * - `calendar <yyyy-mm-dd>`: the seasonal calendar as of another day
  * - `status`: your test settings
  *
  * Nothing here touches the support gauge, running drop boosts or what players see in the travel list.
@@ -62,6 +70,7 @@ internal class TestCommand(
     private val cacheMap: IslandCacheMap,
     private val config: ConfigurationHolder<Configuration>,
     private val fiveTreasures: FiveTreasures,
+    private val newYear: NewYear,
 ) : Listener {
     fun create(): LiteralCommandNode<CommandSourceStack> = Commands.literal("vtest")
         .requires { it.sender.hasPermission(PERMISSION) }
@@ -169,6 +178,39 @@ internal class TestCommand(
                 Commands.literal("reset").executes { player(it) { player -> resetTreasures(player) } }
             )
         )
+        .then(
+            Commands.literal("snow")
+                .then(Commands.literal("on").executes { player(it) { player -> setSnow(player, on = true) } })
+                .then(Commands.literal("off").executes { player(it) { player -> setSnow(player, on = false) } })
+                .then(Commands.literal("results").executes { player(it) { player -> launch(player) { snowResults(player) } } })
+        )
+        .then(
+            Commands.literal("newyear").executes {
+                player(it) { player ->
+                    player.sendMessage(Component.translatable(TestTranslations.VTEST_NEW_YEAR, COLOR))
+                    newYear.testCountdown(player)
+                }
+            }
+        )
+        .then(
+            Commands.literal("sunrise")
+                .then(Commands.literal("on").executes { player(it) { player -> setSunrise(player, on = true) } })
+                .then(Commands.literal("off").executes { player(it) { player -> setSunrise(player, on = false) } })
+        )
+        .then(
+            Commands.literal("calendar").then(
+                Commands.argument(DATE, StringArgumentType.word()).executes { ctx ->
+                    val date = runCatching { LocalDate.parse(StringArgumentType.getString(ctx, DATE)) }.getOrNull()
+                    player(ctx) { player ->
+                        if (date == null) {
+                            player.sendMessage(Component.translatable(TestTranslations.VTEST_CALENDAR_INVALID, NamedTextColor.RED))
+                        } else {
+                            launch(player) { player.showDialog(SeasonalCalendarDialog.create(player, date)) }
+                        }
+                    }
+                }
+            )
+        )
         .then(Commands.literal("status").executes { player(it) { player -> status(player) } })
         .build()
 
@@ -273,6 +315,34 @@ internal class TestCommand(
             // The moon is highest at midnight; only this player's time changes
             player.setPlayerTime(MIDNIGHT, false)
             player.sendMessage(Component.translatable(TestTranslations.VTEST_MOON_ON, COLOR, moonText(moon)))
+        }
+    }
+
+    private fun setSnow(player: Player, on: Boolean) {
+        TestIslands.updateSession(player.uniqueId) { it.copy(snow = on) }
+        player.sendMessage(Component.translatable(if (on) TestTranslations.VTEST_SNOW_ON else TestTranslations.VTEST_SNOW_OFF, COLOR))
+    }
+
+    private suspend fun snowResults(player: Player) {
+        val year = SnowSculptureContest.runningFestival()?.year
+            ?: SeasonalEvent.SNOW_FESTIVAL.lastOccurrenceBefore(LocalDate.now()).year
+        val standings = SnowSculptureContest.standings(year)
+        player.sendMessage(Component.translatable(TestTranslations.VTEST_SNOW_RESULTS, COLOR, Component.text(year)))
+        if (standings.isEmpty()) {
+            player.sendMessage(Component.translatable(TestTranslations.VTEST_SNOW_RESULTS_EMPTY, NamedTextColor.GRAY))
+        }
+        standings.forEach { player.sendMessage(SnowSculptureContest.rankLine(it)) }
+    }
+
+    // Runs on the player's region thread (commands from players do)
+    private fun setSunrise(player: Player, on: Boolean) {
+        TestIslands.updateSession(player.uniqueId) { it.copy(sunrise = on, sunriseSeen = false) }
+        if (on) {
+            player.setPlayerTime(DAWN, false)
+            player.sendMessage(Component.translatable(TestTranslations.VTEST_SUNRISE_ON, COLOR))
+        } else {
+            player.resetPlayerTime()
+            player.sendMessage(Component.translatable(TestTranslations.VTEST_SUNRISE_OFF, COLOR))
         }
     }
 
@@ -389,11 +459,13 @@ internal class TestCommand(
         private const val SEASON: String = "season"
         private const val STAGE: String = "stage"
         private const val MINUTES: String = "minutes"
+        private const val DATE: String = "date"
 
         private const val DEFAULT_SEASON_MINUTES: Int = 30
         private const val MAX_SEASON_MINUTES: Int = 24 * 60
         private const val MAX_TEST_BOOST_PERCENT: Int = 1000
         private const val MIDNIGHT: Long = 18_000L
+        private const val DAWN: Long = 23_500L
 
         private val COLOR = NamedTextColor.AQUA
     }

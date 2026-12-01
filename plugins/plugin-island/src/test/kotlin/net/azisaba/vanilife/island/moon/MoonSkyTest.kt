@@ -35,4 +35,15 @@ class MoonSkyTest {
         assertEquals(90.0, MoonSky.angleToMoon(18000, 1.0, 0.0, 0.0), 1e-6)
         assertEquals(180.0, MoonSky.angleToMoon(18000, 0.0, 0.0, 0.0))
     }
+
+    @Test
+    fun sunRisesInTheEastInTheMorning() {
+        val dawn = 23500L
+        assertTrue(MoonSky.isSunInEast(dawn))
+        assertTrue(MoonSky.sunElevationDegrees(dawn) in -10.0..15.0, "dawn sun ${MoonSky.sunElevationDegrees(dawn)}")
+        assertEquals(90.0, MoonSky.sunElevationDegrees(6000), 1e-6)
+        assertFalse(MoonSky.isSunInEast(12000))
+        assertTrue(MoonSky.angleToSun(dawn, 1.0, 0.0, 0.0) < 15.0)
+        assertEquals(180.0, MoonSky.angleToSun(dawn, 0.0, 0.0, 0.0))
+    }
 }
