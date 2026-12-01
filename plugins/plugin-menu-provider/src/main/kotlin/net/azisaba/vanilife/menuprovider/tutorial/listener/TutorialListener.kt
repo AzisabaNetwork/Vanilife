@@ -68,5 +68,6 @@ internal class TutorialListener(private val manager: TutorialManager) : Listener
             is IslandsWorld -> manager.progress(event.player, TutorialStep.RETURN_TO_ISLAND)
             else -> Unit
         }
+        manager.worldIntroduction.handleWorldChange(event.player)
     }
 }
