@@ -37,6 +37,8 @@ internal class TutorialManager(
 
     val rewards: TutorialRewards = TutorialRewards(plugin, config)
 
+    val worldIntroduction: WorldIntroduction = WorldIntroduction(plugin, config)
+
     val isEnabled: Boolean
         get() = config.value().enabled
 
