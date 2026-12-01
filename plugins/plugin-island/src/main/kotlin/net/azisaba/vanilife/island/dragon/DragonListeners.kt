@@ -11,6 +11,7 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.entity.EntityDeathEvent
+import org.bukkit.persistence.PersistentDataType
 import org.bukkit.plugin.Plugin
 import org.bukkit.potion.PotionEffectType
 import java.util.logging.Level
@@ -26,13 +27,16 @@ internal class DragonKillListener(
         val dragon = event.entity as? EnderDragon ?: return
         if (dragon.world !is IslandsWorld) return
 
-        val location = dragon.location
-        val position = IslandPosition.fromBlockXZ(location.blockX, location.blockZ)
-        // Only kills inside the island's bounds count
-        if (location.blockX !in position.minBlockX()..position.maxBlockX() ||
-            location.blockZ !in position.minBlockZ()..position.maxBlockZ()
-        ) {
-            return
+        // A dragon summoned on an island belongs to that island wherever it is defeated, since it flies around it
+        val summonedOn = dragon.persistentDataContainer.get(DragonSummonListener.SUMMONED_ISLAND_KEY, PersistentDataType.LONG)
+        val position = if (summonedOn != null) {
+            IslandPosition.fromLong(summonedOn)
+        } else {
+            val location = dragon.location
+            // Otherwise only kills inside the island's bounds count
+            IslandPosition.fromBlockXZ(location.blockX, location.blockZ).takeIf {
+                location.blockX in it.minBlockX()..it.maxBlockX() && location.blockZ in it.minBlockZ()..it.maxBlockZ()
+            } ?: return
         }
 
         val killer = dragon.killer?.name ?: "unknown"

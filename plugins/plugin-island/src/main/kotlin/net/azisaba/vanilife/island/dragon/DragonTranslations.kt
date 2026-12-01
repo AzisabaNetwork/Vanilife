@@ -9,6 +9,9 @@ object DragonTranslations {
     const val DRAGON_LEGACY_RECEIVED: String = "island.vanilife.dragon.legacy.received"
     const val DRAGON_LEGACY_REDEEMED: String = "island.vanilife.dragon.legacy.redeemed"
     const val DRAGON_LEGACY_BOOST: String = "island.vanilife.dragon.legacy.boost"
+    const val DRAGON_SUMMON_PROGRESS: String = "island.vanilife.dragon.summon.progress"
+    const val DRAGON_SUMMON_ALREADY: String = "island.vanilife.dragon.summon.already"
+    const val DRAGON_SUMMONED: String = "island.vanilife.dragon.summoned"
 
     const val COMMAND_GRANTED: String = "commands.vanilife.dragon.granted"
     const val COMMAND_REVOKED: String = "commands.vanilife.dragon.revoked"
@@ -36,6 +39,9 @@ object DragonTranslations {
         DRAGON_LEGACY_RECEIVED to l("The season has changed. Your dragon left a legacy token behind (/island dragon redeem-legacy)."),
         DRAGON_LEGACY_REDEEMED to p() + l(" received the dragon legacy token."),
         DRAGON_LEGACY_BOOST to l("The dragon's blessing returns for ") + p() + l(" minutes!"),
+        DRAGON_SUMMON_PROGRESS to l("End crystals ") + p() + l(" / ") + p() + l(" - place them close together to summon the Ender Dragon"),
+        DRAGON_SUMMON_ALREADY to l("The Ender Dragon is already here. Defeat it first!"),
+        DRAGON_SUMMONED to p() + l(" has awakened the Ender Dragon! Defeat it to welcome a dragon to this island."),
         COMMAND_GRANTED to l("Granted a dragon to island ") + p() + l("."),
         COMMAND_REVOKED to l("Revoked the dragon from island ") + p() + l("."),
         COMMAND_ALREADY_INSTALLED to l("A dragon already lives on this island."),
@@ -59,6 +65,9 @@ object DragonTranslations {
         DRAGON_LEGACY_RECEIVED to l("季節が変わり、ドラゴンは島を去りました。形見のチケットが残っています（/island dragon redeem-legacy）。"),
         DRAGON_LEGACY_REDEEMED to p() + l("はドラゴンの形見を受け取りました。"),
         DRAGON_LEGACY_BOOST to l("ドラゴンの加護が") + p() + l("分間よみがえります！"),
+        DRAGON_SUMMON_PROGRESS to l("エンドクリスタル ") + p() + l(" / ") + p() + l("（近くにそろえるとエンダードラゴンが現れます）"),
+        DRAGON_SUMMON_ALREADY to l("エンダードラゴンはもう現れています。先に倒しましょう！"),
+        DRAGON_SUMMONED to p() + l("がエンダードラゴンを呼び覚ました！倒すとこの島にドラゴンを迎え入れられます。"),
         COMMAND_GRANTED to l("島 ") + p() + l(" にドラゴンを付与しました。"),
         COMMAND_REVOKED to l("島 ") + p() + l(" からドラゴンを外しました。"),
         COMMAND_ALREADY_INSTALLED to l("この島にはすでにドラゴンがいます。"),

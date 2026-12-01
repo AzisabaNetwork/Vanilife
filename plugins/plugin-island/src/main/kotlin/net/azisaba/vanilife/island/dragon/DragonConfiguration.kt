@@ -17,7 +17,20 @@ internal data class DragonConfiguration(
     ),
     // When false only the island owner receives the dragon buffs
     val applyToVisitors: Boolean = false,
+    val summon: Summon = Summon(),
 ) {
+    @Serializable
+    data class Summon(
+        // Placing end crystals on your own island summons an Ender Dragon above them
+        val enabled: Boolean = true,
+        // How many end crystals close together it takes
+        val crystals: Int = 4,
+        // How far apart (in blocks) the crystals may be from the one placed last
+        val radius: Double = 12.0,
+        // A summoned dragon that strays farther than this from where it was summoned is brought back
+        val leashRadius: Double = 160.0,
+    )
+
     @Serializable
     data class Legacy(
         // Grant a legacy ticket to dragon islands when the season resets
