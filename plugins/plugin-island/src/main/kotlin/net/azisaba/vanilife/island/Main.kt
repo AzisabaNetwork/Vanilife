@@ -10,6 +10,7 @@ import net.azisaba.vanilife.island.boost.DropBoostService
 import net.azisaba.vanilife.island.cache.IslandCacheMap
 import net.azisaba.vanilife.island.dragon.DragonCommand
 import net.azisaba.vanilife.island.dragon.DragonService
+import net.azisaba.vanilife.island.dragon.DragonSummonListener
 import net.azisaba.vanilife.island.festival.FestivalCommand
 import net.azisaba.vanilife.island.festival.FestivalConfiguration
 import net.azisaba.vanilife.island.festival.IslandFestival
@@ -107,6 +108,7 @@ internal class Main : JavaPlugin() {
         server.pluginManager.registerEvents(FiveTreasuresListener(fiveTreasures, config.map(Configuration::fiveTreasures)), this)
         server.pluginManager.registerEvents(festival, this)
         server.pluginManager.registerEvents(IslandHungerListener(config.map(Configuration::hunger)), this)
+        server.pluginManager.registerEvents(DragonSummonListener(this, cacheMap, config.map(Configuration::dragon)), this)
         server.pluginManager.registerEvents(newYear, this)
         server.pluginManager.registerEvents(snowFestival, this)
         val testCommand = TestCommand(this, cacheMap, config, fiveTreasures, newYear)
