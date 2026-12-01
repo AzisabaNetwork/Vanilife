@@ -83,6 +83,7 @@ internal class IslandCacheMap(
     fun lookupCachedPosition(owner: UUID): IslandPosition? =
         ownerIndex.lookupPosition(owner)
 
+    /** The islands for the travel list; see [IslandOwnershipRepository.listPositions]. */
     suspend fun listIslands(limit: Int = 30): List<Island> =
         ownershipRepository.listPositions(limit).mapNotNull { lookup(it) }
 
