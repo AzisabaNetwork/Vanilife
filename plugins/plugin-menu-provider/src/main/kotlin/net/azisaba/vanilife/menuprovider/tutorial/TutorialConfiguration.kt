@@ -14,6 +14,9 @@ internal data class TutorialConfiguration(
     val welcomeDelayTicks: Long = 40L,
     // Show the picture-book onboarding popup to first-time players (otherwise the plain welcome dialog is shown)
     val showOnboarding: Boolean = true,
+    // Explain the resource world in chat when a player enters it for the first time, and again after it is rebuilt.
+    // Works on its own, even while the tutorial is disabled
+    val worldIntroduction: Boolean = true,
     // Items handed out when a step is cleared (each player receives every reward at most once)
     val stepRewards: Map<TutorialStep, List<TutorialReward>> = mapOf(
         // Makes the crops grow faster

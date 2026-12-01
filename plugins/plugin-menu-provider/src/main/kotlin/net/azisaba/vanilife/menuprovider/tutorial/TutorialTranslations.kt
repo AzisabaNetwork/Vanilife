@@ -71,6 +71,10 @@ object TutorialTranslations {
     const val CHAT_VANILIFE_TUTORIAL_REWARD: String = "chat.vanilife.tutorial.reward"
     const val CHAT_VANILIFE_TUTORIAL_REWARD_SEPARATOR: String = "chat.vanilife.tutorial.reward.separator"
 
+    const val CHAT_VANILIFE_WORLD_INTRO_RESOURCE: String = "chat.vanilife.world_intro.resource"
+    const val CHAT_VANILIFE_WORLD_INTRO_RESOURCE_RENEWED: String = "chat.vanilife.world_intro.resource.renewed"
+    const val CHAT_VANILIFE_WORLD_INTRO_OPEN: String = "chat.vanilife.world_intro.open"
+
     private fun step(step: TutorialStep, objective: String, description: Translation, hint: String): List<Pair<String, Translation>> = listOf(
         step.objectiveKey to Translation.literal(objective),
         step.descriptionKey to description,
@@ -136,7 +140,9 @@ object TutorialTranslations {
             onboarding(
                 OnboardingPage.PORTAL,
                 "Off to the resource world",
-                "Light a fire inside the prismarine frame on your island to open a portal. Gather ores and materials in the resource world.",
+                "Your island is where you live; the resource world is where you go to gather ores and materials. " +
+                    "Light a fire inside the prismarine frame on your island to open the portal. " +
+                    "The resource world is rebuilt every season, so build your home on your island.",
             )
         )
 
@@ -155,6 +161,19 @@ object TutorialTranslations {
         add(DIALOG_VANILIFE_TUTORIAL_COMPLETION_REWARD to Translation.literal("Reward for finishing the tutorial"))
         add(DIALOG_VANILIFE_TUTORIAL_REWARD_CLAIMED to Translation.literal(" (already received)"))
         add(CHAT_VANILIFE_TUTORIAL_REWARD to Translation.literal("Reward: ") + Translation.placeholder())
+        add(
+            CHAT_VANILIFE_WORLD_INTRO_RESOURCE to Translation.literal(
+                "This is the resource world, shared by everyone for gathering ores and wood. " +
+                    "It is rebuilt every season, so bring what you gather home to your island. " +
+                    "To go home, choose \"Return to Island\" in the menu."
+            )
+        )
+        add(
+            CHAT_VANILIFE_WORLD_INTRO_RESOURCE_RENEWED to Translation.literal(
+                "The season has changed and the resource world is brand new. Anything left in the old one is gone."
+            )
+        )
+        add(CHAT_VANILIFE_WORLD_INTRO_OPEN to Translation.literal("[How the worlds work]"))
         add(CHAT_VANILIFE_TUTORIAL_REWARD_SEPARATOR to Translation.literal(", "))
 
         add(DIALOG_VANILIFE_TUTORIAL_STATUS to Translation.literal("Tutorial"))
@@ -255,7 +274,8 @@ object TutorialTranslations {
                 "Travel to the resource world",
                 Translation.literal(
                     "Light a fire inside the prismarine frame on your island to open a portal. " +
-                        "Step into it to visit the resource world, where you can gather ores and materials."
+                        "Step into it to visit the resource world, where you can gather ores and materials.\n" +
+                        "The resource world is shared by everyone and rebuilt every season, so keep your home on your island."
                 ),
                 "Hint: Use flint and steel to light the fire. You get one for clearing step 4, and drift sometimes brings one too.",
             )
@@ -265,11 +285,40 @@ object TutorialTranslations {
                 TutorialStep.RETURN_TO_ISLAND,
                 "Return to your island",
                 Translation.literal("You can always go home with \"Return to Island\" in the menu. Press ") +
-                    Translation.placeholder() + Translation.literal(" to open the menu and give it a try."),
+                    Translation.placeholder() + Translation.literal(" to open the menu and give it a try.\n") +
+                    Translation.literal("If you fall in the resource world, you also wake up on your island."),
                 "Hint: The menu is also available from the pause screen (Esc).",
             )
         )
 
+        addAll(
+            guide(
+                GuideTopic.WORLDS,
+                "How the worlds work",
+                Translation.literal(
+                    "Island world: where you live. Only you can build on your island; other islands are just for visiting. " +
+                        "What you do here earns island score, drift washes up while you are on your island, " +
+                        "you get hungry more slowly, and everything you make stays forever."
+                ),
+                Translation.literal(
+                    "Resource world: where you go to gather. Mine ores, cut wood and hunt freely in a world everyone shares " +
+                        "(blocks are not protected). It earns no island score, and you get hungry as usual."
+                ),
+                Translation.literal(
+                    "The resource world is rebuilt every time the season changes. Keep your home and valuables on your island, " +
+                        "and bring home what you gather."
+                ),
+                Translation.literal(
+                    "Getting around: light the prismarine frame on your island to open the portal to the resource world, " +
+                        "and use \"Return to Island\" in the menu to go home. If you fall in the resource world, " +
+                        "you wake up on your island. Sleep in a bed there and the portal will bring you out at that bed next time."
+                ),
+                Translation.literal(
+                    "Nether and End portals do not work. Instead, the resource world stacks the Nether terrain deep below " +
+                        "the ground and the End terrain high up in the sky."
+                ),
+            )
+        )
         addAll(
             guide(
                 GuideTopic.ISLAND,
@@ -346,6 +395,10 @@ object TutorialTranslations {
                 Translation.literal("Caves in cold regions sometimes hold frozen ores."),
                 Translation.literal("To go home, choose \"Return to Island\" in the menu."),
                 Translation.literal("Sleep in a bed in the resource world, and the portal will bring you out at that bed from then on."),
+                Translation.literal(
+                    "The resource world is shared by everyone and has no protection. It is rebuilt when the season changes, " +
+                        "so anything left there disappears. If you fall there, you wake up on your island."
+                ),
             )
         )
         addAll(
@@ -446,7 +499,8 @@ object TutorialTranslations {
             onboarding(
                 OnboardingPage.PORTAL,
                 "資源ワールドへ",
-                "島にあるプリズマリンの枠の内側に火をつけるとポータルが開きます。鉱石や素材は資源ワールドで集めましょう。",
+                "島は暮らす場所、資源ワールドは鉱石や素材を集めに行く場所です。島にあるプリズマリンの枠の内側に火をつけるとポータルが開きます。" +
+                    "資源ワールドは季節ごとに作り直されるので、家は島に建てましょう。",
             )
         )
 
@@ -466,6 +520,18 @@ object TutorialTranslations {
         add(DIALOG_VANILIFE_TUTORIAL_REWARD_CLAIMED to Translation.literal("（受け取り済み）"))
         add(CHAT_VANILIFE_TUTORIAL_REWARD to Translation.literal("報酬: ") + Translation.placeholder())
         add(CHAT_VANILIFE_TUTORIAL_REWARD_SEPARATOR to Translation.literal("、"))
+        add(
+            CHAT_VANILIFE_WORLD_INTRO_RESOURCE to Translation.literal(
+                "ここは資源ワールド。鉱石や木材を集めに来る、みんなで使うワールドです。" +
+                    "季節が変わると作り直されるので、集めたものは島に持ち帰りましょう。帰るときはメニューの「島に戻る」から。"
+            )
+        )
+        add(
+            CHAT_VANILIFE_WORLD_INTRO_RESOURCE_RENEWED to Translation.literal(
+                "季節が変わり、資源ワールドが新しくなりました。前の資源ワールドに置いたものはなくなっています。"
+            )
+        )
+        add(CHAT_VANILIFE_WORLD_INTRO_OPEN to Translation.literal("[ワールドのしくみ]"))
 
         add(DIALOG_VANILIFE_TUTORIAL_STATUS to Translation.literal("チュートリアル"))
         add(DIALOG_VANILIFE_TUTORIAL_STATUS_CURRENT to Translation.literal("現在の目標："))
@@ -565,7 +631,8 @@ object TutorialTranslations {
                 "資源ワールドへ行こう",
                 Translation.literal(
                     "島にあるプリズマリンの枠の内側に火をつけると、ポータルが開きます。" +
-                        "ポータルに入ると、鉱石や素材を集められる資源ワールドへ行けます。"
+                        "ポータルに入ると、鉱石や素材を集められる資源ワールドへ行けます。\n" +
+                        "資源ワールドはみんなで使う採集用のワールドで、季節ごとに作り直されます。家は島に建てましょう。"
                 ),
                 "ヒント：火は火打石と打ち金でつけます。ステップ4のクリア報酬でもらえるほか、漂流物からもまれに出ます。",
             )
@@ -575,11 +642,32 @@ object TutorialTranslations {
                 TutorialStep.RETURN_TO_ISLAND,
                 "島に戻ろう",
                 Translation.literal("資源ワールドからは、メニューの「島に戻る」でいつでも帰れます。") +
-                    Translation.placeholder() + Translation.literal(" キーでメニューを開いてみましょう。"),
+                    Translation.placeholder() + Translation.literal(" キーでメニューを開いてみましょう。\n") +
+                    Translation.literal("資源ワールドで倒れたときも、島で目を覚まします。"),
                 "ヒント：Escキーのポーズ画面からもメニューを開けます。",
             )
         )
 
+        addAll(
+            guide(
+                GuideTopic.WORLDS,
+                "ワールドのしくみ",
+                Translation.literal(
+                    "【島ワールド】暮らす場所です。自分の島だけ建築でき、ほかの人の島は見学だけ。島での行動で島スコアが貯まり、" +
+                        "自分の島にいると漂流物が流れ着きます。おなかも減りにくく、作ったものはずっと残ります。"
+                ),
+                Translation.literal(
+                    "【資源ワールド】素材を集めに行く場所です。みんなで同じ世界を使い、鉱石・木材・動物などを自由に集められます" +
+                        "（ブロックの保護はありません）。島スコアは入らず、おなかはふつうに減ります。"
+                ),
+                Translation.literal("資源ワールドは季節が変わるたびに新しく作り直されます。家や大事なものは島に置き、集めたものは島に持ち帰りましょう。"),
+                Translation.literal(
+                    "行き来のしかた：島のプリズマリンの枠に火をつけると資源ワールドへのポータルが開きます。帰りはメニューの「島に戻る」。" +
+                        "資源ワールドで倒れても島で目を覚まします。資源ワールドでベッドに寝ておくと、次からはそのベッドのところに出られます。"
+                ),
+                Translation.literal("ネザーやエンドのポータルは使えません。そのかわり資源ワールドには、地下深くにネザー、はるか上空にエンドの地形が重なっています。"),
+            )
+        )
         addAll(
             guide(
                 GuideTopic.ISLAND,
@@ -646,6 +734,10 @@ object TutorialTranslations {
                 Translation.literal("寒い地域の洞窟では、凍った鉱石が手に入ることがあります。"),
                 Translation.literal("島へ帰るときは、メニューの「島に戻る」を選びましょう。"),
                 Translation.literal("資源ワールドでベッドに寝ると、次からはポータルを通るとそのベッドのところに出られます。"),
+                Translation.literal(
+                    "資源ワールドはみんなで使うワールドで、ブロックの保護はありません。季節が変わると作り直され、置いたものはなくなります。" +
+                        "倒れたときは島で目を覚まします。"
+                ),
             )
         )
         addAll(

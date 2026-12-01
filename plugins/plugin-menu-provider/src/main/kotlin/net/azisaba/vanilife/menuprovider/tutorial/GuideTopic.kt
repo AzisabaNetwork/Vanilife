@@ -11,6 +11,17 @@ import net.kyori.adventure.key.Key
  * Paragraph texts live in [TutorialTranslations] under `dialog.vanilife.guide.<topic>.p<n>`.
  */
 enum class GuideTopic(val icon: Key, val paragraphIcons: List<Key>) {
+    // First, so a new player reads what the two worlds are for before the details of each
+    WORLDS(
+        Key.key("block/grass_block_side"),
+        listOf(
+            Key.key("block/oak_sapling"),
+            Key.key("block/prismarine"),
+            Key.key("block/barrel_top"),
+            Key.key("block/red_wool"),
+            Key.key("block/netherrack"),
+        ),
+    ),
     ISLAND(
         Key.key("block/oak_sapling"),
         listOf(
@@ -38,6 +49,7 @@ enum class GuideTopic(val icon: Key, val paragraphIcons: List<Key>) {
             Key.key("block/blue_ice"),
             Key.key("block/sand"),
             Key.key("block/red_wool"),
+            Key.key("block/barrel_top"),
         ),
     ),
     ENCHANTMENTS(
