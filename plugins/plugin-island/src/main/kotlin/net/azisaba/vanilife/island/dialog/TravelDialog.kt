@@ -83,7 +83,7 @@ object TravelDialog : KoinComponent {
             return createEmptyDialog(useTicket)
         }
 
-        val results = if (query == null) candidates else candidates.filter { it.matches(query) }
+        val results = if (query == null) candidates else searchResults(candidates, ownIsland, query)
 
         val header = if (query == null) {
             Component.translatable(IslandTranslations.DIALOG_VANILIFE_TRAVEL_DESCRIPTION)
@@ -140,6 +140,17 @@ object TravelDialog : KoinComponent {
                     .thenByDescending(Island::stars)
                     .thenByDescending(Island::score)
             )
+    }
+
+    /**
+     * Candidates matching [query], plus the island of the player named exactly [query]: the list only holds the most
+     * advanced, most liked and loaded islands, and a friend's island is often none of them.
+     */
+    private suspend fun searchResults(candidates: List<Island>, ownIsland: Island, query: String): List<Island> {
+        val named = Bukkit.getOfflinePlayerIfCached(query)
+            ?.let { cacheMap.lookup(it.uniqueId) }
+            ?.takeIf { island -> island.position != ownIsland.position && candidates.none { it.position == island.position } }
+        return listOfNotNull(named) + candidates.filter { it.matches(query) }
     }
 
     private fun Island.matches(query: String): Boolean {
