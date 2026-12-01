@@ -11,12 +11,18 @@ import net.kyori.adventure.text.Component
 import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.Particle
+import org.bukkit.block.Block
+import org.bukkit.block.BlockFace
 import org.bukkit.entity.EnderDragon
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.block.BlockBreakEvent
+import org.bukkit.event.block.BlockFormEvent
+import org.bukkit.event.block.BlockPistonExtendEvent
+import org.bukkit.event.block.BlockPistonRetractEvent
+import org.bukkit.event.block.BlockPlaceEvent
 import org.bukkit.event.entity.EntityDeathEvent
 import org.bukkit.event.inventory.FurnaceExtractEvent
 import org.bukkit.inventory.ItemStack
@@ -45,9 +51,45 @@ internal class FiveTreasuresListener(
 
         if (world is IslandsWorld && block.type == Material.BAMBOO) {
             tryGlowingBamboo(event.player, location)
-        } else if (world is ResourceWorld && block.type in NATURAL_STONE && roll(config.value().stoneBeggingBowlChance)) {
-            treasures.award(event.player, FiveTreasure.STONE_BEGGING_BOWL, location)
+        } else if (world is ResourceWorld && block.type in NATURAL_STONE) {
+            // Consumed whatever the roll, so that the mark does not outlive the block
+            val placed = PlacedStoneMarker.consume(block)
+            if (!placed && roll(config.value().stoneBeggingBowlChance)) {
+                treasures.award(event.player, FiveTreasure.STONE_BEGGING_BOWL, location)
+            }
         }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    fun onBlockPlace(event: BlockPlaceEvent) {
+        val block = event.blockPlaced
+        if (block.world is ResourceWorld && block.type in NATURAL_STONE) {
+            PlacedStoneMarker.mark(block)
+        }
+    }
+
+    // Lava meeting water makes stone, which would otherwise be an endless supply of "natural" stone
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    fun onBlockForm(event: BlockFormEvent) {
+        if (event.block.world is ResourceWorld && event.newState.type in NATURAL_STONE) {
+            PlacedStoneMarker.mark(event.block)
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    fun onBlockPistonExtend(event: BlockPistonExtendEvent) {
+        markMovedStone(event.blocks, event.direction)
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    fun onBlockPistonRetract(event: BlockPistonRetractEvent) {
+        markMovedStone(event.blocks, event.direction)
+    }
+
+    // Stone a piston moved is no longer where the world generated it; it lands next to where it was
+    private fun markMovedStone(blocks: List<Block>, direction: BlockFace) {
+        blocks.filter { it.world is ResourceWorld && it.type in NATURAL_STONE }
+            .forEach { PlacedStoneMarker.mark(it.getRelative(direction)) }
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
