@@ -10,6 +10,8 @@ import org.bukkit.entity.Chicken
 import org.koin.core.context.GlobalContext
 
 fun World.spawn(position: Position, npcType: NpcType): NpcWrapper {
+    // Checked before the chicken exists, so a missing model does not leave a plain chicken behind
+    npcType.modelOrThrow()
     val location = Location(this, position.x(), position.y(), position.z())
     val chicken = spawn(location, Chicken::class.java)
     return NpcWrapper.wrap(npcType, chicken).apply(npcWrapperMap()::register)

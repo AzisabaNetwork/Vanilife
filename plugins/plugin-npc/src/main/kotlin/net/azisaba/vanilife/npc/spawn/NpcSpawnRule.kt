@@ -1,10 +1,10 @@
 package net.azisaba.vanilife.npc.spawn
 
 import kotlinx.serialization.Serializable
+import io.papermc.paper.math.Position
 import net.azisaba.serialization.KeySerializer
 import net.kyori.adventure.key.Key
 import org.bukkit.block.Biome
-import org.bukkit.entity.Player
 import kotlin.math.floor
 import kotlin.random.Random
 
@@ -17,7 +17,7 @@ data class NpcSpawnRule(
     internal fun coverageRadius(): Double = distribution.coverageRadius()
 
     internal fun prioritizedCandidateCells(
-        players: List<Player>, activeChunkRadius: Int, focusedChunkRadius: Int, chunkSize: Int, random: Random,
+        players: List<Position>, activeChunkRadius: Int, focusedChunkRadius: Int, chunkSize: Int, random: Random,
     ): List<NpcSpawnCell> {
         val candidateCells = candidateCells(players, activeChunkRadius, chunkSize)
         val (focusedCells, fallbackCells) = candidateCells.partition { cell ->
@@ -26,14 +26,14 @@ data class NpcSpawnRule(
         return focusedCells.shuffled(random) + fallbackCells.shuffled(random)
     }
 
-    private fun candidateCells(players: List<Player>, activeChunkRadius: Int, chunkSize: Int): Set<NpcSpawnCell> {
+    private fun candidateCells(players: List<Position>, activeChunkRadius: Int, chunkSize: Int): Set<NpcSpawnCell> {
         val candidateCells = mutableSetOf<NpcSpawnCell>()
         for (player in players) {
             val radiusBlocks = distribution.searchRadiusBlocks(activeChunkRadius, chunkSize)
-            val minCellX = floor((player.location.x - radiusBlocks) / distribution.spacing).toInt()
-            val maxCellX = floor((player.location.x + radiusBlocks) / distribution.spacing).toInt()
-            val minCellZ = floor((player.location.z - radiusBlocks) / distribution.spacing).toInt()
-            val maxCellZ = floor((player.location.z + radiusBlocks) / distribution.spacing).toInt()
+            val minCellX = floor((player.x() - radiusBlocks) / distribution.spacing).toInt()
+            val maxCellX = floor((player.x() + radiusBlocks) / distribution.spacing).toInt()
+            val minCellZ = floor((player.z() - radiusBlocks) / distribution.spacing).toInt()
+            val maxCellZ = floor((player.z() + radiusBlocks) / distribution.spacing).toInt()
 
             for (cellX in minCellX..maxCellX) {
                 for (cellZ in minCellZ..maxCellZ) {

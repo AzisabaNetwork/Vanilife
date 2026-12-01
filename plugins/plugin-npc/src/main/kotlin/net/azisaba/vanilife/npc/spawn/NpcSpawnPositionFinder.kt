@@ -8,23 +8,59 @@ import org.bukkit.World
 import org.bukkit.block.BlockFace
 
 internal class NpcSpawnPositionFinder(private val config: Configuration) {
-    fun find(world: World, xzPosition: Position, spawnRule: NpcSpawnRule): Position? {
+    /**
+     * Finds where to spawn an NPC in the column at [xzPosition].
+     *
+     * Each of [surfaces] (one per layer of the world) gives a range from [Configuration.surfaceScanUp] above to
+     * [Configuration.surfaceScanDown] below it, and each player nearby gives a range of
+     * [Configuration.playerScanRadius] around their own height, so cave NPCs also appear next to players exploring
+     * caves. Ranges further than [Configuration.maxDistanceFromPlayerY] from every nearby player are skipped: NPCs
+     * spawned in a layer no one is in would only take up the spot. Within a range the highest safe position wins.
+     */
+    fun find(
+        world: World,
+        surfaces: List<HeightMap>,
+        xzPosition: Position,
+        nearbyPlayerYs: List<Double>,
+        spawnRule: NpcSpawnRule,
+    ): Position? {
         val x = xzPosition.blockX()
         val z = xzPosition.blockZ()
-        val surfaceY = world.getHighestBlockYAt(x, z, HeightMap.RESOURCE_OVERWORLD_WORLD_SURFACE) + 1
 
-        for (y in candidateYs(world, surfaceY)) {
-            if (isPossibleBiomeAt(world, x, y, z, spawnRule) && isSafeSpawnSpaceAt(world, x, y, z)) {
-                return Position.fine(xzPosition.x(), y.toDouble(), xzPosition.z())
+        for (range in candidateRanges(world, surfaces, x, z, nearbyPlayerYs)) {
+            for (y in range) {
+                if (isPossibleBiomeAt(world, x, y, z, spawnRule) && isSafeSpawnSpaceAt(world, x, y, z)) {
+                    return Position.fine(xzPosition.x(), y.toDouble(), xzPosition.z())
+                }
             }
         }
         return null
     }
 
-    private fun candidateYs(world: World, surfaceY: Int): IntProgression {
-        val startY = (surfaceY + config.surfaceScanUp).coerceAtMost(world.maxHeight - 2)
-        val endY = (surfaceY - config.surfaceScanDown).coerceAtLeast(world.minHeight + 1)
-        return startY downTo endY
+    private fun candidateRanges(
+        world: World, surfaces: List<HeightMap>, x: Int, z: Int, nearbyPlayerYs: List<Double>,
+    ): List<IntProgression> {
+        val surfaceRanges = surfaces.map { heightMap ->
+            val surfaceY = world.getHighestBlockYAt(x, z, heightMap) + 1
+            (surfaceY - config.surfaceScanDown)..(surfaceY + config.surfaceScanUp)
+        }
+        val playerRanges = nearbyPlayerYs.map { playerY ->
+            val y = playerY.toInt()
+            (y - config.playerScanRadius)..(y + config.playerScanRadius)
+        }
+        return (surfaceRanges + playerRanges)
+            .filter { range -> nearbyPlayerYs.any { range.distanceTo(it) <= config.maxDistanceFromPlayerY } }
+            .map { range ->
+                val top = range.last.coerceAtMost(world.maxHeight - 2)
+                val bottom = range.first.coerceAtLeast(world.minHeight + 1)
+                top downTo bottom
+            }
+    }
+
+    private fun IntRange.distanceTo(y: Double): Double = when {
+        y < first -> first - y
+        y > last -> y - last
+        else -> 0.0
     }
 
     private fun isPossibleBiomeAt(world: World, x: Int, y: Int, z: Int, spawnRule: NpcSpawnRule): Boolean {
@@ -69,5 +105,10 @@ internal class NpcSpawnPositionFinder(private val config: Configuration) {
     }
 
     @Serializable
-    data class Configuration(val surfaceScanUp: Int = 8, val surfaceScanDown: Int = 96)
+    data class Configuration(
+        val surfaceScanUp: Int = 8,
+        val surfaceScanDown: Int = 96,
+        val playerScanRadius: Int = 16,
+        val maxDistanceFromPlayerY: Int = 32,
+    )
 }

@@ -33,7 +33,10 @@ enum class NpcType(val key: Key, val icon: Char, val modelName: String) : Keyed 
 
     override fun key(): Key = key
 
-    fun modelOrThrow(): ModelRenderer = BetterModel.model(modelName).orElseThrow()
+    fun modelOrThrow(): ModelRenderer = modelOrNull()
+        ?: throw IllegalStateException("BetterModel model '$modelName' for ${key.asString()} is not loaded")
+
+    fun modelOrNull(): ModelRenderer? = BetterModel.model(modelName).orElse(null)
 
     fun iconComponent(): Component = Component.text(icon, NamedTextColor.WHITE)
         .font(NpcFonts.NPC_ICONS)

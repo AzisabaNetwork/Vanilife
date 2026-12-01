@@ -50,6 +50,9 @@ internal object NpcCommand : KoinComponent {
     private val INVALID_NPC_TYPE: SimpleCommandExceptionType =
         SimpleCommandExceptionType(LiteralMessage("Invalid NPC type"))
 
+    private val MODEL_NOT_LOADED: SimpleCommandExceptionType =
+        SimpleCommandExceptionType(LiteralMessage("The BetterModel model of this NPC type is not loaded"))
+
     fun create(): LiteralCommandNode<CommandSourceStack> = Commands.literal("npc")
         .requires(Commands.restricted { it.sender.hasPermission("vanilife.command.npc") })
         .then(
@@ -196,6 +199,7 @@ internal object NpcCommand : KoinComponent {
     }
 
     private fun summonNpc(context: CommandContext<CommandSourceStack>, npcType: NpcType, position: Position): Int {
+        if (npcType.modelOrNull() == null) throw MODEL_NOT_LOADED.create()
         val world = context.source.location.world
         val location = Location(world, position.x(), position.y(), position.z())
         plugin.launch(plugin.regionDispatcher(location)) {
