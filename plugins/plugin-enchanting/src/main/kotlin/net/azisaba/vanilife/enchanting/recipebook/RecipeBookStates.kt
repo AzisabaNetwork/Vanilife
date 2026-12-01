@@ -11,6 +11,7 @@ import java.util.concurrent.ConcurrentHashMap
 internal object RecipeBookStates {
     private val snapshotMap: MutableMap<UUID, Snapshot> = ConcurrentHashMap()
     private val suppressedCachingPlayers: MutableSet<UUID> = ConcurrentHashMap.newKeySet()
+    private val enchantingViewers: MutableSet<UUID> = ConcurrentHashMap.newKeySet()
 
     fun lookup(player: Player): Snapshot? = snapshotMap[player.uniqueId]
 
@@ -53,6 +54,20 @@ internal object RecipeBookStates {
     }
 
     fun isCachingSuppressed(player: Player): Boolean = player.uniqueId in suppressedCachingPlayers
+
+    /**
+     * Tracks who has the enchanting screen open, so recipe book packets from any other screen (a normal crafting
+     * table, the player inventory, furnaces...) can be left to the server. Read from the netty thread.
+     */
+    fun markEnchantingOpen(playerId: UUID) {
+        enchantingViewers.add(playerId)
+    }
+
+    fun markEnchantingClosed(playerId: UUID) {
+        enchantingViewers.remove(playerId)
+    }
+
+    fun isViewingEnchanting(playerId: UUID): Boolean = playerId in enchantingViewers
 
     private fun updateSnapshot(playerId: UUID, transform: (Snapshot) -> Snapshot) {
         snapshotMap.compute(playerId) { _, snapshot ->

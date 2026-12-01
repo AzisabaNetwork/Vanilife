@@ -1,15 +1,18 @@
 package net.azisaba.vanilife.enchanting.listener
 
 import net.azisaba.vanilife.enchanting.inventory.EnchantingInventory
+import net.azisaba.vanilife.enchanting.recipebook.RecipeBookStates
 import net.azisaba.vanilife.enchanting.recipebook.RecipeBookToastSuppressor
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
+import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.inventory.InventoryAction
 import org.bukkit.event.inventory.InventoryClickEvent
 import org.bukkit.event.inventory.InventoryCloseEvent
 import org.bukkit.event.inventory.InventoryDragEvent
 import org.bukkit.event.inventory.InventoryOpenEvent
+import org.bukkit.event.player.PlayerQuitEvent
 import org.bukkit.event.player.PlayerRecipeDiscoverEvent
 import org.bukkit.plugin.Plugin
 
@@ -97,12 +100,24 @@ internal class EnchantingInventoryListener(private val plugin: Plugin) : Listene
         inventoryHolder.sync(plugin, player)
     }
 
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    fun onEnchantingOpened(event: InventoryOpenEvent) {
+        if (event.inventory.holder !is EnchantingInventory) return
+        RecipeBookStates.markEnchantingOpen(event.player.uniqueId)
+    }
+
     @EventHandler
     fun onInventoryClose(event: InventoryCloseEvent) {
         val inventoryHolder = event.inventory.holder as? EnchantingInventory ?: return
         val player = event.player as? Player ?: return
+        RecipeBookStates.markEnchantingClosed(player.uniqueId)
         inventoryHolder.rollbackCrafting(player)
         inventoryHolder.recipeBook.sendRestoredRecipeBook(player, plugin)
+    }
+
+    @EventHandler
+    fun onPlayerQuit(event: PlayerQuitEvent) {
+        RecipeBookStates.markEnchantingClosed(event.player.uniqueId)
     }
 
     @EventHandler
