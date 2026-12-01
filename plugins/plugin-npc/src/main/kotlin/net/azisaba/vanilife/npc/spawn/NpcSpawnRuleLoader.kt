@@ -52,7 +52,6 @@ internal class NpcSpawnRuleLoader(private val plugin: Plugin) {
             biomes = listOf(
                 Key.key("minecraft", "dripstone_caves"),
                 Key.key("minecraft", "lush_caves"),
-                Key.key("minecraft", "caves"),
                 Key.key("minecraft", "stony_peaks"),
                 Key.key("minecraft", "jagged_peaks"),
                 Key.key("minecraft", "frozen_peaks"),

@@ -106,6 +106,8 @@ class NpcWrapper private constructor(
         fun tryWrap(delegate: Chicken): NpcWrapper? {
             val npcType = delegate.persistentDataContainer.get(NPC_TYPE_KEY, PersistentDataType.KEY)
                 ?.let(NpcType::byKey) ?: return null
+            // The chicken keeps its NPC type, so it is wrapped again once the model is loaded and its chunk reloads
+            if (npcType.modelOrNull() == null) return null
             return NpcWrapper(npcType, delegate)
         }
     }

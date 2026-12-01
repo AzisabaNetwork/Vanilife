@@ -1,7 +1,6 @@
 package net.azisaba.vanilife.npc.spawn
 
 import io.papermc.paper.math.Position
-import org.bukkit.entity.Player
 import kotlin.random.Random
 
 internal data class NpcSpawnCell(val x: Int, val z: Int) {
@@ -14,18 +13,24 @@ internal data class NpcSpawnCell(val x: Int, val z: Int) {
     }
 
     fun isWithinFocus(
-        players: List<Player>, distribution: NpcSpawnDistribution, focusedChunkRadius: Int, chunkSize: Int,
+        players: List<Position>, distribution: NpcSpawnDistribution, focusedChunkRadius: Int, chunkSize: Int,
     ): Boolean {
-        val centerX = (x + 0.5) * distribution.spacing
-        val centerZ = (z + 0.5) * distribution.spacing
         val focusRadiusBlocks = distribution.focusRadiusBlocks(focusedChunkRadius, chunkSize)
-        val focusRadiusSquared = focusRadiusBlocks * focusRadiusBlocks
+        return players.any { player -> isWithin(player, distribution, focusRadiusBlocks) }
+    }
 
-        return players.any { player ->
-            val dx = player.location.x - centerX
-            val dz = player.location.z - centerZ
-            dx * dx + dz * dz <= focusRadiusSquared
-        }
+    /** Whether this cell is one of the candidate cells around [player] (see [NpcSpawnRule.prioritizedCandidateCells]). */
+    fun isWithinReach(
+        player: Position, distribution: NpcSpawnDistribution, activeChunkRadius: Int, chunkSize: Int,
+    ): Boolean {
+        val reachBlocks = distribution.searchRadiusBlocks(activeChunkRadius, chunkSize) + distribution.spacing
+        return isWithin(player, distribution, reachBlocks)
+    }
+
+    private fun isWithin(player: Position, distribution: NpcSpawnDistribution, radiusBlocks: Double): Boolean {
+        val dx = player.x() - (x + 0.5) * distribution.spacing
+        val dz = player.z() - (z + 0.5) * distribution.spacing
+        return dx * dx + dz * dz <= radiusBlocks * radiusBlocks
     }
 
     private fun nextXZPosition(distribution: NpcSpawnDistribution, random: Random): Position {

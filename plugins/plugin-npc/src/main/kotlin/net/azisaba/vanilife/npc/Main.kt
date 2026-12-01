@@ -1,5 +1,6 @@
 package net.azisaba.vanilife.npc
 
+import net.azisaba.vanilife.npc.spawn.NpcNaturalSpawnTicker
 import net.azisaba.vanilife.npc.spawn.NpcNaturalSpawner
 import net.azisaba.vanilife.npc.spawn.NpcSpawnRuleLoader
 import net.azisaba.vanilife.npc.trading.NpcOffersLoader
@@ -13,6 +14,7 @@ import java.util.concurrent.atomic.AtomicReference
 
 class Main : JavaPlugin() {
     private lateinit var koinApp: KoinApplication
+    private var naturalSpawnTicker: NpcNaturalSpawnTicker? = null
 
     override fun onEnable() {
         val config = yamlConfig()
@@ -34,9 +36,11 @@ class Main : JavaPlugin() {
         }
 
         setupEventListeners(koinApp.koin)
+        naturalSpawnTicker = NpcNaturalSpawnTicker(npcNaturalSpawnerReference, this).also(NpcNaturalSpawnTicker::start)
     }
 
     override fun onDisable() {
+        naturalSpawnTicker?.stop()
         koinApp.close()
     }
 }
