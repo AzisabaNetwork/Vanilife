@@ -257,7 +257,7 @@ object TutorialTranslations {
                     "Light a fire inside the prismarine frame on your island to open a portal. " +
                         "Step into it to visit the resource world, where you can gather ores and materials."
                 ),
-                "Hint: Use flint and steel to light the fire. Frozen ores can be found in icy caves.",
+                "Hint: Use flint and steel to light the fire. You get one for clearing step 4, and drift sometimes brings one too.",
             )
         )
         addAll(
@@ -566,7 +566,7 @@ object TutorialTranslations {
                     "島にあるプリズマリンの枠の内側に火をつけると、ポータルが開きます。" +
                         "ポータルに入ると、鉱石や素材を集められる資源ワールドへ行けます。"
                 ),
-                "ヒント：火は火打石と打ち金でつけられます。寒い洞窟では凍った鉱石が見つかることも。",
+                "ヒント：火は火打石と打ち金でつけます。ステップ4のクリア報酬でもらえるほか、漂流物からもまれに出ます。",
             )
         )
         addAll(
