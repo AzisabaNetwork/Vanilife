@@ -9,6 +9,7 @@ import org.jetbrains.exposed.v1.core.SortOrder
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.core.greaterEq
+import org.jetbrains.exposed.v1.core.longLiteral
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.insert
 import org.jetbrains.exposed.v1.jdbc.select
@@ -44,7 +45,7 @@ internal class TestIslandRepository(private val database: Database) {
      * owner has only one island.
      */
     suspend fun create(tester: UUID): IslandPosition = suspendTransaction(database) {
-        val first = EntityID(TestIslands.FIRST_ID, IslandsTable)
+        val first = longLiteral(TestIslands.FIRST_ID)
         val last = IslandsTable.select(IslandsTable.id)
             .where { IslandsTable.id greaterEq first }
             .orderBy(IslandsTable.id to SortOrder.DESC)

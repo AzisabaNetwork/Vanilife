@@ -8,8 +8,8 @@ import net.azisaba.vanilife.island.enchantment.IslandEnchantmentsTable
 import net.azisaba.vanilife.island.testing.TestIslands
 import org.bukkit.enchantments.Enchantment
 import org.jetbrains.exposed.v1.core.count
-import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.less
+import org.jetbrains.exposed.v1.core.longLiteral
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.selectAll
@@ -28,7 +28,7 @@ internal object UnlockRateSource {
 
     suspend fun bootstrap(database: Database) = suspendTransaction(database) {
         // Test islands are not players' islands
-        val firstTestId = EntityID(TestIslands.FIRST_ID, IslandsTable)
+        val firstTestId = longLiteral(TestIslands.FIRST_ID)
         val totalIslands = IslandsTable.selectAll().where { IslandsTable.id less firstTestId }.count()
 
         val countExpression = IslandEnchantmentsTable.enchantment.count()

@@ -7,10 +7,10 @@ import net.azisaba.vanilife.world.IslandPosition
 import net.azisaba.vanilife.world.IslandsWorld
 import org.jetbrains.exposed.v1.core.SortOrder
 import org.jetbrains.exposed.v1.core.and
-import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.core.greater
 import org.jetbrains.exposed.v1.core.less
+import org.jetbrains.exposed.v1.core.longLiteral
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.insertAndGetId
 import org.jetbrains.exposed.v1.jdbc.select
@@ -25,7 +25,7 @@ internal class IslandOwnershipRepository(private val database: Database) {
      * listed.
      */
     suspend fun listPositions(limit: Int = 30): List<IslandPosition> = suspendTransaction(database) {
-        val firstTestId = EntityID(TestIslands.FIRST_ID, IslandsTable)
+        val firstTestId = longLiteral(TestIslands.FIRST_ID)
         val mostAdvanced = IslandsTable.select(IslandsTable.id)
             .where { IslandsTable.id less firstTestId }
             .orderBy(
