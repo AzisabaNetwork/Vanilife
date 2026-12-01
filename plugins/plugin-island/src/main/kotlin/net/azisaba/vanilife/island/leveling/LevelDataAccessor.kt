@@ -38,6 +38,9 @@ interface LevelDataAccessor {
      */
     suspend fun updateScore(source: ScoreSource, bonusMultiplier: Double = 1.0)
 
+    /** Adds a fixed [amount] of score, e.g. a prize; it is not scaled by score sources or festivals. */
+    suspend fun addScore(amount: Double)
+
     /**
      * Turns score into stars: adds as many stars as [scorePerStar] fits into the current score and keeps the rest
      * as progress toward the next star.
@@ -106,6 +109,10 @@ private class LevelDataAccessorImpl(
         val give = scoringManager.computeScore(source) * bonusMultiplier * FestivalEffects.scoreMultiplierAt(position)
         val newScore = score + give
         score(newScore)
+    }
+
+    override suspend fun addScore(amount: Double) = scoreMutex.withLock {
+        score(score + amount)
     }
 
     override suspend fun addStars(scorePerStar: Double): Int = scoreMutex.withLock {

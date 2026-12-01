@@ -28,6 +28,14 @@ object TestTranslations {
     const val VTEST_TREASURE_GIVEN: String = "commands.vanilife.vtest.treasure.given"
     const val VTEST_TREASURE_UNKNOWN: String = "commands.vanilife.vtest.treasure.unknown"
     const val VTEST_TREASURES_RESET: String = "commands.vanilife.vtest.treasures.reset"
+    const val VTEST_SNOW_ON: String = "commands.vanilife.vtest.snow.on"
+    const val VTEST_SNOW_OFF: String = "commands.vanilife.vtest.snow.off"
+    const val VTEST_SNOW_RESULTS: String = "commands.vanilife.vtest.snow.results"
+    const val VTEST_SNOW_RESULTS_EMPTY: String = "commands.vanilife.vtest.snow.results.empty"
+    const val VTEST_NEW_YEAR: String = "commands.vanilife.vtest.newyear"
+    const val VTEST_SUNRISE_ON: String = "commands.vanilife.vtest.sunrise.on"
+    const val VTEST_SUNRISE_OFF: String = "commands.vanilife.vtest.sunrise.off"
+    const val VTEST_CALENDAR_INVALID: String = "commands.vanilife.vtest.calendar.invalid"
     const val VTEST_STATUS: String = "commands.vanilife.vtest.status"
     const val VTEST_STATUS_OFF: String = "commands.vanilife.vtest.status.off"
     const val VTEST_STATUS_NONE: String = "commands.vanilife.vtest.status.none"
@@ -61,6 +69,15 @@ object TestTranslations {
             Translation.literal(" (not recorded as found)."),
         VTEST_TREASURE_UNKNOWN to Translation.literal("[Test] Unknown treasure."),
         VTEST_TREASURES_RESET to Translation.literal("[Test] Forgot the treasures you found."),
+        VTEST_SNOW_ON to Translation.literal("[Test] Snow now falls on your test islands, whatever the date. /vtest snow off stops it."),
+        VTEST_SNOW_OFF to Translation.literal("[Test] Snow on your test islands stopped."),
+        VTEST_SNOW_RESULTS to Translation.literal("[Test] Snow sculpture contest ") + Translation.placeholder() +
+            Translation.literal(" standings (only you see this; nothing is given):"),
+        VTEST_SNOW_RESULTS_EMPTY to Translation.literal("[Test] No island has entered yet."),
+        VTEST_NEW_YEAR to Translation.literal("[Test] Playing the New Year countdown for you only."),
+        VTEST_SUNRISE_ON to Translation.literal("[Test] You have a first sunrise of your own. Your time is set to dawn: look east from an island."),
+        VTEST_SUNRISE_OFF to Translation.literal("[Test] Test sunrise ended."),
+        VTEST_CALENDAR_INVALID to Translation.literal("[Test] Give the date as yyyy-mm-dd, e.g. 2026-12-31."),
         VTEST_STATUS to Translation.literal("[Test] Festival: ") + Translation.placeholder() + Translation.literal(" / Drop boost: ") +
             Translation.placeholder() + Translation.literal(" / Moon: ") + Translation.placeholder() +
             Translation.literal(" / Season: ") + Translation.placeholder(),
@@ -97,6 +114,14 @@ object TestTranslations {
             Translation.literal(" を渡しました（見つけた記録には残りません）"),
         VTEST_TREASURE_UNKNOWN to Translation.literal("[テスト] その宝物はありません"),
         VTEST_TREASURES_RESET to Translation.literal("[テスト] 見つけた宝物の記録を消しました"),
+        VTEST_SNOW_ON to Translation.literal("[テスト] 日付に関係なく、自分のテスト島に雪が降るようにしました。/vtest snow off で止まります"),
+        VTEST_SNOW_OFF to Translation.literal("[テスト] テスト島の雪を止めました"),
+        VTEST_SNOW_RESULTS to Translation.literal("[テスト] ") + Translation.placeholder() + Translation.literal(" 年の雪像コンテストの順位（自分だけに表示・賞品は配りません）："),
+        VTEST_SNOW_RESULTS_EMPTY to Translation.literal("[テスト] まだ参加している島はありません"),
+        VTEST_NEW_YEAR to Translation.literal("[テスト] 自分だけに年越しのカウントダウンを流します"),
+        VTEST_SUNRISE_ON to Translation.literal("[テスト] 自分だけ初日の出の日にしました。時刻を夜明けにしたので、島で東の空を見てください"),
+        VTEST_SUNRISE_OFF to Translation.literal("[テスト] テスト用の初日の出を終えました"),
+        VTEST_CALENDAR_INVALID to Translation.literal("[テスト] 日付は 2026-12-31 のように yyyy-mm-dd で指定してください"),
         VTEST_STATUS to Translation.literal("[テスト] 島まつり: ") + Translation.placeholder() + Translation.literal(" / ドロップ: ") +
             Translation.placeholder() + Translation.literal(" / 月: ") + Translation.placeholder() +
             Translation.literal(" / 季節: ") + Translation.placeholder(),

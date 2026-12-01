@@ -5,6 +5,8 @@ import net.azisaba.vanilife.island.enchantment.IslandEnchantmentsTable
 import net.azisaba.vanilife.island.festival.FestivalDonationsTable
 import net.azisaba.vanilife.island.festival.FestivalStateTable
 import net.azisaba.vanilife.island.likes.IslandLikesTable
+import net.azisaba.vanilife.island.seasonal.SeasonalMilestonesTable
+import net.azisaba.vanilife.island.seasonal.SnowContestEntriesTable
 import net.azisaba.vanilife.island.storage.IslandStorageTable
 import net.azisaba.vanilife.island.testing.TestIslandsTable
 import net.azisaba.vanilife.island.visitors.IslandVisitorsTable
@@ -23,6 +25,8 @@ internal fun Database.setupTables(): Database = transaction(this) {
         FestivalDonationsTable,
         FestivalStateTable,
         TestIslandsTable,
+        SnowContestEntriesTable,
+        SeasonalMilestonesTable,
     )
     SchemaUtils.addMissingColumnsStatements(
         IslandsTable,
@@ -34,6 +38,8 @@ internal fun Database.setupTables(): Database = transaction(this) {
         FestivalDonationsTable,
         FestivalStateTable,
         TestIslandsTable,
+        SnowContestEntriesTable,
+        SeasonalMilestonesTable,
     ).forEach(::exec)
     this@setupTables
 }

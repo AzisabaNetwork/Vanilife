@@ -2,6 +2,7 @@ package net.azisaba.vanilife.island.moon
 
 import kotlin.math.PI
 import kotlin.math.acos
+import kotlin.math.asin
 import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.sin
@@ -37,6 +38,16 @@ internal object MoonSky {
         val dot = (moon.x * x + moon.y * y + moon.z * z) / length
         return Math.toDegrees(acos(dot.coerceIn(-1.0, 1.0)))
     }
+
+    /** Elevation of the sun above the horizon in degrees; the sun is always opposite the moon. */
+    fun sunElevationDegrees(dayTime: Long): Double = Math.toDegrees(asin((-moonDirection(dayTime).y).coerceIn(-1.0, 1.0)))
+
+    /** Whether the sun is in the eastern half of the sky (+X), i.e. it is morning. */
+    fun isSunInEast(dayTime: Long): Boolean = -moonDirection(dayTime).x > 0.0
+
+    /** Angle in degrees between the look direction ([x], [y], [z]) and the sun. */
+    fun angleToSun(dayTime: Long, x: Double, y: Double, z: Double): Double =
+        if (x == 0.0 && y == 0.0 && z == 0.0) 180.0 else 180.0 - angleToMoon(dayTime, x, y, z)
 
     data class Vec(val x: Double, val y: Double, val z: Double)
 }

@@ -16,6 +16,7 @@ import net.azisaba.vanilife.island.dialog.IslandInfoDialog
 import net.azisaba.vanilife.island.dialog.TravelDialog
 import net.azisaba.vanilife.island.gathering.GatheringDialog
 import net.azisaba.vanilife.island.ownedIsland
+import net.azisaba.vanilife.island.seasonal.SeasonalCalendarDialog
 import net.azisaba.vanilife.menuprovider.MenuProviderDialogs
 import net.azisaba.vanilife.menuprovider.MenuProviderFonts
 import net.azisaba.vanilife.menuprovider.MenuProviderTranslations
@@ -122,6 +123,7 @@ internal object MenuDialog : KoinComponent {
         actionKey("travel") to { player -> plugin.launch { player.showDialog(TravelDialog.create(player)) } },
         actionKey("gathering") to { player -> plugin.launch { player.showDialog(GatheringDialog.create(player)) } },
         actionKey("in_season") to { player -> player.showDialog(InSeasonDialog.create()) },
+        actionKey("seasonal_calendar") to { player -> plugin.launch { player.showDialog(SeasonalCalendarDialog.create(player)) } },
         actionKey("season_book") to { player ->
             plugin.launch(plugin.entityDispatcher(player)) { player.showDialog(SeasonBookDialog.create(player)) }
         },
@@ -163,6 +165,7 @@ internal object MenuDialog : KoinComponent {
                         button(TravelDialog.TITLE, "travel"),
                         button(GatheringDialog.TITLE, "gathering"),
                         button(InSeasonDialog.TITLE, "in_season"),
+                        button(SeasonalCalendarDialog.TITLE, "seasonal_calendar"),
                         button(SeasonBookDialog.TITLE, "season_book"),
                         button(TRASH, "trash"),
                         button(STORAGE, "storage"),

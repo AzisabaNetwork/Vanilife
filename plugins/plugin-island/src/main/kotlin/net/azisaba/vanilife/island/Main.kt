@@ -20,6 +20,11 @@ import net.azisaba.vanilife.island.leveling.LevelingConfiguration
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
 import net.azisaba.vanilife.island.likes.IslandLikes
 import net.azisaba.vanilife.island.moon.MoonViewing
+import net.azisaba.vanilife.island.seasonal.NewYear
+import net.azisaba.vanilife.island.seasonal.SeasonalCommands
+import net.azisaba.vanilife.island.seasonal.SeasonalConfiguration
+import net.azisaba.vanilife.island.seasonal.SnowFestival
+import net.azisaba.vanilife.island.seasonal.SnowSculptureContest
 import net.azisaba.vanilife.island.taketori.FiveTreasures
 import net.azisaba.vanilife.island.taketori.FiveTreasuresListener
 import net.azisaba.vanilife.island.testing.TestCommand
@@ -57,6 +62,10 @@ internal class Main : JavaPlugin() {
         WrackType.bootstrap(this)
 
         val cacheMap = IslandCacheMap(database, plugin = this, wrackConfig = config.map(Configuration::wrack))
+        val seasonalConfig = config.map(Configuration::seasonal)
+        SnowSculptureContest.init(this, database, cacheMap, seasonalConfig.map(SeasonalConfiguration::contest))
+        val newYear = NewYear(this, seasonalConfig.map(SeasonalConfiguration::newYear))
+        val snowFestival = SnowFestival(this, seasonalConfig.map(SeasonalConfiguration::snow))
         val dragonService = DragonService(this, cacheMap, database, config.map(Configuration::dragon))
         val dropBoostService = DropBoostService(this, database, config.map(Configuration::dropBoost))
         val fiveTreasures = FiveTreasures(this, cacheMap)
@@ -86,6 +95,8 @@ internal class Main : JavaPlugin() {
                     single<MoonViewing> { MoonViewing(this@Main) } onClose { it?.close() }
                     single<GatheringListener> { GatheringListener(this@Main) } onClose { it?.close() }
                     single<IslandFestival> { festival } onClose { it?.close() }
+                    single<NewYear> { newYear } onClose { it?.close() }
+                    single<SnowFestival> { snowFestival } onClose { it?.close() }
                 },
             )
         }
@@ -96,7 +107,9 @@ internal class Main : JavaPlugin() {
         server.pluginManager.registerEvents(FiveTreasuresListener(fiveTreasures, config.map(Configuration::fiveTreasures)), this)
         server.pluginManager.registerEvents(festival, this)
         server.pluginManager.registerEvents(IslandHungerListener(config.map(Configuration::hunger)), this)
-        val testCommand = TestCommand(this, cacheMap, config, fiveTreasures)
+        server.pluginManager.registerEvents(newYear, this)
+        server.pluginManager.registerEvents(snowFestival, this)
+        val testCommand = TestCommand(this, cacheMap, config, fiveTreasures, newYear)
         server.pluginManager.registerEvents(testCommand, this)
         stripeWebhook = StripeWebhook.start(this, festival, festivalConfig.map(FestivalConfiguration::stripe))
         setupIslandBetterHudPlaceholders()
@@ -109,6 +122,12 @@ internal class Main : JavaPlugin() {
                 event.registrar().register(IslandLikes.command(this), "Like the island you are visiting")
                 event.registrar().register(testCommand.create(), "Operator tools for trying out content on test islands")
                 event.registrar().register(fiveTreasures.command(), "Show the five impossible treasures you found")
+                event.registrar().register(SeasonalCommands.calendar(this), "Open the seasonal calendar", listOf("koyomi"))
+                event.registrar().register(
+                    SeasonalCommands.snowFestival(this),
+                    "Open the snow sculpture contest of the snow festival",
+                    listOf("yukimatsuri"),
+                )
                 event.registrar().register(koinApp.koin.get<GatheringListener>().gatheringCommand(), "Open or join gatherings")
                 event.registrar().register(koinApp.koin.get<GatheringListener>().meetCommand(), "Ask a player to bring you to their island")
                 event.registrar().register(

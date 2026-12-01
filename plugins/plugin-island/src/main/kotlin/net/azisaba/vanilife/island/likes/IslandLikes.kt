@@ -12,6 +12,8 @@ import net.azisaba.vanilife.island.IslandPlayerMap
 import net.azisaba.vanilife.island.IslandTranslations
 import net.azisaba.vanilife.island.gathering.IslandGatherings
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
+import net.azisaba.vanilife.island.seasonal.SeasonalTranslations
+import net.azisaba.vanilife.island.seasonal.SnowSculptureContest
 import net.azisaba.vanilife.island.testing.TestIslands
 import net.kyori.adventure.key.Key
 import net.kyori.adventure.nbt.api.BinaryTagHolder
@@ -49,9 +51,19 @@ internal object IslandLikes {
         ScoreSource.byLevel(island.level)
             .filterIsInstance<ScoreSource.ReceiveLike>()
             .forEach { source -> island.updateScore(source, IslandGatherings.scoreMultiplier(island.position)) }
+        val contestVotes = SnowSculptureContest.vote(island)
 
         player.playSound(Sound.sound(SoundEventKeys.ENTITY_EXPERIENCE_ORB_PICKUP, Sound.Source.PLAYER, 0.5f, 1.4f))
         player.sendMessage(Component.translatable(IslandTranslations.ISLAND_LIKE_SENT, NamedTextColor.LIGHT_PURPLE, island.displayName))
+        if (contestVotes != null) {
+            player.sendMessage(
+                Component.translatable(
+                    SeasonalTranslations.SNOW_CONTEST_VOTED,
+                    SnowSculptureContest.COLOR,
+                    SnowSculptureContest.votesText(contestVotes),
+                )
+            )
+        }
         Bukkit.getPlayer(island.owner)?.let { owner ->
             owner.playSound(Sound.sound(SoundEventKeys.ENTITY_EXPERIENCE_ORB_PICKUP, Sound.Source.PLAYER, 0.5f, 1.4f))
             owner.sendMessage(
