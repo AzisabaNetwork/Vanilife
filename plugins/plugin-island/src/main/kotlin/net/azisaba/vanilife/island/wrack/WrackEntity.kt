@@ -13,6 +13,8 @@ import kr.toxicity.model.api.util.function.BonePredicate
 import net.azisaba.vanilife.island.cache.IslandCacheMap
 import net.azisaba.vanilife.island.event.IslandWrackCollectEvent
 import net.azisaba.vanilife.island.getIslandAt
+import net.azisaba.vanilife.island.testing.TestCommand
+import net.azisaba.vanilife.island.testing.TestIslands
 import net.azisaba.vanilife.world.IslandPosition
 import net.azisaba.vanilife.world.IslandsWorld
 import org.bukkit.Location
@@ -99,9 +101,10 @@ class WrackEntity internal constructor(
 
     private fun interact(event: HitBoxInteractAtEvent) {
         val player = (event.who as? BukkitPlayer)?.source() ?: return
-        if (!(player.isOp && player.gameMode.isInvulnerable) &&
-            cacheMap.lookupCachedPosition(player.uniqueId) != islandPosition
-        ) {
+        val canCollect = (player.isOp && player.gameMode.isInvulnerable) ||
+            cacheMap.lookupCachedPosition(player.uniqueId) == islandPosition ||
+            (TestIslands.isTest(islandPosition) && player.hasPermission(TestCommand.PERMISSION))
+        if (!canCollect) {
             return
         }
 

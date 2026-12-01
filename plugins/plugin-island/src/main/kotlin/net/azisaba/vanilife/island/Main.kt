@@ -21,6 +21,7 @@ import net.azisaba.vanilife.island.likes.IslandLikes
 import net.azisaba.vanilife.island.moon.MoonViewing
 import net.azisaba.vanilife.island.taketori.FiveTreasures
 import net.azisaba.vanilife.island.taketori.FiveTreasuresListener
+import net.azisaba.vanilife.island.testing.TestCommand
 import net.azisaba.vanilife.island.wrack.WrackType
 import net.azisaba.vanilife.reloadableConfig
 import org.bukkit.plugin.Plugin
@@ -93,6 +94,8 @@ internal class Main : JavaPlugin() {
         server.pluginManager.registerEvents(DropBoostListener(this, dropBoostService, config.map(Configuration::dropBoost)), this)
         server.pluginManager.registerEvents(FiveTreasuresListener(fiveTreasures, config.map(Configuration::fiveTreasures)), this)
         server.pluginManager.registerEvents(festival, this)
+        val testCommand = TestCommand(this, cacheMap, config, fiveTreasures)
+        server.pluginManager.registerEvents(testCommand, this)
         stripeWebhook = StripeWebhook.start(this, festival, festivalConfig.map(FestivalConfiguration::stripe))
         setupIslandBetterHudPlaceholders()
 
@@ -102,6 +105,7 @@ internal class Main : JavaPlugin() {
                 event.registrar().register(DragonCommand(this, cacheMap, dragonService).create(), "Dragon-Island commands")
                 event.registrar().register(DropBoostCommand(this, dropBoostService).create(), "Show or start server-wide drop boosts")
                 event.registrar().register(IslandLikes.command(this), "Like the island you are visiting")
+                event.registrar().register(testCommand.create(), "Operator tools for trying out content on test islands")
                 event.registrar().register(fiveTreasures.command(), "Show the five impossible treasures you found")
                 event.registrar().register(koinApp.koin.get<GatheringListener>().gatheringCommand(), "Open or join gatherings")
                 event.registrar().register(koinApp.koin.get<GatheringListener>().meetCommand(), "Ask a player to bring you to their island")

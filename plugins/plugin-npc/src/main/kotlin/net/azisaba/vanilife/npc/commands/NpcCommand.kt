@@ -19,6 +19,7 @@ import net.azisaba.vanilife.npc.Main
 import net.azisaba.vanilife.npc.NpcFonts
 import net.azisaba.vanilife.npc.NpcTranslations
 import net.azisaba.vanilife.npc.NpcType
+import net.azisaba.vanilife.npc.getNearbyNPCs
 import net.azisaba.vanilife.npc.spawn
 import net.azisaba.vanilife.npc.spawn.NpcNaturalSpawner
 import net.azisaba.vanilife.npc.spawn.NpcSpawnRuleLoader
@@ -43,6 +44,8 @@ internal object NpcCommand : KoinComponent {
 
     private val offersLoader: NpcOffersLoader by inject()
     private val spawnRuleLoader: NpcSpawnRuleLoader by inject()
+
+    private const val REROLL_RADIUS: Double = 16.0
 
     private val INVALID_NPC_TYPE: SimpleCommandExceptionType =
         SimpleCommandExceptionType(LiteralMessage("Invalid NPC type"))
@@ -70,7 +73,23 @@ internal object NpcCommand : KoinComponent {
                         )
                 )
         )
+        .then(
+            // Rolls new trades for the NPCs nearby, e.g. to try out seasonal requests after /vtest season
+            Commands.literal("reroll").executes(::reroll)
+        )
         .build()
+
+    private fun reroll(context: CommandContext<CommandSourceStack>): Int {
+        val location = context.source.location
+        plugin.launch(plugin.regionDispatcher(location)) {
+            val npcs = location.world.getNearbyNPCs(location, REROLL_RADIUS, REROLL_RADIUS)
+            npcs.forEach { it.rollMerchantRecipes() }
+            context.source.sender.sendMessage(
+                Component.translatable(NpcTranslations.COMMANDS_VANILIFE_NPC_REROLL_SUCCESS, NamedTextColor.GREEN, Component.text(npcs.size))
+            )
+        }
+        return Command.SINGLE_SUCCESS
+    }
 
     private fun reloadAll(context: CommandContext<CommandSourceStack>): Int {
         val sender = context.source.sender

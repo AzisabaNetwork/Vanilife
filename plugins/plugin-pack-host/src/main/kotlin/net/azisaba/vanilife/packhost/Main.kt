@@ -30,6 +30,7 @@ import net.azisaba.vanilife.island.IslandModels
 import net.azisaba.vanilife.island.IslandSoundEvents
 import net.azisaba.vanilife.island.IslandTranslations
 import net.azisaba.vanilife.island.dragon.DragonTranslations
+import net.azisaba.vanilife.island.testing.TestTranslations
 import net.azisaba.vanilife.menuprovider.MenuProviderFonts
 import net.azisaba.vanilife.menuprovider.MenuProviderTranslations
 import net.azisaba.vanilife.menuprovider.tutorial.TutorialTranslations
@@ -203,11 +204,11 @@ internal class Main : JavaPlugin() {
                 PackedKey.lang(
                     Vanilife.NAMESPACE,
                     Locale.US
-                ) to (CookingTranslations.us() + EnchantingTranslations.us() + FarmingTranslations.us() + FishingTranslations.us() + ForestryTranslations.us() + IslandTranslations.us() + DragonTranslations.us() + MenuProviderTranslations.us() + TutorialTranslations.us() + MiningTranslations.us() + NpcTranslations.us() + PortalTranslations.us() + ToolSwapTranslations.us() + GeneralTranslations.us())
+                ) to (CookingTranslations.us() + EnchantingTranslations.us() + FarmingTranslations.us() + FishingTranslations.us() + ForestryTranslations.us() + IslandTranslations.us() + DragonTranslations.us() + TestTranslations.us() + MenuProviderTranslations.us() + TutorialTranslations.us() + MiningTranslations.us() + NpcTranslations.us() + PortalTranslations.us() + ToolSwapTranslations.us() + GeneralTranslations.us())
                 PackedKey.lang(
                     Vanilife.NAMESPACE,
                     Locale.JAPAN
-                ) to (CookingTranslations.jp() + EnchantingTranslations.jp() + FarmingTranslations.jp() + FishingTranslations.jp() + ForestryTranslations.jp() + IslandTranslations.jp() + DragonTranslations.jp() + MenuProviderTranslations.jp() + TutorialTranslations.jp() + MiningTranslations.jp() + NpcTranslations.jp() + PortalTranslations.jp() + ToolSwapTranslations.jp() + GeneralTranslations.jp())
+                ) to (CookingTranslations.jp() + EnchantingTranslations.jp() + FarmingTranslations.jp() + FishingTranslations.jp() + ForestryTranslations.jp() + IslandTranslations.jp() + DragonTranslations.jp() + TestTranslations.jp() + MenuProviderTranslations.jp() + TutorialTranslations.jp() + MiningTranslations.jp() + NpcTranslations.jp() + PortalTranslations.jp() + ToolSwapTranslations.jp() + GeneralTranslations.jp())
             }
 
             models {

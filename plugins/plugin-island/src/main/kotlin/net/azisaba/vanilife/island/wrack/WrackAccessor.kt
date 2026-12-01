@@ -113,7 +113,7 @@ private class WrackAccessorImpl(
                 ?.let(::spawnWrack)
         }
 
-        val interval = spawnIntervalTicks.value().sample(random) * FestivalEffects.wrackIntervalMultiplier
+        val interval = spawnIntervalTicks.value().sample(random) * FestivalEffects.wrackIntervalMultiplierAt(position)
         nextSpawnTime = time + interval.toLong().coerceAtLeast(1)
     }
 

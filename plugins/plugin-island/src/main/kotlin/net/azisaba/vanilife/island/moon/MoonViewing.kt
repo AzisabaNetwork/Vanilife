@@ -8,6 +8,7 @@ import net.azisaba.vanilife.island.Island
 import net.azisaba.vanilife.island.IslandPlayerMap
 import net.azisaba.vanilife.island.IslandTranslations
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
+import net.azisaba.vanilife.island.testing.TestIslands
 import net.azisaba.vanilife.life.MoonCalendar
 import net.azisaba.vanilife.world.IslandPosition
 import net.kyori.adventure.sound.Sound
@@ -23,6 +24,8 @@ import org.bukkit.event.player.PlayerJoinEvent
 import org.bukkit.event.player.PlayerQuitEvent
 import org.bukkit.persistence.PersistentDataType
 import org.bukkit.plugin.Plugin
+import java.time.Instant
+import java.time.LocalDate
 import java.time.ZonedDateTime
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
@@ -79,16 +82,20 @@ internal class MoonViewing(private val plugin: Plugin) : Listener, AutoCloseable
                 plugin.server.broadcast(announcement(current))
             }
         }
-        if (current == null) return
 
         for (player in plugin.server.onlinePlayers) {
-            player.scheduler.run(plugin, { check(player, current) }, null)
+            // An operator trying out moon-viewing (/vtest moon) gets a night of their own
+            val testNight = TestIslands.session(player.uniqueId).moon?.let { moon ->
+                MoonCalendar.FullMoonNight(LocalDate.now(), Instant.now(), harvestMoon = moon == TestIslands.TestMoon.HARVEST)
+            }
+            val playerNight = testNight ?: current ?: continue
+            player.scheduler.run(plugin, { check(player, playerNight, test = testNight != null) }, null)
         }
     }
 
     // Runs on the player's region thread
-    private fun check(player: Player, night: MoonCalendar.FullMoonNight) {
-        if (!player.isOnline || hasViewed(player, night)) return
+    private fun check(player: Player, night: MoonCalendar.FullMoonNight, test: Boolean) {
+        if (!player.isOnline || if (test) TestIslands.session(player.uniqueId).moonViewed else hasViewed(player, night)) return
 
         val island = IslandPlayerMap.lookup(player.uniqueId)
         if (island == null || !isLookingAtMoon(player)) {
@@ -105,7 +112,13 @@ internal class MoonViewing(private val plugin: Plugin) : Listener, AutoCloseable
         }
 
         gazeSeconds.remove(player.uniqueId)
-        val count = markViewed(player, night)
+        val count = if (test) {
+            // Leaves the player's real moon-viewing record alone
+            TestIslands.updateSession(player.uniqueId) { it.copy(moonViewed = true) }
+            1
+        } else {
+            markViewed(player, night)
+        }
         view(player, island, night, count)
     }
 
@@ -137,7 +150,8 @@ internal class MoonViewing(private val plugin: Plugin) : Listener, AutoCloseable
     }
 
     private fun isLookingAtMoon(player: Player): Boolean {
-        val dayTime = player.world.time
+        // The player's own time, which is the world's unless an operator set theirs (/vtest moon)
+        val dayTime = Math.floorMod(player.playerTime, 24_000L)
         if (!MoonSky.isMoonUp(dayTime, MIN_MOON_ELEVATION_DEGREES)) return false
 
         val direction = player.location.direction

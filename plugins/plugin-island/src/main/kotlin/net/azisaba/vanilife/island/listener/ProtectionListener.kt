@@ -1,6 +1,8 @@
 package net.azisaba.vanilife.island.listener
 
 import net.azisaba.vanilife.island.cache.IslandCacheMap
+import net.azisaba.vanilife.island.testing.TestCommand
+import net.azisaba.vanilife.island.testing.TestIslands
 import net.azisaba.vanilife.world.IslandPosition
 import net.azisaba.vanilife.world.IslandsWorld
 import org.bukkit.Location
@@ -190,8 +192,12 @@ internal class ProtectionListener(private val cacheMap: IslandCacheMap) : Listen
         if (location.world !is IslandsWorld) return true
         if (player.isOp && player.gameMode.isInvulnerable) return true
 
+        val position = IslandPosition.fromPosition(location)
+        // Operators try things out on test islands in survival too
+        if (TestIslands.isTest(position)) return player.hasPermission(TestCommand.PERMISSION)
+
         val ownedPosition = cacheMap.lookupCachedPosition(player.uniqueId) ?: return false
-        return IslandPosition.fromPosition(location) == ownedPosition
+        return position == ownedPosition
     }
 
     private fun resolveAttacker(entity: Entity?): Player? = when (entity) {

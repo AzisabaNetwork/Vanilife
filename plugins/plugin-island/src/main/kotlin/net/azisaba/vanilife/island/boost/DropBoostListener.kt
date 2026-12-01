@@ -4,6 +4,7 @@ import com.github.shynixn.mccoroutine.folia.launch
 import net.azisaba.vanilife.ConfigurationHolder
 import net.azisaba.vanilife.event.BlockDropLootEvent
 import net.azisaba.vanilife.island.IslandTranslations
+import net.azisaba.vanilife.island.testing.TestIslands
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.Material
@@ -78,10 +79,11 @@ internal class DropBoostListener(
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     fun onEntityDeath(event: EntityDeathEvent) {
-        val percent = DropBoostEffects.percent
-        if (percent <= 0 || !config.value().mobs) return
         val entity = event.entity
-        if (entity is Player || entity.killer == null) return
+        val killer = entity.killer ?: return
+        val percent = percentFor(killer)
+        if (percent <= 0 || !config.value().mobs) return
+        if (entity is Player) return
 
         val equipment = entity.equipment?.let { equipment ->
             EquipmentSlot.entries.mapNotNull { slot ->
@@ -97,14 +99,21 @@ internal class DropBoostListener(
 
     @EventHandler(priority = EventPriority.HIGH)
     fun onBlockDropLoot(event: BlockDropLootEvent) {
-        val percent = DropBoostEffects.percent
-        if (percent <= 0 || event.entity !is Player) return
+        val player = event.entity as? Player ?: return
+        val percent = percentFor(player)
+        if (percent <= 0) return
         val state = event.blockState
         if (!isBoosted(state)) return
 
         event.setDrops(
             event.drops.flatMap { drop -> if (drop.type == state.type) listOf(drop) else boost(drop, percent) }
         )
+    }
+
+    /** The running boost, plus the boost [player] tries out with `/vtest boost` (only for their own drops). */
+    private fun percentFor(player: Player): Int {
+        val test = TestIslands.dropBoostPercent(player.uniqueId)
+        return if (test > 0) (DropBoostEffects.percent + test).coerceAtMost(config.value().maxPercent) else DropBoostEffects.percent
     }
 
     private fun isBoosted(state: BlockState): Boolean {

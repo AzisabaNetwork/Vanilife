@@ -22,6 +22,9 @@ abstract class DynamicContents<T>(
 
     override fun byKey(key: Key): T? = requireLoaded()[key]
 
+    /** The keys of all loaded entries. */
+    fun keys(): Set<Key> = requireLoaded().keys
+
     open fun defaultEntries(): Map<Key, T> = emptyMap()
 
     fun bootstrap(plugin: Plugin) {

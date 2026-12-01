@@ -91,4 +91,24 @@ class SeasonTest {
             sub = sub.next();
         }
     }
+
+    @Test
+    void overrideAppliesUntilItEnds() {
+        final Season.Sub target = Season.Sub.now().next().next().next();
+        try {
+            Season.override(target, System.currentTimeMillis() + 60_000L);
+            assertEquals(target, Season.Sub.now());
+            assertEquals(target.season(), Season.now());
+            assertEquals(target.stage(), Season.Stage.now());
+            assertEquals(target, Season.overriddenAt(System.currentTimeMillis()));
+            // Resource world generations keep following the date
+            assertEquals(Season.resourceWorldKeyAt(LocalDate.now()), Season.currentResourceWorldKey());
+
+            assertEquals(null, Season.overriddenAt(System.currentTimeMillis() + 120_000L));
+            assertEquals(Season.Sub.of(LocalDate.now().getMonth()), Season.Sub.now());
+        } finally {
+            Season.clearOverride();
+        }
+        assertEquals(Season.Sub.of(LocalDate.now().getMonth()), Season.Sub.now());
+    }
 }

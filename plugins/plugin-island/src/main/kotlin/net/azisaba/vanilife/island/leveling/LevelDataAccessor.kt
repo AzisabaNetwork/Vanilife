@@ -28,6 +28,9 @@ interface LevelDataAccessor {
 
     suspend fun score(score: Double)
 
+    /** Sets the number of stars directly, e.g. on a test island. Use [addStars] to turn score into stars. */
+    suspend fun stars(stars: Int)
+
     /**
      * Adds the score of [source] to this island.
      *
@@ -89,8 +92,18 @@ private class LevelDataAccessorImpl(
         cacheData = requireLoaded().copy(score = score)
     }
 
+    override suspend fun stars(stars: Int) = scoreMutex.withLock {
+        require(stars >= 0) { "stars must be >= 0, but was $stars" }
+        suspendTransaction(database) {
+            IslandsTable.update(where = { IslandsTable.id eq position.toLong() }) {
+                it[IslandsTable.stars] = stars
+            }
+        }
+        cacheData = requireLoaded().copy(stars = stars)
+    }
+
     override suspend fun updateScore(source: ScoreSource, bonusMultiplier: Double) = scoreMutex.withLock {
-        val give = scoringManager.computeScore(source) * bonusMultiplier * FestivalEffects.scoreMultiplier
+        val give = scoringManager.computeScore(source) * bonusMultiplier * FestivalEffects.scoreMultiplierAt(position)
         val newScore = score + give
         score(newScore)
     }

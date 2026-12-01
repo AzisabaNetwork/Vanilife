@@ -6,6 +6,7 @@ import net.azisaba.vanilife.island.festival.FestivalDonationsTable
 import net.azisaba.vanilife.island.festival.FestivalStateTable
 import net.azisaba.vanilife.island.likes.IslandLikesTable
 import net.azisaba.vanilife.island.storage.IslandStorageTable
+import net.azisaba.vanilife.island.testing.TestIslandsTable
 import net.azisaba.vanilife.island.visitors.IslandVisitorsTable
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.SchemaUtils
@@ -21,6 +22,7 @@ internal fun Database.setupTables(): Database = transaction(this) {
         IslandLikesTable,
         FestivalDonationsTable,
         FestivalStateTable,
+        TestIslandsTable,
     )
     SchemaUtils.addMissingColumnsStatements(
         IslandsTable,
@@ -31,6 +33,7 @@ internal fun Database.setupTables(): Database = transaction(this) {
         IslandLikesTable,
         FestivalDonationsTable,
         FestivalStateTable,
+        TestIslandsTable,
     ).forEach(::exec)
     this@setupTables
 }
