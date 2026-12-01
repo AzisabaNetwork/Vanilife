@@ -5,6 +5,7 @@ import net.azisaba.vanilife.island.IslandPlayerMap
 import net.azisaba.vanilife.island.IslandSoundEvents
 import net.azisaba.vanilife.island.IslandTranslations
 import net.azisaba.vanilife.island.leveling.requirements.LevelUpRequirementProvider
+import net.azisaba.vanilife.island.testing.TestIslands
 import net.azisaba.vanilife.island.wrack.WrackType
 import net.kyori.adventure.sound.Sound
 import net.kyori.adventure.text.Component
@@ -77,6 +78,9 @@ internal suspend fun Island.tryAddStars(config: StarConfiguration): Boolean {
                 .build()
         )
     }
+
+    // Test islands are not announced
+    if (TestIslands.isTest(position)) return true
 
     val ownerName = Bukkit.getOfflinePlayer(owner).name ?: return true
     Bukkit.getServer().sendMessage(

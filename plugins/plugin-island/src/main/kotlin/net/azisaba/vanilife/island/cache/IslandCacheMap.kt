@@ -2,7 +2,10 @@ package net.azisaba.vanilife.island.cache
 
 import net.azisaba.vanilife.ConfigurationHolder
 import net.azisaba.vanilife.island.Island
+import net.azisaba.vanilife.island.PrimaryDataAccessor
 import net.azisaba.vanilife.island.event.IslandInitEvent
+import net.azisaba.vanilife.island.testing.TestIslandRepository
+import net.azisaba.vanilife.island.testing.TestIslands
 import net.azisaba.vanilife.island.wrack.WrackConfiguration
 import net.azisaba.vanilife.world.IslandPosition
 import org.bukkit.plugin.Plugin
@@ -18,6 +21,7 @@ internal class IslandCacheMap(
     private val ownerIndex = IslandOwnerIndex()
     private val instanceRegistry = IslandInstanceRegistry()
     private val ownershipRepository = IslandOwnershipRepository(database)
+    private val testIslandRepository = TestIslandRepository(database)
 
     suspend fun lookup(position: IslandPosition): Island? {
         instanceRegistry.lookup(position)?.let { return it }
@@ -120,11 +124,38 @@ internal class IslandCacheMap(
         return evicted
     }
 
-    private suspend fun initIsland(position: IslandPosition): Island = Island(
-        position = position,
-        wrackSpawnLimit = wrackConfig.map(WrackConfiguration::spawnLimit),
-        wrackSpawnIntervalTicks = wrackConfig.map(WrackConfiguration::spawnIntervalTicks),
-        database,
-        plugin,
-    ).also { it.bootstrap() }
+    /**
+     * Records a brand-new test island for [tester] and loads it; see [TestIslands].
+     *
+     * Unlike [lookupOrInit], this does not call [IslandInitEvent]: listeners count islands for statistics players see.
+     */
+    suspend fun createTestIsland(tester: UUID): Island {
+        val position = testIslandRepository.create(tester)
+        return requireNotNull(lookup(position)) { "Test island row exists at $position but lookup returned null" }
+    }
+
+    /** The test island [tester] made last, or null. */
+    suspend fun lookupTestIsland(tester: UUID): Island? =
+        testIslandRepository.latestOf(tester)?.let { lookup(it) }
+
+    private suspend fun initIsland(position: IslandPosition): Island {
+        // The operator who made a test island acts as its owner (level-ups, wracks); the row's owner is a placeholder
+        val tester = if (TestIslands.isTest(position)) testIslandRepository.testerOf(position) else null
+        val primaryData = PrimaryDataAccessor.fromDatabase(position, database).let { primaryData ->
+            if (tester == null) primaryData else TestIslandPrimaryData(primaryData, tester)
+        }
+        if (tester != null) {
+            TestIslands.registerTester(position, tester)
+        }
+        return Island(
+            position = position,
+            wrackSpawnLimit = wrackConfig.map(WrackConfiguration::spawnLimit),
+            wrackSpawnIntervalTicks = wrackConfig.map(WrackConfiguration::spawnIntervalTicks),
+            database,
+            plugin,
+            primaryDataAccessor = primaryData,
+        ).also { it.bootstrap() }
+    }
+
+    private class TestIslandPrimaryData(delegate: PrimaryDataAccessor, override val owner: UUID) : PrimaryDataAccessor by delegate
 }

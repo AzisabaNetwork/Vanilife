@@ -5,8 +5,11 @@ import io.papermc.paper.registry.RegistryKey
 import io.papermc.paper.registry.TypedKey
 import net.azisaba.vanilife.island.IslandsTable
 import net.azisaba.vanilife.island.enchantment.IslandEnchantmentsTable
+import net.azisaba.vanilife.island.testing.TestIslands
 import org.bukkit.enchantments.Enchantment
 import org.jetbrains.exposed.v1.core.count
+import org.jetbrains.exposed.v1.core.less
+import org.jetbrains.exposed.v1.core.longLiteral
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.selectAll
@@ -24,10 +27,13 @@ internal object UnlockRateSource {
     operator fun get(enchantment: Enchantment): Double = get(RegistryKey.ENCHANTMENT.typedKey(enchantment.key()))
 
     suspend fun bootstrap(database: Database) = suspendTransaction(database) {
-        val totalIslands = IslandsTable.selectAll().count()
+        // Test islands are not players' islands
+        val firstTestId = longLiteral(TestIslands.FIRST_ID)
+        val totalIslands = IslandsTable.selectAll().where { IslandsTable.id less firstTestId }.count()
 
         val countExpression = IslandEnchantmentsTable.enchantment.count()
         val counts = IslandEnchantmentsTable.select(IslandEnchantmentsTable.enchantment, countExpression)
+            .where { IslandEnchantmentsTable.position less firstTestId }
             .groupBy(IslandEnchantmentsTable.enchantment)
             .associate { row ->
                 val enchantmentKey = RegistryKey.ENCHANTMENT.typedKey(row[IslandEnchantmentsTable.enchantment])

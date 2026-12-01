@@ -5,6 +5,7 @@ import java.time.Month;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.translation.Translatable;
@@ -16,8 +17,70 @@ public enum Season implements Translatable {
     FALL(TextColor.color(230, 126, 34), Month.SEPTEMBER, Month.OCTOBER, Month.NOVEMBER),
     WINTER(TextColor.color(143, 163, 191), Month.DECEMBER, Month.JANUARY, Month.FEBRUARY);
 
+    /**
+     * A temporary sub-season set by an operator to try out seasonal content, or null. It applies to {@link #now()},
+     * {@link Sub#now()} and {@link Stage#now()} only: resource world generations keep following the date.
+     */
+    private static volatile @Nullable SeasonOverride override;
+
     public static Season now() {
-        return of(LocalDate.now().getMonth());
+        final Sub overridden = overridden();
+        return overridden != null ? overridden.season() : of(LocalDate.now().getMonth());
+    }
+
+    /**
+     * Makes {@link #now()}, {@link Sub#now()} and {@link Stage#now()} return {@code sub} until {@code untilMillis}
+     * (epoch millis), for every player. Meant for operators trying out seasonal content; it ends by itself.
+     *
+     * @param sub the sub-season to pretend it is
+     * @param untilMillis when the override ends, in epoch millis
+     */
+    public static void override(final Sub sub, final long untilMillis) {
+        override = new SeasonOverride(Objects.requireNonNull(sub, "sub"), untilMillis);
+    }
+
+    /**
+     * Ends an override set with {@link #override(Sub, long)}.
+     */
+    public static void clearOverride() {
+        override = null;
+    }
+
+    /**
+     * Returns the sub-season set with {@link #override(Sub, long)}, or null if there is none or it has ended.
+     *
+     * @return the overriding sub-season, or null
+     */
+    public static @Nullable Sub overridden() {
+        return overriddenAt(System.currentTimeMillis());
+    }
+
+    /**
+     * Returns when the current override ends (epoch millis), or 0 if there is none.
+     *
+     * @return the end of the override, or 0
+     */
+    public static long overrideEndsAtMillis() {
+        final SeasonOverride current = override;
+        return current != null && current.untilMillis() > System.currentTimeMillis() ? current.untilMillis() : 0L;
+    }
+
+    static @Nullable Sub overriddenAt(final long nowMillis) {
+        final SeasonOverride current = override;
+        if (current == null) {
+            return null;
+        }
+        if (current.untilMillis() <= nowMillis) {
+            // Only clear the override we looked at, not one set in the meantime
+            if (override == current) {
+                override = null;
+            }
+            return null;
+        }
+        return current.sub();
+    }
+
+    private record SeasonOverride(Sub sub, long untilMillis) {
     }
 
     /**
@@ -138,7 +201,8 @@ public enum Season implements Translatable {
 
     public record Sub(Season season, Stage stage) implements Comparable<Sub>, Translatable {
         public static Sub now() {
-            return of(LocalDate.now().getMonth());
+            final Sub overridden = overridden();
+            return overridden != null ? overridden : of(LocalDate.now().getMonth());
         }
 
         /**
@@ -192,7 +256,8 @@ public enum Season implements Translatable {
         EARLY, MID, LATE;
 
         public static Stage now() {
-            return of(LocalDate.now().getMonth());
+            final Sub overridden = overridden();
+            return overridden != null ? overridden.stage() : of(LocalDate.now().getMonth());
         }
 
         /**

@@ -11,6 +11,7 @@ object NpcTranslations {
     const val COMMANDS_VANILIFE_NPC_RELOAD_SPAWN_RULE_ONE: String = "commands.vanilife.npc.reload.spawn_rule.one"
     const val COMMANDS_VANILIFE_NPC_RELOADING: String = "commands.vanilife.npc.reload.reloading"
     const val COMMANDS_VANILIFE_NPC_SUMMON_SUCCESS: String = "commands.vanilife.npc.summon.success"
+    const val COMMANDS_VANILIFE_NPC_REROLL_SUCCESS: String = "commands.vanilife.npc.reroll.success"
 
     const val DIALOG_VANILIFE_NPC_MENU_DONE: String = "dialog.vanilife.npc_menu.done"
 
@@ -33,6 +34,7 @@ object NpcTranslations {
         COMMANDS_VANILIFE_NPC_RELOAD_SPAWN_RULE_ONE to Translation.literal("Reloaded spawn rule for ") + Translation.placeholder(),
         COMMANDS_VANILIFE_NPC_RELOADING to Translation.literal("Reloading resources..."),
         COMMANDS_VANILIFE_NPC_SUMMON_SUCCESS to Translation.literal("Summoned new ") + Translation.placeholder(),
+        COMMANDS_VANILIFE_NPC_REROLL_SUCCESS to Translation.literal("Rolled new trades for ") + Translation.placeholder() + Translation.literal(" NPC(s) nearby"),
 
         DIALOG_VANILIFE_NPC_MENU_DONE to Translation.literal("Okay"),
 
@@ -56,6 +58,7 @@ object NpcTranslations {
         COMMANDS_VANILIFE_NPC_RELOAD_SPAWN_RULE_ONE to Translation.placeholder() + Translation.literal("のスポーンルールを再読み込みしました"),
         COMMANDS_VANILIFE_NPC_RELOADING to Translation.literal("リソースを再読み込みしています..."),
         COMMANDS_VANILIFE_NPC_SUMMON_SUCCESS to Translation.literal("新しく") + Translation.placeholder() + Translation.literal("を召喚しました"),
+        COMMANDS_VANILIFE_NPC_REROLL_SUCCESS to Translation.literal("近くのNPC ") + Translation.placeholder() + Translation.literal(" 体の取引を引き直しました"),
 
         DIALOG_VANILIFE_NPC_MENU_DONE to Translation.literal("オッケー！"),
 

@@ -61,6 +61,12 @@ internal class FiveTreasures(private val plugin: Plugin, private val cacheMap: I
         player.sendMessage(Component.translatable(IslandTranslations.ISLAND_FIVE_TREASURES_INTRO, COLOR))
     }
 
+    /** Forgets which treasures [player] found, so the finds can be tried again (`/vtest treasures reset`). */
+    fun resetFound(player: Player) {
+        player.persistentDataContainer.remove(FOUND_KEY)
+        player.persistentDataContainer.remove(INTRODUCED_KEY)
+    }
+
     fun found(player: Player): Set<FiveTreasure> =
         FiveTreasure.decode(player.persistentDataContainer.getOrDefault(FOUND_KEY, PersistentDataType.INTEGER, 0))
 

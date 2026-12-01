@@ -18,6 +18,7 @@ import net.azisaba.vanilife.island.gathering.IslandGatherings
 import net.azisaba.vanilife.island.likes.IslandLikes
 import net.azisaba.vanilife.island.ownedIsland
 import net.azisaba.vanilife.island.teleport
+import net.azisaba.vanilife.island.testing.TestIslands
 import net.azisaba.vanilife.world.IslandPosition
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.event.ClickCallback
@@ -131,7 +132,7 @@ object TravelDialog : KoinComponent {
         cacheMap.forEach { islands.putIfAbsent(it.position, it) }
 
         return islands.values
-            .filter { it.position != ownIsland.position }
+            .filter { it.position != ownIsland.position && !TestIslands.isTest(it.position) }
             .sortedWith(
                 compareByDescending<Island> { IslandGatherings.isOpen(it.position) }
                     .thenByDescending { IslandPlayerMap.collect(it).size }

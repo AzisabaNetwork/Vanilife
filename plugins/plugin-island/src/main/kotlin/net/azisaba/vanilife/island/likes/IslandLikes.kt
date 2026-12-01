@@ -12,6 +12,7 @@ import net.azisaba.vanilife.island.IslandPlayerMap
 import net.azisaba.vanilife.island.IslandTranslations
 import net.azisaba.vanilife.island.gathering.IslandGatherings
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
+import net.azisaba.vanilife.island.testing.TestIslands
 import net.kyori.adventure.key.Key
 import net.kyori.adventure.nbt.api.BinaryTagHolder
 import net.kyori.adventure.sound.Sound
@@ -36,7 +37,7 @@ internal object IslandLikes {
     /** Likes the island [player] is standing on, if it is someone else's and they have not liked it today. */
     suspend fun like(player: Player) {
         val island = IslandPlayerMap.lookup(player.uniqueId)
-        if (island == null || island.owner == player.uniqueId) {
+        if (island == null || island.owner == player.uniqueId || TestIslands.isTest(island.position)) {
             player.sendMessage(Component.translatable(IslandTranslations.ISLAND_LIKE_NOT_VISITING, NamedTextColor.RED))
             return
         }
@@ -66,7 +67,7 @@ internal object IslandLikes {
 
     /** Invites a visitor who has not liked [island] today to like it. */
     suspend fun invite(player: Player, island: Island) {
-        if (player.uniqueId == island.owner || island.hasLiked(player.uniqueId)) return
+        if (player.uniqueId == island.owner || TestIslands.isTest(island.position) || island.hasLiked(player.uniqueId)) return
 
         player.sendMessage(
             Component.translatable(

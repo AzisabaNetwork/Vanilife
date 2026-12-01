@@ -2,11 +2,15 @@ package net.azisaba.vanilife.island.cache
 
 import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.island.IslandsTable
+import net.azisaba.vanilife.island.testing.TestIslands
 import net.azisaba.vanilife.world.IslandPosition
 import net.azisaba.vanilife.world.IslandsWorld
 import org.jetbrains.exposed.v1.core.SortOrder
+import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.core.greater
+import org.jetbrains.exposed.v1.core.less
+import org.jetbrains.exposed.v1.core.longLiteral
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.insertAndGetId
 import org.jetbrains.exposed.v1.jdbc.select
@@ -17,10 +21,13 @@ import java.util.*
 internal class IslandOwnershipRepository(private val database: Database) {
     /**
      * Islands for the travel list: up to [limit] of the most advanced (level, then stars, then score) and up to
-     * [limit] of the most liked, so that well-liked islands are listed whatever their level.
+     * [limit] of the most liked, so that well-liked islands are listed whatever their level. Test islands are never
+     * listed.
      */
     suspend fun listPositions(limit: Int = 30): List<IslandPosition> = suspendTransaction(database) {
+        val firstTestId = longLiteral(TestIslands.FIRST_ID)
         val mostAdvanced = IslandsTable.select(IslandsTable.id)
+            .where { IslandsTable.id less firstTestId }
             .orderBy(
                 IslandsTable.level to SortOrder.DESC,
                 IslandsTable.stars to SortOrder.DESC,
@@ -29,7 +36,7 @@ internal class IslandOwnershipRepository(private val database: Database) {
             .limit(limit)
             .map { IslandPosition.fromLong(it[IslandsTable.id].value) }
         val mostLiked = IslandsTable.select(IslandsTable.id)
-            .where { IslandsTable.likes greater 0 }
+            .where { (IslandsTable.likes greater 0) and (IslandsTable.id less firstTestId) }
             .orderBy(IslandsTable.likes to SortOrder.DESC)
             .limit(limit)
             .map { IslandPosition.fromLong(it[IslandsTable.id].value) }
