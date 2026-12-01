@@ -8,6 +8,7 @@ import kotlinx.serialization.Serializable
 import net.azisaba.serialization.EnchantmentSerializer
 import net.azisaba.serialization.KeySerializer
 import net.azisaba.vanilife.DynamicContents
+import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.item.ServerItem
 import net.kyori.adventure.key.Key
 import net.kyori.adventure.text.Component
@@ -157,5 +158,37 @@ data class EnchantingRecipe(
         return Component.translatable(translationKey)
     }
 
-    companion object : DynamicContents<EnchantingRecipe>("enchanting_recipe", lazy { EnchantingRecipe.serializer() })
+    companion object : DynamicContents<EnchantingRecipe>("enchanting_recipe", lazy { EnchantingRecipe.serializer() }) {
+        // Without defaults the recipe folder starts empty and the enchanting screen has nothing to offer
+        override fun defaultEntries(): Map<Key, EnchantingRecipe> = buildMap {
+            val enchantmentRegistry = RegistryAccess.registryAccess().getRegistry(RegistryKey.ENCHANTMENT)
+            fun putRecipe(name: String, ingredient: String) {
+                val key = Key.key(Vanilife.NAMESPACE, name)
+                val enchantment = enchantmentRegistry.get(key) ?: return
+                put(key, EnchantingRecipe(enchantment, Key.key("minecraft", ingredient)))
+            }
+
+            putRecipe("wheat_auto_replant", "wheat_seeds")
+            putRecipe("carrot_auto_replant", "carrot")
+            putRecipe("potato_auto_replant", "potato")
+            putRecipe("beetroot_auto_replant", "beetroot_seeds")
+            putRecipe("baked_potato_harvest", "baked_potato")
+            putRecipe("no_crop_trample", "hay_block")
+            putRecipe("auto_sapling", "oak_sapling")
+            putRecipe("oak_timber", "oak_log")
+            putRecipe("birch_timber", "birch_log")
+            putRecipe("spruce_timber", "spruce_log")
+            putRecipe("jungle_timber", "jungle_log")
+            putRecipe("acacia_timber", "acacia_log")
+            putRecipe("dark_oak_timber", "dark_oak_log")
+            putRecipe("pale_oak_timber", "pale_oak_log")
+            putRecipe("auto_smelt", "coal")
+            putRecipe("vertical_mining_down_1", "pointed_dripstone")
+            putRecipe("vertical_mining_up_1", "ladder")
+            putRecipe("vertical_mining_up_down_1", "redstone")
+            putRecipe("vein_mining", "raw_iron")
+            putRecipe("range_mining_3x3x3", "gold_ingot")
+            putRecipe("range_mining_5x5x5", "diamond")
+        }
+    }
 }

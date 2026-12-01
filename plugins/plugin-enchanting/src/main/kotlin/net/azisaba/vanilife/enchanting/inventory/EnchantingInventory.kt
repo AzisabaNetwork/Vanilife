@@ -32,7 +32,8 @@ internal class EnchantingInventory : InventoryHolder {
 
     private val inventory: Inventory = Bukkit.createInventory(this, InventoryType.WORKBENCH, TITLE)
 
-    private var selectedRecipe: EnchantingRecipe = EnchantingRecipe.first()
+    // Null while no recipe is loaded, so the screen still opens instead of throwing
+    private var selectedRecipe: EnchantingRecipe? = EnchantingRecipe.firstOrNull()
 
     private var craftable: Boolean = false
 
@@ -91,7 +92,7 @@ internal class EnchantingInventory : InventoryHolder {
     fun firstEmptyInputSlotFor(itemStack: ItemStack): Int? {
         return ALL_CRAFT_SLOTS.firstOrNull { slot ->
             isSlotEmpty(slot) && when (slot) {
-                in INGREDIENT_SLOTS -> itemStack.isSimilar(selectedRecipe.createIngredientItem())
+                in INGREDIENT_SLOTS -> selectedRecipe?.let { itemStack.isSimilar(it.createIngredientItem()) } == true
                 in LAPIS_SLOTS -> itemStack.isSimilar(ItemStack(Material.LAPIS_LAZULI))
                 else -> false
             }
@@ -101,7 +102,7 @@ internal class EnchantingInventory : InventoryHolder {
     fun placeItemStack(slot: Int, itemStack: ItemStack): Boolean {
         if (!isSlotEmpty(slot)) return false
         val compatible = when (slot) {
-            in INGREDIENT_SLOTS -> itemStack.isSimilar(selectedRecipe.createIngredientItem())
+            in INGREDIENT_SLOTS -> selectedRecipe?.let { itemStack.isSimilar(it.createIngredientItem()) } == true
             in LAPIS_SLOTS -> itemStack.isSimilar(ItemStack(Material.LAPIS_LAZULI))
             else -> false
         }
@@ -155,7 +156,7 @@ internal class EnchantingInventory : InventoryHolder {
     }
 
     private fun tryPopulateRecipeInputs(player: Player): Boolean {
-        val ingredientTemplate = selectedRecipe.createIngredientItem()
+        val ingredientTemplate = selectedRecipe?.createIngredientItem() ?: return false
         val lapisTemplate = ItemStack(Material.LAPIS_LAZULI)
         val missingIngredientSlots = INGREDIENT_SLOTS.filter { isSlotEmpty(it) }
         val missingLapisSlots = LAPIS_SLOTS.filter { isSlotEmpty(it) }
