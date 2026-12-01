@@ -147,6 +147,24 @@ object IslandTranslations {
     const val ISLAND_MEET_NOT_ON_ISLAND: String = "island.meet.not_on_island"
     const val ISLAND_MEET_ACCEPTED: String = "island.meet.accepted"
     const val ISLAND_MEET_ARRIVED: String = "island.meet.arrived"
+    const val ISLAND_FESTIVAL_SUPPORT_RECEIVED: String = "island.festival.support_received"
+    const val ISLAND_FESTIVAL_SUPPORT_RECEIVED_ANONYMOUS: String = "island.festival.support_received.anonymous"
+    const val ISLAND_FESTIVAL_STARTED: String = "island.festival.started"
+    const val ISLAND_FESTIVAL_EXTENDED: String = "island.festival.extended"
+    const val ISLAND_FESTIVAL_ENDED: String = "island.festival.ended"
+    const val ISLAND_FESTIVAL_ONGOING: String = "island.festival.ongoing"
+    const val ISLAND_FESTIVAL_TITLE: String = "island.festival.title"
+    const val ISLAND_FESTIVAL_TITLE_SUBTITLE: String = "island.festival.title.subtitle"
+    const val ISLAND_FESTIVAL_BOSS_BAR: String = "island.festival.boss_bar"
+    const val ISLAND_FESTIVAL_TIME: String = "island.festival.time"
+    const val ISLAND_FESTIVAL_INFO_TITLE: String = "island.festival.info.title"
+    const val ISLAND_FESTIVAL_INFO_DESCRIPTION: String = "island.festival.info.description"
+    const val ISLAND_FESTIVAL_INFO_GAUGE: String = "island.festival.info.gauge"
+    const val ISLAND_FESTIVAL_INFO_ACTIVE: String = "island.festival.info.active"
+    const val ISLAND_FESTIVAL_INFO_SUPPORTERS: String = "island.festival.info.supporters"
+    const val ISLAND_FESTIVAL_INFO_NO_SUPPORTERS: String = "island.festival.info.no_supporters"
+    const val ISLAND_FESTIVAL_INFO_LINK: String = "island.festival.info.link"
+    const val ISLAND_FESTIVAL_INFO_LINK_HOVER: String = "island.festival.info.link.hover"
 
     fun us(): PackLanguage = mapOf(
         DIALOG_VANILIFE_DISPLAY_NAME to Translation.literal("Change island's name"),
@@ -329,6 +347,32 @@ object IslandTranslations {
         ISLAND_MEET_NOT_ON_ISLAND to Translation.literal("You need to be on an island to welcome someone."),
         ISLAND_MEET_ACCEPTED to Translation.placeholder() + Translation.literal(" welcomed you!"),
         ISLAND_MEET_ARRIVED to Translation.placeholder() + Translation.literal(" has arrived."),
+        ISLAND_FESTIVAL_SUPPORT_RECEIVED to Translation.literal("✿ ") + Translation.placeholder() +
+            Translation.literal(" sent support to the server! Festival lanterns: ") + Translation.placeholder(),
+        ISLAND_FESTIVAL_SUPPORT_RECEIVED_ANONYMOUS to Translation.literal("✿ Someone sent support to the server! Festival lanterns: ") + Translation.placeholder(),
+        ISLAND_FESTIVAL_STARTED to Translation.literal("✿ All the lanterns are lit! Thanks to everyone's support, the Island Festival begins. For ") +
+            Translation.placeholder() + Translation.literal(" hours, everyone's island score is multiplied by ") + Translation.placeholder() +
+            Translation.literal(" and more wracks drift in!"),
+        ISLAND_FESTIVAL_EXTENDED to Translation.literal("✿ The lanterns are lit again! The Island Festival goes on for ") + Translation.placeholder() +
+            Translation.literal(" more hours."),
+        ISLAND_FESTIVAL_ENDED to Translation.literal("✿ The Island Festival is over. Thank you to everyone who supported the server!"),
+        ISLAND_FESTIVAL_ONGOING to Translation.literal("✿ The Island Festival is on! (") + Translation.placeholder() + Translation.literal(" left) Island score is multiplied by ") +
+            Translation.placeholder() + Translation.literal(" and more wracks drift in."),
+        ISLAND_FESTIVAL_TITLE to Translation.literal("Island Festival"),
+        ISLAND_FESTIVAL_TITLE_SUBTITLE to Translation.literal("Everyone's support lit up the lanterns!"),
+        ISLAND_FESTIVAL_BOSS_BAR to Translation.literal("✿ Island Festival: ") + Translation.placeholder() + Translation.literal(" left"),
+        ISLAND_FESTIVAL_TIME to Translation.placeholder() + Translation.literal("h ") + Translation.placeholder() + Translation.literal("m"),
+        ISLAND_FESTIVAL_INFO_TITLE to Translation.literal("✿ Island Festival (held ") + Translation.placeholder() + Translation.literal(" times so far)"),
+        ISLAND_FESTIVAL_INFO_DESCRIPTION to Translation.literal(
+            "Support for the server lights the festival lanterns. When they are all lit, everyone enjoys "
+        ) + Translation.placeholder() + Translation.literal(" hours of the Island Festival: island score ×") + Translation.placeholder() +
+            Translation.literal(" and more wracks. Supporters get no personal perks; the festival is for everyone."),
+        ISLAND_FESTIVAL_INFO_GAUGE to Translation.literal("Lanterns ") + Translation.placeholder(),
+        ISLAND_FESTIVAL_INFO_ACTIVE to Translation.literal("The festival is on! ") + Translation.placeholder() + Translation.literal(" left"),
+        ISLAND_FESTIVAL_INFO_SUPPORTERS to Translation.literal("Recent supporters: ") + Translation.placeholder(),
+        ISLAND_FESTIVAL_INFO_NO_SUPPORTERS to Translation.literal("No named supporters yet."),
+        ISLAND_FESTIVAL_INFO_LINK to Translation.literal("[Support the server]"),
+        ISLAND_FESTIVAL_INFO_LINK_HOVER to Translation.literal("Open the support page"),
     )
 
     fun jp(): PackLanguage = mapOf(
@@ -509,5 +553,28 @@ object IslandTranslations {
         ISLAND_MEET_NOT_ON_ISLAND to Translation.literal("迎えるには、島にいる必要があります。"),
         ISLAND_MEET_ACCEPTED to Translation.placeholder() + Translation.literal(" さんが迎えてくれました！"),
         ISLAND_MEET_ARRIVED to Translation.placeholder() + Translation.literal(" さんがやってきました。"),
+        ISLAND_FESTIVAL_SUPPORT_RECEIVED to Translation.literal("✿ ") + Translation.placeholder() +
+            Translation.literal(" さんからサーバーへの応援が届きました！まつりの提灯 ") + Translation.placeholder(),
+        ISLAND_FESTIVAL_SUPPORT_RECEIVED_ANONYMOUS to Translation.literal("✿ サーバーへの応援が届きました！まつりの提灯 ") + Translation.placeholder(),
+        ISLAND_FESTIVAL_STARTED to Translation.literal("✿ 提灯がすべて灯りました！みなさんの応援のおかげで、島まつりが始まります。これから ") +
+            Translation.placeholder() + Translation.literal(" 時間、全員の島スコアが ") + Translation.placeholder() + Translation.literal(" 倍になり、漂着物もたくさん流れ着きます！"),
+        ISLAND_FESTIVAL_EXTENDED to Translation.literal("✿ 提灯がまた灯りました！島まつりが ") + Translation.placeholder() + Translation.literal(" 時間延びます。"),
+        ISLAND_FESTIVAL_ENDED to Translation.literal("✿ 島まつりが終わりました。応援してくださったみなさん、ありがとうございました！"),
+        ISLAND_FESTIVAL_ONGOING to Translation.literal("✿ 島まつり開催中！（あと ") + Translation.placeholder() + Translation.literal("）島スコアが ") + Translation.placeholder() +
+            Translation.literal(" 倍になり、漂着物もたくさん流れ着きます。"),
+        ISLAND_FESTIVAL_TITLE to Translation.literal("島まつり"),
+        ISLAND_FESTIVAL_TITLE_SUBTITLE to Translation.literal("みんなの応援で提灯が灯った！"),
+        ISLAND_FESTIVAL_BOSS_BAR to Translation.literal("✿ 島まつり開催中　あと ") + Translation.placeholder(),
+        ISLAND_FESTIVAL_TIME to Translation.placeholder() + Translation.literal(" 時間 ") + Translation.placeholder() + Translation.literal(" 分"),
+        ISLAND_FESTIVAL_INFO_TITLE to Translation.literal("✿ 島まつり（これまで ") + Translation.placeholder() + Translation.literal(" 回）"),
+        ISLAND_FESTIVAL_INFO_DESCRIPTION to Translation.literal("サーバーへの応援が集まると、まつりの提灯が灯ります。すべて灯ると、全員で ") +
+            Translation.placeholder() + Translation.literal(" 時間の島まつり（島スコア ") + Translation.placeholder() +
+            Translation.literal(" 倍・漂着物たくさん）を楽しめます。応援した人だけが得をすることはなく、みんなのお祭りです。"),
+        ISLAND_FESTIVAL_INFO_GAUGE to Translation.literal("まつりの提灯 ") + Translation.placeholder(),
+        ISLAND_FESTIVAL_INFO_ACTIVE to Translation.literal("開催中！あと ") + Translation.placeholder(),
+        ISLAND_FESTIVAL_INFO_SUPPORTERS to Translation.literal("最近応援してくださった方：") + Translation.placeholder(),
+        ISLAND_FESTIVAL_INFO_NO_SUPPORTERS to Translation.literal("お名前の出ている応援はまだありません。"),
+        ISLAND_FESTIVAL_INFO_LINK to Translation.literal("[サーバーを応援する]"),
+        ISLAND_FESTIVAL_INFO_LINK_HOVER to Translation.literal("応援ページを開く"),
     )
 }

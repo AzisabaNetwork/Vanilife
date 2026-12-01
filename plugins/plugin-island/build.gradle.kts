@@ -5,4 +5,6 @@ dependencies {
     compileOnly(libs.betterhud.standard.api)
     compileOnly(libs.bettermodel.bukkit.api)
     implementation(libs.koin.core)
+
+    testImplementation(libs.kotlinx.serialization.json)
 }

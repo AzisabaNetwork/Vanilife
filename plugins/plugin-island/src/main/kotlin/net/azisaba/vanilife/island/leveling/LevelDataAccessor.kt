@@ -4,6 +4,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import net.azisaba.vanilife.island.Island
 import net.azisaba.vanilife.island.IslandsTable
+import net.azisaba.vanilife.island.festival.FestivalEffects
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
 import net.azisaba.vanilife.island.leveling.score.ScoringManager
 import net.azisaba.vanilife.world.IslandPosition
@@ -89,7 +90,7 @@ private class LevelDataAccessorImpl(
     }
 
     override suspend fun updateScore(source: ScoreSource, bonusMultiplier: Double) = scoreMutex.withLock {
-        val give = scoringManager.computeScore(source) * bonusMultiplier
+        val give = scoringManager.computeScore(source) * bonusMultiplier * FestivalEffects.scoreMultiplier
         val newScore = score + give
         score(newScore)
     }
