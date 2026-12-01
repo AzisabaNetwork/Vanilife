@@ -37,6 +37,7 @@ enum class GuideTopic(val icon: Key, val paragraphIcons: List<Key>) {
             Key.key("block/diamond_ore"),
             Key.key("block/blue_ice"),
             Key.key("block/sand"),
+            Key.key("block/red_wool"),
         ),
     ),
     ENCHANTMENTS(

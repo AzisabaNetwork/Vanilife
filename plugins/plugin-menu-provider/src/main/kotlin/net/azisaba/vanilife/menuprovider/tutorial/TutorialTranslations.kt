@@ -345,6 +345,7 @@ object TutorialTranslations {
                 Translation.literal("In the resource world you can gather ores, wood and other materials."),
                 Translation.literal("Caves in cold regions sometimes hold frozen ores."),
                 Translation.literal("To go home, choose \"Return to Island\" in the menu."),
+                Translation.literal("Sleep in a bed in the resource world, and the portal will bring you out at that bed from then on."),
             )
         )
         addAll(
@@ -644,6 +645,7 @@ object TutorialTranslations {
                 Translation.literal("資源ワールドでは、鉱石や木材などの素材を集められます。"),
                 Translation.literal("寒い地域の洞窟では、凍った鉱石が手に入ることがあります。"),
                 Translation.literal("島へ帰るときは、メニューの「島に戻る」を選びましょう。"),
+                Translation.literal("資源ワールドでベッドに寝ると、次からはポータルを通るとそのベッドのところに出られます。"),
             )
         )
         addAll(
