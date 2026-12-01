@@ -8,6 +8,7 @@ import io.papermc.paper.registry.data.dialog.body.DialogBody
 import io.papermc.paper.registry.data.dialog.type.DialogType
 import net.azisaba.vanilife.menuprovider.dialog.MenuDialog
 import net.azisaba.vanilife.menuprovider.tutorial.TutorialManager
+import net.azisaba.vanilife.menuprovider.tutorial.TutorialRewards
 import net.azisaba.vanilife.menuprovider.tutorial.TutorialStatus
 import net.azisaba.vanilife.menuprovider.tutorial.TutorialStep
 import net.azisaba.vanilife.menuprovider.tutorial.TutorialTranslations
@@ -113,7 +114,7 @@ internal object TutorialDialogs : KoinComponent {
     }
 
     /** Explains a single step. Closing it simply returns to the game. */
-    fun step(step: TutorialStep, progress: Int): Dialog = Dialog.create { builder ->
+    fun step(player: Player, step: TutorialStep, progress: Int): Dialog = Dialog.create { builder ->
         val title = Component.text()
             .append(sprite(step.sprite))
             .appendSpace()
@@ -150,6 +151,10 @@ internal object TutorialDialogs : KoinComponent {
                                 BODY_WIDTH,
                             ),
                             DialogBody.plainMessage(progressLine(step, progress), BODY_WIDTH),
+                        ) + rewardBody(
+                            TutorialTranslations.DIALOG_VANILIFE_TUTORIAL_STEP_REWARD,
+                            manager.rewards.stepItems(step),
+                            manager.rewards.hasClaimed(player, step.name),
                         )
                     )
                     .build()
@@ -163,7 +168,7 @@ internal object TutorialDialogs : KoinComponent {
     }
 
     /** Overview opened from the menu or `/tutorial`; its content depends on the player's status. */
-    fun status(status: TutorialStatus): Dialog = Dialog.create { builder ->
+    fun status(player: Player, status: TutorialStatus): Dialog = Dialog.create { builder ->
         val title = title(Key.key("block/oak_sapling"), Component.translatable(TutorialTranslations.DIALOG_VANILIFE_TUTORIAL_STATUS))
 
         val body = when (status) {
@@ -196,12 +201,16 @@ internal object TutorialDialogs : KoinComponent {
             TutorialStatus.Skipped -> listOf(statusMessage(TutorialTranslations.DIALOG_VANILIFE_TUTORIAL_STATUS_SKIPPED))
             TutorialStatus.NotStarted, TutorialStatus.Pending ->
                 listOf(statusMessage(TutorialTranslations.DIALOG_VANILIFE_TUTORIAL_STATUS_PENDING))
-        }
+        } + rewardBody(
+            TutorialTranslations.DIALOG_VANILIFE_TUTORIAL_COMPLETION_REWARD,
+            manager.rewards.completionItems(),
+            manager.rewards.hasClaimed(player, TutorialRewards.COMPLETE),
+        )
 
         val actions = when (status) {
             is TutorialStatus.InProgress -> listOf(
                 button(Component.translatable(TutorialTranslations.DIALOG_VANILIFE_TUTORIAL_STATUS_SHOW_STEP, NamedTextColor.GREEN)) {
-                    it.showDialog(step(status.step, status.progress))
+                    manager.openCurrentStep(it)
                 },
                 guideButton(),
                 button(Component.translatable(TutorialTranslations.DIALOG_VANILIFE_TUTORIAL_STATUS_RESTART)) { manager.start(it) },
@@ -318,6 +327,30 @@ internal object TutorialDialogs : KoinComponent {
         .appendSpace()
         .append(text)
         .build()
+
+    /** The items a step (or the whole tutorial) gives, one row each with the item icon; nothing when there is no reward. */
+    private fun rewardBody(headerKey: String, items: List<ItemStack>, claimed: Boolean): List<DialogBody> {
+        if (items.isEmpty()) return emptyList()
+        val header = Component.text()
+            .append(sprite(Key.key("block/chest_front")))
+            .appendSpace()
+            .append(Component.translatable(headerKey, if (claimed) NamedTextColor.GRAY else NamedTextColor.GOLD))
+        if (claimed) {
+            header.append(Component.translatable(TutorialTranslations.DIALOG_VANILIFE_TUTORIAL_REWARD_CLAIMED, NamedTextColor.GRAY))
+        }
+        return listOf(DialogBody.plainMessage(header.build(), BODY_WIDTH)) + items.map { item ->
+            DialogBody.item(item)
+                .description(
+                    DialogBody.plainMessage(
+                        TutorialRewards.itemLabel(item).color(if (claimed) NamedTextColor.GRAY else NamedTextColor.WHITE),
+                        BODY_WIDTH - 40,
+                    )
+                )
+                .showDecorations(true)
+                .showTooltip(true)
+                .build()
+        }
+    }
 
     private fun statusMessage(key: String): DialogBody = DialogBody.plainMessage(Component.translatable(key), BODY_WIDTH)
 

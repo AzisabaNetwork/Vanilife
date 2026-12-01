@@ -27,6 +27,9 @@ object TutorialTranslations {
     const val DIALOG_VANILIFE_TUTORIAL_STEP: String = "dialog.vanilife.tutorial.step"
     const val DIALOG_VANILIFE_TUTORIAL_STEP_PROGRESS: String = "dialog.vanilife.tutorial.step.progress"
     const val DIALOG_VANILIFE_TUTORIAL_STEP_OK: String = "dialog.vanilife.tutorial.step.ok"
+    const val DIALOG_VANILIFE_TUTORIAL_STEP_REWARD: String = "dialog.vanilife.tutorial.step.reward"
+    const val DIALOG_VANILIFE_TUTORIAL_COMPLETION_REWARD: String = "dialog.vanilife.tutorial.completion_reward"
+    const val DIALOG_VANILIFE_TUTORIAL_REWARD_CLAIMED: String = "dialog.vanilife.tutorial.reward.claimed"
 
     const val DIALOG_VANILIFE_TUTORIAL_STATUS: String = "dialog.vanilife.tutorial.status"
     const val DIALOG_VANILIFE_TUTORIAL_STATUS_CURRENT: String = "dialog.vanilife.tutorial.status.current"
@@ -65,6 +68,8 @@ object TutorialTranslations {
     const val CHAT_VANILIFE_TUTORIAL_NEXT_STEP: String = "chat.vanilife.tutorial.next_step"
     const val CHAT_VANILIFE_TUTORIAL_OPEN: String = "chat.vanilife.tutorial.open"
     const val CHAT_VANILIFE_TUTORIAL_SKIPPED: String = "chat.vanilife.tutorial.skipped"
+    const val CHAT_VANILIFE_TUTORIAL_REWARD: String = "chat.vanilife.tutorial.reward"
+    const val CHAT_VANILIFE_TUTORIAL_REWARD_SEPARATOR: String = "chat.vanilife.tutorial.reward.separator"
 
     private fun step(step: TutorialStep, objective: String, description: Translation, hint: String): List<Pair<String, Translation>> = listOf(
         step.objectiveKey to Translation.literal(objective),
@@ -146,6 +151,11 @@ object TutorialTranslations {
                 Translation.literal("  ") + Translation.placeholder() + Translation.literal(" / ") + Translation.placeholder()
         )
         add(DIALOG_VANILIFE_TUTORIAL_STEP_OK to Translation.literal("Let's go!"))
+        add(DIALOG_VANILIFE_TUTORIAL_STEP_REWARD to Translation.literal("Reward for clearing this step"))
+        add(DIALOG_VANILIFE_TUTORIAL_COMPLETION_REWARD to Translation.literal("Reward for finishing the tutorial"))
+        add(DIALOG_VANILIFE_TUTORIAL_REWARD_CLAIMED to Translation.literal(" (already received)"))
+        add(CHAT_VANILIFE_TUTORIAL_REWARD to Translation.literal("Reward: ") + Translation.placeholder())
+        add(CHAT_VANILIFE_TUTORIAL_REWARD_SEPARATOR to Translation.literal(", "))
 
         add(DIALOG_VANILIFE_TUTORIAL_STATUS to Translation.literal("Tutorial"))
         add(DIALOG_VANILIFE_TUTORIAL_STATUS_CURRENT to Translation.literal("Current goal:"))
@@ -450,6 +460,11 @@ object TutorialTranslations {
                 Translation.literal("　") + Translation.placeholder() + Translation.literal(" / ") + Translation.placeholder()
         )
         add(DIALOG_VANILIFE_TUTORIAL_STEP_OK to Translation.literal("やってみる！"))
+        add(DIALOG_VANILIFE_TUTORIAL_STEP_REWARD to Translation.literal("このステップのクリア報酬"))
+        add(DIALOG_VANILIFE_TUTORIAL_COMPLETION_REWARD to Translation.literal("チュートリアル完了の報酬"))
+        add(DIALOG_VANILIFE_TUTORIAL_REWARD_CLAIMED to Translation.literal("（受け取り済み）"))
+        add(CHAT_VANILIFE_TUTORIAL_REWARD to Translation.literal("報酬: ") + Translation.placeholder())
+        add(CHAT_VANILIFE_TUTORIAL_REWARD_SEPARATOR to Translation.literal("、"))
 
         add(DIALOG_VANILIFE_TUTORIAL_STATUS to Translation.literal("チュートリアル"))
         add(DIALOG_VANILIFE_TUTORIAL_STATUS_CURRENT to Translation.literal("現在の目標："))
