@@ -14,6 +14,11 @@ object TutorialTranslations {
     const val DIALOG_VANILIFE_TUTORIAL_WELCOME_START_TOOLTIP: String = "dialog.vanilife.tutorial.welcome.start.tooltip"
     const val DIALOG_VANILIFE_TUTORIAL_WELCOME_LATER: String = "dialog.vanilife.tutorial.welcome.later"
 
+    const val DIALOG_VANILIFE_ONBOARDING: String = "dialog.vanilife.onboarding"
+    const val DIALOG_VANILIFE_ONBOARDING_BACK: String = "dialog.vanilife.onboarding.back"
+    const val DIALOG_VANILIFE_ONBOARDING_NEXT: String = "dialog.vanilife.onboarding.next"
+    const val DIALOG_VANILIFE_ONBOARDING_CLOSE: String = "dialog.vanilife.onboarding.close"
+
     const val DIALOG_VANILIFE_TUTORIAL_SKIP: String = "dialog.vanilife.tutorial.skip"
     const val DIALOG_VANILIFE_TUTORIAL_SKIP_BODY: String = "dialog.vanilife.tutorial.skip.body"
     const val DIALOG_VANILIFE_TUTORIAL_SKIP_YES: String = "dialog.vanilife.tutorial.skip.yes"
@@ -67,6 +72,11 @@ object TutorialTranslations {
         step.hintKey to Translation.literal(hint),
     )
 
+    private fun onboarding(page: OnboardingPage, title: String, body: String): List<Pair<String, Translation>> = listOf(
+        page.titleKey to Translation.literal(title),
+        page.bodyKey to Translation.literal(body),
+    )
+
     private fun guide(topic: GuideTopic, title: String, vararg paragraphs: Translation): List<Pair<String, Translation>> =
         buildList {
             add(topic.titleKey to Translation.literal(title))
@@ -91,6 +101,39 @@ object TutorialTranslations {
         add(DIALOG_VANILIFE_TUTORIAL_WELCOME_START to Translation.literal("Start the tutorial"))
         add(DIALOG_VANILIFE_TUTORIAL_WELCOME_START_TOOLTIP to Translation.literal("Learn the basics through 6 short goals"))
         add(DIALOG_VANILIFE_TUTORIAL_WELCOME_LATER to Translation.literal("Maybe later"))
+
+        add(DIALOG_VANILIFE_ONBOARDING to Translation.literal("Getting started"))
+        add(DIALOG_VANILIFE_ONBOARDING_BACK to Translation.literal("← Back"))
+        add(DIALOG_VANILIFE_ONBOARDING_NEXT to Translation.literal("Next →"))
+        add(DIALOG_VANILIFE_ONBOARDING_CLOSE to Translation.literal("Close"))
+        addAll(
+            onboarding(
+                OnboardingPage.WELCOME,
+                "Welcome to Vanilife!",
+                "This island is all yours. Grow it and make your own island life.",
+            )
+        )
+        addAll(
+            onboarding(
+                OnboardingPage.GROW,
+                "Grow your island",
+                "Chop trees, grow crops and build. Everything you do on your island raises its level and unlocks new features.",
+            )
+        )
+        addAll(
+            onboarding(
+                OnboardingPage.WRACK,
+                "Collect drifting bottles",
+                "Bottles wash up from the sea. Open them for saplings, bone meal and enchantments that make island life easier.",
+            )
+        )
+        addAll(
+            onboarding(
+                OnboardingPage.PORTAL,
+                "Off to the resource world",
+                "Light a fire inside the prismarine frame on your island to open a portal. Gather ores and materials in the resource world.",
+            )
+        )
 
         add(DIALOG_VANILIFE_TUTORIAL_SKIP to Translation.literal("Skip the tutorial?"))
         add(DIALOG_VANILIFE_TUTORIAL_SKIP_BODY to Translation.literal("You can restart it any time from \"Tutorial\" in the menu or with /tutorial."))
@@ -362,6 +405,39 @@ object TutorialTranslations {
         add(DIALOG_VANILIFE_TUTORIAL_WELCOME_START to Translation.literal("チュートリアルを始める"))
         add(DIALOG_VANILIFE_TUTORIAL_WELCOME_START_TOOLTIP to Translation.literal("6つのかんたんな目標で遊び方を覚えよう"))
         add(DIALOG_VANILIFE_TUTORIAL_WELCOME_LATER to Translation.literal("あとで"))
+
+        add(DIALOG_VANILIFE_ONBOARDING to Translation.literal("はじめに"))
+        add(DIALOG_VANILIFE_ONBOARDING_BACK to Translation.literal("← 戻る"))
+        add(DIALOG_VANILIFE_ONBOARDING_NEXT to Translation.literal("次へ →"))
+        add(DIALOG_VANILIFE_ONBOARDING_CLOSE to Translation.literal("閉じる"))
+        addAll(
+            onboarding(
+                OnboardingPage.WELCOME,
+                "ばにらいふへようこそ！",
+                "ここはあなただけの島です。島を育てて、自分だけの暮らしをつくりましょう。",
+            )
+        )
+        addAll(
+            onboarding(
+                OnboardingPage.GROW,
+                "島を育てよう",
+                "木を切る、作物を育てる、建築する。島で何かをするたびに島レベルが上がり、新しい機能が解放されていきます。",
+            )
+        )
+        addAll(
+            onboarding(
+                OnboardingPage.WRACK,
+                "漂流物を拾おう",
+                "海からビンが流れ着きます。開けると苗木や骨粉、島の暮らしを便利にするエンチャントが手に入ります。",
+            )
+        )
+        addAll(
+            onboarding(
+                OnboardingPage.PORTAL,
+                "資源ワールドへ",
+                "島にあるプリズマリンの枠の内側に火をつけるとポータルが開きます。鉱石や素材は資源ワールドで集めましょう。",
+            )
+        )
 
         add(DIALOG_VANILIFE_TUTORIAL_SKIP to Translation.literal("チュートリアルをスキップしますか？"))
         add(DIALOG_VANILIFE_TUTORIAL_SKIP_BODY to Translation.literal("メニューの「チュートリアル」か /tutorial で、いつでも再開できます。"))

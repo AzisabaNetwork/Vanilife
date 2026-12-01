@@ -3,6 +3,7 @@ package net.azisaba.vanilife.menuprovider.tutorial
 import io.papermc.paper.registry.keys.SoundEventKeys
 import net.azisaba.vanilife.ConfigurationHolder
 import net.azisaba.vanilife.Vanilife
+import net.azisaba.vanilife.menuprovider.tutorial.dialog.OnboardingDialogs
 import net.azisaba.vanilife.menuprovider.tutorial.dialog.TutorialDialogs
 import net.azisaba.vanilife.world.IslandsWorld
 import net.azisaba.vanilife.world.ResourceWorld
@@ -50,7 +51,15 @@ internal class TutorialManager(
                     } else {
                         player.scheduler.runDelayed(
                             plugin,
-                            { player.showDialog(TutorialDialogs.welcome(player)) },
+                            {
+                                player.showDialog(
+                                    if (config.value().showOnboarding) {
+                                        OnboardingDialogs.page(OnboardingPage.FIRST, greeted = player)
+                                    } else {
+                                        TutorialDialogs.welcome(player)
+                                    }
+                                )
+                            },
                             null,
                             config.value().welcomeDelayTicks.coerceAtLeast(1L),
                         )
@@ -99,9 +108,39 @@ internal class TutorialManager(
                     else -> player.showDialog(TutorialDialogs.status(status))
                 }
             }
-            else -> return false
+            OnboardingDialogs.START_KEY -> startFromOnboarding(player)
+            OnboardingDialogs.CLOSE_KEY -> closeOnboarding(player)
+            else -> {
+                val page = OnboardingPage.byClickKey(identifier) ?: return false
+                onPlayerThread(player) { player.showDialog(OnboardingDialogs.page(page)) }
+            }
         }
         return true
+    }
+
+    /** "Start the tutorial" on the last onboarding page: picks up wherever the player currently is. */
+    fun startFromOnboarding(player: Player) {
+        onPlayerThread(player) {
+            if (!isEnabled) {
+                player.closeDialog()
+                return@onPlayerThread
+            }
+            when (val status = TutorialStorage.read(player)) {
+                TutorialStatus.NotStarted, TutorialStatus.Pending, TutorialStatus.Skipped -> startNow(player)
+                is TutorialStatus.InProgress -> player.showDialog(TutorialDialogs.step(status.step, status.progress))
+                TutorialStatus.Completed -> player.showDialog(TutorialDialogs.status(status))
+            }
+        }
+    }
+
+    /** "Close" (or Esc) on the onboarding popup. Players who have not started yet get the usual reminder. */
+    fun closeOnboarding(player: Player) {
+        onPlayerThread(player) {
+            player.closeDialog()
+            if (isEnabled && TutorialStorage.read(player) == TutorialStatus.Pending) {
+                sendReminder(player, TutorialTranslations.CHAT_VANILIFE_TUTORIAL_REMINDER)
+            }
+        }
     }
 
     private fun startNow(player: Player) {

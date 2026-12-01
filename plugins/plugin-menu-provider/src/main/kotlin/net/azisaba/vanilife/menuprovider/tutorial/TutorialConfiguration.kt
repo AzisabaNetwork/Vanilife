@@ -12,4 +12,6 @@ internal data class TutorialConfiguration(
     val autoOpenStepDialog: Boolean = true,
     // Delay before the welcome dialog is shown to a first-time player, so it does not appear during world loading
     val welcomeDelayTicks: Long = 40L,
+    // Show the picture-book onboarding popup to first-time players (otherwise the plain welcome dialog is shown)
+    val showOnboarding: Boolean = true,
 )
