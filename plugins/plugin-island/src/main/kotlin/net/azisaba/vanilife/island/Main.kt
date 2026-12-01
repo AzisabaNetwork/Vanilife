@@ -7,6 +7,10 @@ import net.azisaba.vanilife.ReloadableConfiguration
 import net.azisaba.vanilife.island.cache.IslandCacheMap
 import net.azisaba.vanilife.island.dragon.DragonCommand
 import net.azisaba.vanilife.island.dragon.DragonService
+import net.azisaba.vanilife.island.festival.FestivalCommand
+import net.azisaba.vanilife.island.festival.FestivalConfiguration
+import net.azisaba.vanilife.island.festival.IslandFestival
+import net.azisaba.vanilife.island.festival.StripeWebhook
 import net.azisaba.vanilife.island.gathering.GatheringListener
 import net.azisaba.vanilife.island.leveling.LevelingConfiguration
 import net.azisaba.vanilife.island.leveling.score.ScoreSource
@@ -26,6 +30,8 @@ import org.koin.dsl.onClose
 
 internal class Main : JavaPlugin() {
     private lateinit var koinApp: KoinApplication
+
+    private var stripeWebhook: StripeWebhook? = null
 
     override fun onLoad() {
         if (PacketEvents.getAPI()?.isLoaded != true) {
@@ -48,6 +54,8 @@ internal class Main : JavaPlugin() {
         val cacheMap = IslandCacheMap(database, plugin = this, wrackConfig = config.map(Configuration::wrack))
         val dragonService = DragonService(this, cacheMap, database, config.map(Configuration::dragon))
         val fiveTreasures = FiveTreasures(this, cacheMap)
+        val festivalConfig = config.map(Configuration::festival)
+        val festival = IslandFestival(this, database, festivalConfig)
         val ticker = IslandTicker(
             this,
             cacheMap,
@@ -70,12 +78,15 @@ internal class Main : JavaPlugin() {
                     single<DragonService> { dragonService }
                     single<MoonViewing> { MoonViewing(this@Main) } onClose { it?.close() }
                     single<GatheringListener> { GatheringListener(this@Main) } onClose { it?.close() }
+                    single<IslandFestival> { festival } onClose { it?.close() }
                 },
             )
         }
 
         setupEventListeners(koinApp.koin)
         server.pluginManager.registerEvents(FiveTreasuresListener(fiveTreasures, config.map(Configuration::fiveTreasures)), this)
+        server.pluginManager.registerEvents(festival, this)
+        stripeWebhook = StripeWebhook.start(this, festival, festivalConfig.map(FestivalConfiguration::stripe))
         setupIslandBetterHudPlaceholders()
 
         dragonService.resetIfSeasonChanged()
@@ -86,11 +97,18 @@ internal class Main : JavaPlugin() {
                 event.registrar().register(fiveTreasures.command(), "Show the five impossible treasures you found")
                 event.registrar().register(koinApp.koin.get<GatheringListener>().gatheringCommand(), "Open or join gatherings")
                 event.registrar().register(koinApp.koin.get<GatheringListener>().meetCommand(), "Ask a player to bring you to their island")
+                event.registrar().register(
+                    FestivalCommand(this, festival, festivalConfig).create(),
+                    "Show the support gauge and the island festival",
+                    listOf("matsuri"),
+                )
             }
         )
     }
 
     override fun onDisable() {
+        stripeWebhook?.close()
+        stripeWebhook = null
         if (::koinApp.isInitialized) {
             koinApp.close()
         }

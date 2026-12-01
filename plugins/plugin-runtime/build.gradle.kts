@@ -10,6 +10,7 @@ dependencies {
     api(libs.hikaricp)
     api(libs.kaml)
     api(libs.kotlinx.coroutines.core)
+    api(libs.kotlinx.serialization.json)
     api(libs.mccoroutine.folia.api)
     api(libs.mccoroutine.folia.core)
     api(libs.minecraftexposed.adventure)

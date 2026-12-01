@@ -6,6 +6,7 @@ import net.azisaba.vanilife.ConfigurationHolder
 import net.azisaba.vanilife.Vanilife
 import net.azisaba.vanilife.island.CoastSide
 import net.azisaba.vanilife.island.enchantment.EnchantmentAccessor
+import net.azisaba.vanilife.island.festival.FestivalEffects
 import net.azisaba.vanilife.world.IslandPosition
 import org.bukkit.entity.Player
 import org.bukkit.plugin.Plugin
@@ -112,7 +113,8 @@ private class WrackAccessorImpl(
                 ?.let(::spawnWrack)
         }
 
-        nextSpawnTime = time + spawnIntervalTicks.value().sample(random)
+        val interval = spawnIntervalTicks.value().sample(random) * FestivalEffects.wrackIntervalMultiplier
+        nextSpawnTime = time + interval.toLong().coerceAtLeast(1)
     }
 
     private fun addViewerAction(action: Action.AddViewer) {
