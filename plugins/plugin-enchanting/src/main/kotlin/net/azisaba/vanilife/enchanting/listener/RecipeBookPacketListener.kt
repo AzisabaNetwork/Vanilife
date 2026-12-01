@@ -50,6 +50,10 @@ internal class RecipeBookPacketListener(private val plugin: Plugin) : PacketList
         }
 
         val player = event.safePlayer() ?: return
+        // Only the enchanting screen uses its own recipe book; elsewhere the vanilla recipe book must keep working
+        if (!RecipeBookStates.isViewingEnchanting(player.uniqueId)) {
+            return
+        }
         val (recipeId, windowId) = when (packetType) {
             PacketType.Play.Client.SET_DISPLAYED_RECIPE -> {
                 WrapperPlayClientSetDisplayedRecipe(event).recipeId.id to null
