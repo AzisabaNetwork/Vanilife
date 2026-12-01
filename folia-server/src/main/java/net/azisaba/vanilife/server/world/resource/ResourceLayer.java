@@ -15,6 +15,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -58,6 +59,9 @@ public class ResourceLayer extends ProtoChunk {
         return copy;
     }
 
+    /** Vanilla floor and roof bedrock fades out over this many blocks. */
+    private static final int BOUNDARY_BEDROCK_THICKNESS = 5;
+
     private final ResourceLayout layout;
     private final ResourceLayer.Type layerType;
 
@@ -98,6 +102,45 @@ public class ResourceLayer extends ProtoChunk {
                     }
                 }
             }
+        }
+    }
+
+    /**
+     * Replaces the bedrock that vanilla generation puts at the edges of this layer where it meets another layer
+     * (the nether roof and the overworld floor), so players can dig from one layer into the next.
+     * The bottom of the lowest layer stays bedrock, as the floor of the world.
+     */
+    public void openSharedBoundaries() {
+        final boolean hasLayerBelow = !this.layout.bottomLayer().equals(this.layerType);
+        final boolean hasLayerAbove = !this.layout.topLayer().equals(this.layerType);
+        if (!hasLayerBelow && !hasLayerAbove) {
+            return;
+        }
+
+        final BlockState filler = this.layerType.fillerBlock();
+        final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        final int minBlockX = this.getPos().getMinBlockX();
+        final int minBlockZ = this.getPos().getMinBlockZ();
+
+        for (int chunkX = 0; chunkX < 16; chunkX++) {
+            for (int chunkZ = 0; chunkZ < 16; chunkZ++) {
+                if (hasLayerBelow) {
+                    for (int layerY = this.layerType.minY(); layerY < this.layerType.minY() + BOUNDARY_BEDROCK_THICKNESS; layerY++) {
+                        this.replaceBedrock(pos.set(minBlockX + chunkX, layerY, minBlockZ + chunkZ), filler);
+                    }
+                }
+                if (hasLayerAbove) {
+                    for (int layerY = this.layerType.maxY() - BOUNDARY_BEDROCK_THICKNESS + 1; layerY <= this.layerType.maxY(); layerY++) {
+                        this.replaceBedrock(pos.set(minBlockX + chunkX, layerY, minBlockZ + chunkZ), filler);
+                    }
+                }
+            }
+        }
+    }
+
+    private void replaceBedrock(final BlockPos pos, final BlockState filler) {
+        if (this.getBlockState(pos).is(Blocks.BEDROCK)) {
+            this.setBlockState(pos, filler, Block.UPDATE_NONE);
         }
     }
 
@@ -171,6 +214,14 @@ public class ResourceLayer extends ProtoChunk {
 
         public int minY() {
             return this.generator.getMinY();
+        }
+
+        /** The block the layer's terrain is made of (stone, netherrack or end stone). */
+        public BlockState fillerBlock() {
+            if (this.generator instanceof NoiseBasedChunkGenerator noiseBasedGenerator) {
+                return noiseBasedGenerator.generatorSettings().value().defaultBlock();
+            }
+            return Blocks.STONE.defaultBlockState();
         }
 
         public int maxY() {
