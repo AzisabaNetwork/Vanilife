@@ -226,6 +226,7 @@ public class ResourceChunkGenerator extends ChunkGenerator {
                     carverBiomeRegion,
                     layerGenerator.getBiomeSource().possibleBiomes()
                 ).join();
+                layerChunk.openSharedBoundaries();
                 layerChunk.mergeInto(chunk, false);
             }
             return chunk;
