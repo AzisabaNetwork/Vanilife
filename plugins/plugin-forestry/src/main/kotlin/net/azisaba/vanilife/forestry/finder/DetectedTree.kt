@@ -44,11 +44,18 @@ data class DetectedTree(
         }
     }
 
-    suspend fun dropItems(tool: ItemStack, player: Player, plugin: Plugin) {
+    /**
+     * Drops what every block of the tree would drop at the foot of the trunk.
+     *
+     * [brokenBlock] is the block the player broke to fell the tree: the server already dropped it, so it is skipped.
+     * The drops are computed from the block states captured when the tree was found, so without this the broken log
+     * would be dropped twice.
+     */
+    suspend fun dropItems(tool: ItemStack, player: Player, plugin: Plugin, brokenBlock: BlockState? = null) {
         val dropLocation = trunkBlocks.minByOrNull(BlockState::getY)?.location?.add(0.5, 0.5, 0.5) ?: return
 
         withContext(plugin.regionDispatcher(dropLocation)) {
-            val drops = flatMap { block ->
+            val drops = filterNot { block -> brokenBlock != null && block.isAt(brokenBlock) }.flatMap { block ->
                 if (!Bukkit.isOwnedByCurrentRegion(block.location)) {
                     withContext(plugin.regionDispatcher(block.location)) {
                         block.getDrops(tool, player)
@@ -63,6 +70,9 @@ data class DetectedTree(
             }
         }
     }
+
+    private fun BlockState.isAt(other: BlockState): Boolean =
+        world == other.world && x == other.x && y == other.y && z == other.z
 
     private fun List<ItemStack>.compacted(): List<ItemStack> = buildList {
         for (itemStack in this@compacted) {
