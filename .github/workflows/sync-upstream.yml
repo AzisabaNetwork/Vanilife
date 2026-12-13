@@ -46,8 +46,10 @@ jobs:
       - name: Merge upstream
         id: merge
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Global, not local: paperweight runs git am in its own repositories (paper-api, paper-server, ...),
+          # where a local identity of this repository does not apply.
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch "$UPSTREAM_REPO" "$UPSTREAM_BRANCH"
           upstream=$(git rev-parse FETCH_HEAD)
           behind=$(git rev-list --count "HEAD..$upstream")
@@ -114,6 +116,12 @@ jobs:
           issue=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number')
           if [ -n "$issue" ]; then
             gh issue close "$issue" --comment "Synced: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
+
+          # A failed merge left from an earlier run is superseded by this one.
+          pr=$(gh pr list --head "$FAILED_BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$pr" ]; then
+            gh pr close "$pr" --delete-branch --comment "Superseded by a successful sync: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           fi
 
       - name: Keep the failed merge
